@@ -1,8 +1,8 @@
-## Using CMake build infrastructure
+## Using CMake build infrastructure 
 
 ### Operating Systems
 
-rocBLAS is supported for Linux only.
+rocBLAS is supported for Linux only. rocBLAS assume ROCM or CUDA has been already installed on your machine, e.g. /opt/rocm/
 
 ### CMake Overview
 
@@ -17,21 +17,16 @@ The rocBLAS library itself contains only one build dependency, but the included 
 * [Boost]( http://www.boost.org/ )
 * [GoogleTest]( https://code.google.com/p/googletest/ )
 * [CBLAS] (www.netlib.org/blas/)
-* [Python]( https://www.python.org/ )
+
+The rocFFT building may automatically download boost and google test libraries for you. So you may skip these two steps. 
 
 ### Boost setup
-Boost is provided in source form, and must be compiled by the user.  After extracting into the desired location, run the bootstrap script to compile the build engine, and then compile the program_options module.
-Boost version 1.54 or later is recommended.
-To compile boost and set up an appropriate environment variable for CMake to subsequently locate Boost during its configure step, see the following example:
+Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step.
 
-1. pushd c:\BOOST_DIR\boost_1_54_0
-2. bootstrap.bat
-3. b2 -j 4 --with-program_options address-model=64 toolset=msvc-10.0 link=static stage
-4. setx BOOST_ROOT c:\BOOST_DIR\boost_1_54_0
-
-For Linux, follow similar steps, except that bootstrap is a shell script--so the environment variable would be set similar to:
-
-1.  export BOOST_ROOT=/BOOST_DIR/boost_1_54_0
+1. cd BOOST_DIR/boost_1_62_0
+2. ./bootstrap.sh
+3. b2 -j 4 
+4. export BOOST_ROOT=BOOT_DIR/boost_1_62_0
 
 ### Googletest setup
 Googletest is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, you can compile it with the provided native build files (which for Windows are very old)-- but Googletest also comes with its own set of cmakefiles. It is recommended to use the cmakefile to generate the Googletest binaries, especially for the modern Visual Studio versions.  These directions are the same across Windows and Linux.  
@@ -48,13 +43,13 @@ Installing CBLAS is super easy on Ubuntu:
 
 With all of the pre-requisite dependencies downloaded, compiled and set up, CMake automates the creation of build environments in a cross-platform manner, generating native build files for a respective platform. When launched, it inspects the host computer and searches for all the tools, SDKs, libraries, and code necessary to build the project.
 
-CMake ships with several interfaces to help a developer generate native build files. For X/Windows-based systems, CMake has a GUI interface called CMake-gui that incorporates the traditional point-and-click conventions for buttons, list boxes, and search boxes (On linux, cmake-gui is typically installed in a separate package from cmake; search for cmake-gui using the package managers search mechanism). For CLI-based functionality (including CMD from Windows), CMake has a native command-line executable (the GUI is just a wrapper around the command line). The command line executable is useful for scripting purposes, such as might be used with automated and continuous build systems.
+CMake ships with several interfaces to help a developer generate native build files. For X/Windows-based systems, CMake has a GUI interface called CMake-gui that incorporates the traditional point-and-click conventions for buttons, list boxes, and search boxes. On linux, cmake-gui is typically installed in a separate package from cmake; search for cmake-gui using the package managers search mechanism. For CLI-based functionality (including CMD from Windows), CMake has a native command-line executable (the GUI is just a wrapper around the command line). The command line executable is useful for scripting purposes, such as might be used with automated and continuous build systems.
 
 The rocBLAS source directory contains the initial CMake files necessary for configuring rocBLAS. In the CMake Window, enter the source code and binary URIs as given in the image below, and select Configure. You can also use the 'Browse Source ...' and "Browse Build..." buttons to navigate to the source root and binary folder. It is recommended to create subdirectories for both the branch being built and the compiler being used.
 
 ![rocBLAS initialbuild](Build.img/cmake.config.initial.png)
 
-As you can see from the filesystem layout, the binary files are built outside of the source code tree.  The /bin directory is a sister directory to the clBLAS source directory, _not a subdirectory_.
+As you can see from the filesystem layout, the binary files are built outside of the source code tree.  The /bin directory is a sister directory to the rocBLAS source directory, _not a subdirectory_.
 
 ![Filesystem build](Build.img/explorer.tree.clblas.png)
 
