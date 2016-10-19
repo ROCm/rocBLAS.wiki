@@ -21,15 +21,18 @@ Users CANNOT switch devices between rocblas_create_handle() and rocblas_destroy_
 If you want to change device, you must destroy the current handle, and create another rocBLAS handle (context). 
 
 ## Stream management
+HIP kernels always need a stream (or called queue, they are the same thing). 
 
-rocBLAS handle is always associated with a stream (or called queue, they are the same thing). 
-If users do not explicitly specify a stream, the system by default provides a NULL or 0 stream. This is default stream is maintained by system. Users do not create or destroy the default stream.
+If users do not explicitly specify a stream, the system by default provides a 0 stream. This default stream is maintained by system. Users do not create or destroy the default stream.
 
-However, users can freely create a new stream (by hipStreamCreate) and bind it to the rocBLAS handle 
+HIP kernels are invoked in rocBLAS routines. rocBLAS handle is always associated with a stream. 
+rocBLAS handle pass its stream to the kernels inside the rocBLA routine.
+
+If users do not do anything explicitly, rocBLAS has already taken the default 0 stream for you. However, users can freely create a new stream (by hipStreamCreate) and bind it to the rocBLAS handle. 
         
       "rocblas_set_stream(rocblas_handle handle, hipStream_t stream_id)"
 
-Users can switch streams freely for a rocBLAS handle. rocBLAS handle will pass the user specified stream to the kernels inside the rocBLA routine. One rocBLAS routine, e.g. GEMV, only takes one stream in one invocation.   
+Users can switch streams freely for a rocBLAS handle. One rocBLAS routine, e.g. GEMV, only takes one stream in one invocation.   
 
 Also notice if users create a stream, they must destroy it finally. 
 
