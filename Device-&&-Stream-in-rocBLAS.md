@@ -29,7 +29,9 @@ However, users can freely create a new stream (by hipStreamCreate) and bind it t
         
       "rocblas_set_stream(rocblas_handle handle, hipStream_t stream_id)"
 
-Users can switch streams freely for a rocBLAS handle 
+Users can switch streams freely for a rocBLAS handle. rocBLAS handle will pass the user specified stream to the kernels inside the rocBLA routine. One rocBLAS routine, e.g. GEMV, only takes one stream in one invocation.   
+
+Also notice if users create a stream, they must destroy it finally. 
 
 ## Multiple stream and multiple device management
 If the system has 4 HIP devices, users can run 4 rocBLAS handles (or contexts) at 4 devices at the same time.
