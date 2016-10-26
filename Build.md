@@ -23,6 +23,8 @@ The rocFFT building may automatically download boost and google test libraries f
 ### Boost setup
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step.
 
+    sudo apt-get install libblas-dev
+
 1. cd BOOST_DIR/boost_1_62_0
 2. ./bootstrap.sh
 3. b2 -j 4 
@@ -66,6 +68,11 @@ While CMake finishes configuring the projects, it prints messages in the output 
 ### Debug Options
 
 Debug builds can be done by running cmake with '-DCMAKE_BUILD_TYPE=Debug', or by manually specifying build arguments with 'CFLAGS=MYCFLAGS CXXFLAGS=CFLAGS cmake -DCMAKE_BUILD_TYPE=Debug'.
+
+### Known Issues:
+
+* Because ROCm has bugs, you may not be able to build shared library.
+
 
 
 
