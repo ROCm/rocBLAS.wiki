@@ -23,7 +23,6 @@ The rocFFT building may automatically download boost and google test libraries f
 ### Boost setup
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step.
 
-    sudo apt-get install libblas-dev
 
 1. cd BOOST_DIR/boost_1_62_0
 2. ./bootstrap.sh
