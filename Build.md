@@ -16,7 +16,7 @@ rocBLAS does not provide Microsoft Visual Studio project files, makefiles, or an
 The rocBLAS library itself contains only one build dependency, but the included test and benchmark programs require several others.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
 * [Boost]( http://www.boost.org/ )
 * [GoogleTest]( https://code.google.com/p/googletest/ )
-* [CBLAS] (www.netlib.org/blas/)
+* [CBLAS, LAPACK] (www.netlib.org/blas/)
 
 The rocFFT building may automatically download boost and google test libraries for you. In that case, you may skip these two steps. 
 
@@ -35,10 +35,10 @@ When configuring gtest, it is also recommended to change `gtest_force_shared_crt
 
 ![googletest layout](Build.img/gtest.layout.png)
 
-### CBLAS setup
-Installing CBLAS is super easy on Ubuntu:
+### CBLAS & LAPACK setup
+Installing them is super easy on Ubuntu:
 
-* sudo apt-get install libblas-dev
+* sudo apt-get install libblas-dev liblapack-dev
 
 ## CMake rocBLAS Configuration
 
