@@ -4,7 +4,7 @@
 
 rocBLAS assume [AMD's ROCM] (https://radeonopencompute.github.io/)  or Nvidia's CUDA has been already installed on your machine. 
 
-ROCM only supports Ubuntu and Fedora. You can install ROCM on Ubuntu by "sudo apt-get install rocm".
+ROCM only supports Ubuntu and Fedora. Users can install ROCM on Ubuntu by "sudo apt-get install rocm".
 By default ROCM will be install in /opt/rocm/. 
 
 ## Using CMake build infrastructure 
@@ -26,7 +26,7 @@ Yet, when installing ROCM, a HIP already comes with ROCM (by default in /opt/roc
 ## Building with Cobalt or not
 
 Only the GEMM and TRSM routines in rocBLAS reply on the auto-tuning framework [Cobalt] (https://github.com/clMathLibraries/Cobalt). Other routines do not. 
-User can check/uncheck the "BUILD_WITH_COBALT" on cmake-gui to enable/disable Cobalt building. 
+Users can check/uncheck the "BUILD_WITH_COBALT" button on cmake-gui to enable/disable Cobalt building. 
 
 ## CMake rocBLAS Configuration
 
