@@ -42,9 +42,10 @@ While CMake finishes configuring the projects, it prints messages in the output 
 
 ## Required GPUs: [ROCM compatible GPUs](https://radeonopencompute.github.io/install.html)
 
-Initially, rocBLAS optimization target is fiji GPU, but runs on hawaii GPUs too. 
-Yet notice, as required by HIP, to run on hawaii GPU, users need to define an environment variable
-"ROCM_TARGET=hawaii". If users' GPU is fiji, users do not need to do anything. 
+Initially, rocBLAS optimization target is Fiji GPU, but runs on Hawaii GPUs too. 
+If users' GPU is Fiji, users do not need to do anything. 
+If Hawaii, as required by HIP, users need to define an environment variable
+"ROCM_TARGET=hawaii".
 
 ## Known issues:
 
