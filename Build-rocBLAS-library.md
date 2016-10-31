@@ -20,7 +20,7 @@ CMake provides a friendly GUI. We recommend users to use the cmake-gui.
 
 rocBLAS replies on [HIP] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/). By default, rocBLAS will automatically download the latest HIP github source code, build HIP from source and use the build HIP. This allows users always to have the latest HIP.
 
-Yet, when installing ROCM, a HIP already comes with ROCM (by default in /opt/rocm/hip, a stable version, but may not be the latest). Instead of building HIP from source, users can always point rocBLAS to the ROCM's HIP. To do this, users need to manually add an entry named "HIP_ROOT" to point to path "/opt/rocm/hip" on cmake-gui. This will disable building HIP.    
+Yet, when installing ROCM, a HIP already comes with ROCM (by default in /opt/rocm/hip, a stable version, but may not be the latest). Instead of building HIP from source, users can always point rocBLAS to the ROCM's HIP. To do this, users need to manually add an entry named "HIP_ROOT" on cmake-gui and let it point to path "/opt/rocm/hip" . This will disable building HIP.    
 
 
 ## Building with Cobalt or not
