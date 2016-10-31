@@ -40,8 +40,8 @@ After selecting the generator, CMake examines the system, locating all the proje
 
 While CMake finishes configuring the projects, it prints messages in the output log visible in the bottom textbox within the GUI; this states that CMake found the rocBLAS libraries. If not, CMake prints in RED text which libraries or header files are missing. This usually implies that the environment variables that CMake uses to find dependencies are not set up properly.  After the Configure button confirms that it can find all dependencies without error, clicking the "Generate" button generates the actual build files into the specified binaries directory.
 
-## Required GPUs:
-[ROCM compatible GPUs](https://radeonopencompute.github.io/install.html)
+## Required GPUs: [ROCM compatible GPUs](https://radeonopencompute.github.io/install.html)
+
 Initially, rocBLAS optimization target is fiji GPU, but runs on hawaii GPUs too. 
 Yet notice, as required by HIP, to run on hawaii GPU, users need to define an environment variable
 "ROCM_TARGET=hawaii"
