@@ -1,19 +1,8 @@
-## Using CMake build infrastructure 
-
-### Operating Systems
-
-rocBLAS is supported for Linux only. rocBLAS assume ROCM or CUDA has been already installed on your machine, e.g. /opt/rocm/
-
-### CMake Overview
-
-rocBLAS does not provide Microsoft Visual Studio project files, makefiles, or any other native build infrastructure for its examples. Instead, it includes a file named CMakeLists.txt in the root directory, and  uses CMake as a 'master' build system to GENERATE native build files, such as Visual Studio projects, nmake makefiles, UNIX makefiles, or Mac xcode projects.
-* **NOTE**: CMake is very similar to the autoconf tool 'configure', except it is cross-platform and it integrates many features in addition to building. With CMake the native OS build files are GENERATED, so changes made to the native build files are overwritten the next time CMake runs.
-
-[CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
 
 ## Build dependencies
 
-The rocBLAS library itself contains only one build dependency, but the included test and benchmark programs require several others.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
+The rocBLAS library itself contains only one build dependency (see wiki Build rocBLAS), but the included test and benchmark programs require several others.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
+
 * [Boost]( http://www.boost.org/ )
 * [GoogleTest]( https://code.google.com/p/googletest/ )
 * [CBLAS, LAPACK] (www.netlib.org/blas/)
