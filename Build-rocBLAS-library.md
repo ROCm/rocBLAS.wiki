@@ -14,11 +14,12 @@ rocBLAS does not provide Microsoft Visual Studio project files, makefiles, or an
 
 [CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
 CMake provides a friendly GUI. We recommend users to use the cmake-gui.
+
 ## HIP
 
 rocBLAS replies on [HIP] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/blob/master/docs/markdown/hip_porting_guide.md#porting-a-new-cuda-project%22%20aria-hidden=%22true%22%3E%3Cspan%20aria-hidden=%22true). By default, rocBLAS will automatically download the latest HIP github source code, build HIP from source and use the build HIP. This allows users always to have the latest HIP.
 
-However, instead of building HIP from source, users can always point rocBLAS's cmake to the ROCM's HIP (by default /opt/rocm/hip). To let rocBLAS use the ROCM's HIP, users can add an entry named "HIP_ROOT" to point to path "/opt/rocm/hip" on cmake-gui.    
+Yet, when installing ROCM, a HIP already comes with ROCM (by default in /opt/rocm/hip). Instead of building HIP from source, users can always point rocBLAS to the ROCM's HIP. To do this, users need to manually add an entry named "HIP_ROOT" to point to path "/opt/rocm/hip" on cmake-gui. This will disable building HIP.    
 
 
 ## Build dependencies
