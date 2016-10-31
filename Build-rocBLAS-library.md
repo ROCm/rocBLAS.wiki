@@ -15,7 +15,7 @@ rocBLAS does not provide Microsoft Visual Studio project files, makefiles, or an
 [CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
 CMake provides a friendly GUI. We recommend users to use the cmake-gui.
 
-## Using ROCM-HIP or building HIP from source
+## Building HIP from source or using ROCM's HIP
 
 rocBLAS replies on [HIP] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/blob/master/docs/markdown/hip_porting_guide.md#porting-a-new-cuda-project%22%20aria-hidden=%22true%22%3E%3Cspan%20aria-hidden=%22true). By default, rocBLAS will automatically download the latest HIP github source code, build HIP from source and use the build HIP. This allows users always to have the latest HIP.
 
