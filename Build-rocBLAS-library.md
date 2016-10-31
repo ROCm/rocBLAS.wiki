@@ -15,19 +15,19 @@ rocBLAS does not provide Microsoft Visual Studio project files, makefiles, or an
 [CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
 CMake provides a friendly GUI. We recommend users to use the cmake-gui.
 
-## HIP
+## Using ROCM-HIP or building HIP from source
 
 rocBLAS replies on [HIP] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/blob/master/docs/markdown/hip_porting_guide.md#porting-a-new-cuda-project%22%20aria-hidden=%22true%22%3E%3Cspan%20aria-hidden=%22true). By default, rocBLAS will automatically download the latest HIP github source code, build HIP from source and use the build HIP. This allows users always to have the latest HIP.
 
 Yet, when installing ROCM, a HIP already comes with ROCM (by default in /opt/rocm/hip). Instead of building HIP from source, users can always point rocBLAS to the ROCM's HIP. To do this, users need to manually add an entry named "HIP_ROOT" to point to path "/opt/rocm/hip" on cmake-gui. This will disable building HIP.    
 
 
-## Build dependencies
+## Building with Cobalt or not
 
 Only the GEMM and TRSM routines in rocBLAS reply on the auto-tuning framework [Cobalt] (https://github.com/clMathLibraries/Cobalt). Other routines do not. 
 User can check/uncheck the "BUILD_WITH_COBALT" on cmake-gui to enable/disable Cobalt building. 
 
 
-## Known Issues:
+## Known issues:
 
 * Because ROCM has bugs, users may not be able to build shared library.
