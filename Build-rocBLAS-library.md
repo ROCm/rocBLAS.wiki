@@ -15,6 +15,7 @@ rocBLAS does not provide Microsoft Visual Studio project files, makefiles, or an
 [CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
 CMake provides a friendly GUI. We recommend users to use the cmake-gui.
 
+
 ## Building HIP from source or using ROCM's HIP
 
 rocBLAS replies on [HIP] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/blob/master/docs/markdown/hip_porting_guide.md#porting-a-new-cuda-project%22%20aria-hidden=%22true%22%3E%3Cspan%20aria-hidden=%22true). By default, rocBLAS will automatically download the latest HIP github source code, build HIP from source and use the build HIP. This allows users always to have the latest HIP.
@@ -26,6 +27,18 @@ Yet, when installing ROCM, a HIP already comes with ROCM (by default in /opt/roc
 
 Only the GEMM and TRSM routines in rocBLAS reply on the auto-tuning framework [Cobalt] (https://github.com/clMathLibraries/Cobalt). Other routines do not. 
 User can check/uncheck the "BUILD_WITH_COBALT" on cmake-gui to enable/disable Cobalt building. 
+
+## CMake rocBLAS Configuration
+
+With all of the pre-requisite dependencies downloaded, compiled and set up, CMake automates the creation of build environments in a cross-platform manner, generating native build files for a respective platform. When launched, it inspects the host computer and searches for all the tools, SDKs, libraries, and code necessary to build the project.
+
+CMake ships with several interfaces to help a developer generate native build files. For X/Windows-based systems, CMake has a GUI interface called CMake-gui that incorporates the traditional point-and-click conventions for buttons, list boxes, and search boxes. On linux, cmake-gui is typically installed in a separate package from cmake; search for cmake-gui using the package managers search mechanism. For CLI-based functionality (including CMD from Windows), CMake has a native command-line executable (the GUI is just a wrapper around the command line). The command line executable is useful for scripting purposes, such as might be used with automated and continuous build systems.
+
+The rocBLAS source directory contains the initial CMake files necessary for configuring rocBLAS. In the CMake Window, enter the source code and binary URIs as given in the image below, and select Configure. You can also use the 'Browse Source ...' and "Browse Build..." buttons to navigate to the source root and binary folder. 
+
+After selecting the generator, CMake examines the system, locating all the project dependencies and properties, which appear in the properties box in RED.
+
+While CMake finishes configuring the projects, it prints messages in the output log visible in the bottom textbox within the GUI; this states that CMake found the rocBLAS libraries. If not, CMake prints in RED text which libraries or header files are missing. This usually implies that the environment variables that CMake uses to find dependencies are not set up properly.  After the Configure button confirms that it can find all dependencies without error, clicking the "Generate" button generates the actual build files into the specified binaries directory.
 
 
 ## Known issues:
