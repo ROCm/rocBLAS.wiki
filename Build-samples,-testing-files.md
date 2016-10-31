@@ -4,17 +4,25 @@
 After building rocBLAS library, users can build samples by checking "BUILD_CLIENT_SAMPLES" on cmake-gui. 
 Samples do NOT require any Build dependencies discussed in the following section.  
 
-Users are encouraged to read the sample code to see how to call rocblas library routine.
+Users are encouraged to read the sample code to see how to call rocBLAS library routine.
 
-## Build dependencies for client-benchmark, client-test
+## Build dependencies for client-benchmark, client-test (Expert users only)
 
-The rocBLAS library itself contains only one build dependency (see wiki Build rocBLAS library), but the included test and benchmark programs require several others.  CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
+The rocBLAS library itself and samples do NOT rely on these build dependency, but the included test and benchmark programs require several others. 
+This section is for expert users who are familiar with google test and boost.  
+CMake makes it easy to manage dependencies, but they must be compiled beforehand, with the proper environment variables declared to point to them.  The build dependencies include:
 
+* [CBLAS, LAPACK] (www.netlib.org/blas/)
 * [Boost]( http://www.boost.org/ )
 * [GoogleTest]( https://code.google.com/p/googletest/ )
-* [CBLAS, LAPACK] (www.netlib.org/blas/)
 
 The rocBLAS building may automatically download boost and google test libraries for you. In that case, you may skip these two steps. 
+
+### CBLAS & LAPACK setup
+rocBLAS use CBLAS and LAPACK as the gold CPU library to compare against.
+Installing them is super easy on Ubuntu:
+
+* sudo apt-get install libblas-dev liblapack-dev
 
 ### Boost setup
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step.
@@ -31,8 +39,3 @@ When configuring gtest, it is also recommended to change `gtest_force_shared_crt
 
 ![googletest layout](Build.img/gtest.layout.png)
 
-### CBLAS & LAPACK setup
-rocBLAS use CBLAS and LAPACK as the gold CPU library to compare against.
-Installing them is super easy on Ubuntu:
-
-* sudo apt-get install libblas-dev liblapack-dev
