@@ -14,7 +14,7 @@ The rocBLAS library itself contains only one build dependency (see wiki Build ro
 * [GoogleTest]( https://code.google.com/p/googletest/ )
 * [CBLAS, LAPACK] (www.netlib.org/blas/)
 
-The rocFFT building may automatically download boost and google test libraries for you. In that case, you may skip these two steps. 
+The rocBLAS building may automatically download boost and google test libraries for you. In that case, you may skip these two steps. 
 
 ### Boost setup
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, and then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step.
