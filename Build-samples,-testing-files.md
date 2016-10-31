@@ -32,6 +32,7 @@ When configuring gtest, it is also recommended to change `gtest_force_shared_crt
 ![googletest layout](Build.img/gtest.layout.png)
 
 ### CBLAS & LAPACK setup
+rocBLAS use CBLAS and LAPACK as the gold CPU library to compare against.
 Installing them is super easy on Ubuntu:
 
 * sudo apt-get install libblas-dev liblapack-dev
