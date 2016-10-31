@@ -24,7 +24,7 @@ Yet, when installing ROCM, a HIP already comes with ROCM (by default in /opt/roc
 
 ## Build dependencies
 
-The rocBLAS GEMM and TRSM reply on an auto-tuning framework [Cobalt] (https://github.com/clMathLibraries/Cobalt). Other routines do not. 
+Only the GEMM and TRSM routines in rocBLAS reply on the auto-tuning framework [Cobalt] (https://github.com/clMathLibraries/Cobalt). Other routines do not. 
 User can check/uncheck the "BUILD_WITH_COBALT" on cmake-gui to enable/disable Cobalt building. 
 
 
