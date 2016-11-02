@@ -1,16 +1,16 @@
-#include <stdlib.h>
-#include <stdio.h>
-#include <vector>
+`#include <stdlib.h>`
 
-#include "rocblas.h"
-#include "utility.h"
+`#include <stdio.h>`
 
-using namespace std;
+`#include <vector>`
 
-/* ============================================================================================ */
+`#include "rocblas.h"`
 
-int main()
-{
+`#include "utility.h"` 
+
+`using namespace std;`
+
+`int main() {`
 
     rocblas_int N = 10240;
     rocblas_status status = rocblas_status_success;
@@ -21,33 +21,29 @@ int main()
     vector<float> hz(N);
     float *dx;
 
-    double gpu_time_used;
-
     rocblas_handle handle;
     rocblas_create_handle(&handle);
 
     //allocate memory on device
     hipMalloc(&dx, N * sizeof(float));
 
-    //Initial Data on CPU
+    //Initial Data on CPU, rocblas_init is declared in utility.h 
     srand(1);
     rocblas_init<float>(hx, 1, N, 1);
 
-    //copy vector is easy in SfloatL; hz = hx: save a copy in hz which will be output of CPU BLAS
+    //copy vector is easy in STL; save a copy in hz which will be output of CPU BLAS
     hz = hx;
 
     hipMemcpy(dx, hx.data(), sizeof(float)*N, hipMemcpyHostToDevice);
 
     printf("N        rocblas(us)     \n");
 
-    gpu_time_used = get_time_us();// in microseconds
-
 
     /* =====================================================================
-         ROCBLAS  template interface
+         ROCBLAS  C interface
     =================================================================== */
 
-    status = rocblas_scal<float>(handle,
+    status = rocblas_sscal(handle,
                     N,
                     &alpha,
                     dx, 1);
@@ -56,7 +52,6 @@ int main()
     }
 
 
-    gpu_time_used = get_time_us() - gpu_time_used;
 
     //copy output from device to CPU
     hipMemcpy(hx.data(), dx, sizeof(float)*N, hipMemcpyDeviceToHost);
@@ -69,10 +64,7 @@ int main()
         }
     }
 
-    printf("%d    %8.2f        \n", (int)N, gpu_time_used);
-
-
     hipFree(dx);
     rocblas_destroy_handle(handle);
     return rocblas_status_success;
-}
+}`
