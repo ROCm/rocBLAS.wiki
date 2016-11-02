@@ -16,7 +16,6 @@
     rocblas_status status = rocblas_status_success;
     float alpha = 10.0;
 
-    //Naming: dX is in GPU (device) memory. hK is in CPU (host) memory, plz follow this practice
     vector<float> hx(N);
     vector<float> hz(N);
     float *dx;
