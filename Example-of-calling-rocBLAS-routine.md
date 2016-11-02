@@ -30,17 +30,12 @@
     srand(1);
     rocblas_init<float>(hx, 1, N, 1);
 
-    //copy vector is easy in STL; save a copy in hz which will be output of CPU BLAS
+    //save a copy in hz
     hz = hx;
 
     hipMemcpy(dx, hx.data(), sizeof(float)*N, hipMemcpyHostToDevice);
 
     printf("N        rocblas(us)     \n");
-
-
-    /* =====================================================================
-         ROCBLAS  C interface
-    =================================================================== */
 
     status = rocblas_sscal(handle,
                     N,
@@ -50,9 +45,7 @@
         return status;
     }
 
-
-
-    //copy output from device to CPU
+    //copy output from device memory to host memory
     hipMemcpy(hx.data(), dx, sizeof(float)*N, hipMemcpyDeviceToHost);
 
     //verify rocblas_scal result
