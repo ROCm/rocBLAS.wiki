@@ -59,4 +59,4 @@
     hipFree(dx);
     rocblas_destroy_handle(handle);
     return 0;
-}`
+`}`
