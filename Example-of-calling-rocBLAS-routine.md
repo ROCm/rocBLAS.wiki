@@ -66,5 +66,5 @@
 
     hipFree(dx);
     rocblas_destroy_handle(handle);
-    return rocblas_status_success;
+    return 0;
 }`
