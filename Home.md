@@ -1,1 +1,1 @@
-Welcome to the rocBLAS wiki!
+The right column "Pages" contains information about rocBLAS building and design
