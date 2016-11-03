@@ -13,7 +13,6 @@
 `int main() {`
 
     rocblas_int N = 10240;
-    rocblas_status status = rocblas_status_success;
     float alpha = 10.0;
 
     vector<float> hx(N);
@@ -35,15 +34,7 @@
 
     hipMemcpy(dx, hx.data(), sizeof(float)*N, hipMemcpyHostToDevice);
 
-    printf("N        rocblas(us)     \n");
-
-    status = rocblas_sscal(handle,
-                    N,
-                    &alpha,
-                    dx, 1);
-    if (status != rocblas_status_success) {
-        return status;
-    }
+    rocblas_sscal(handle, N, &alpha, dx, 1);
 
     //copy output from device memory to host memory
     hipMemcpy(hx.data(), dx, sizeof(float)*N, hipMemcpyDeviceToHost);
