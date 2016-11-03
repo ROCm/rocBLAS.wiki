@@ -37,9 +37,9 @@ Users can switch streams freely for a rocBLAS handle. One rocBLAS routine, e.g. 
 Also notice if users create a stream, they must destroy it finally. 
 
 ## Multiple stream and multiple device management
-If the system has 4 HIP devices, users can run 4 rocBLAS handles (or contexts) at 4 devices at the same time.
+I use an example to illustrate. 
+Say, if the system has 4 HIP devices, users can run 4 rocBLAS handles (or contexts) at 4 devices at the same time.
 but can NOT run a single rocblas handle at 4 devices.
-
 User can run 4 multiple streams on the 4 devices.
 
 
