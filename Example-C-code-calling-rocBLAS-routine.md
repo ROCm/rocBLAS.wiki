@@ -47,7 +47,7 @@
         if(error > tolerance){
 	    printf("error in element %d: CPU=%f, GPU=%f ", i, hz[i]*alpha, hx[i]);
 	    break;
-	}
+        }
     }
 	
     if(error > tolerance){
