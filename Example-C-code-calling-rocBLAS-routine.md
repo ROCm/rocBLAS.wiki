@@ -44,11 +44,11 @@
     //verify rocblas_scal result
     for(rocblas_int i=0;i<N;i++){
         error = fabs(hz[i]*alpha - hx[i]);
-	if(error > tolerance){
+        if(error > tolerance){
 	    printf("error in element %d: CPU=%f, GPU=%f ", i, hz[i]*alpha, hx[i]);
 	    break;
 	}
-     }
+    }
 	
     if(error > tolerance){
         printf("SCAL Failed !\n");
