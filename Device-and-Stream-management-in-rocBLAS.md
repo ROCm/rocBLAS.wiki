@@ -20,7 +20,7 @@ Users CANNOT switch devices between rocblas_create_handle() and rocblas_destroy_
 If users want to change device, they must destroy the current handle, and create another rocBLAS handle (context). 
 
 ## Stream management
-HIP kernels always need a stream (or called queue, they are the same thing). 
+HIP kernels are always launched in a stream (or called queue, they are the same thing). 
 
 If users do not explicitly specify a stream, the system by default provides a 0 stream. This default stream is maintained by system. Users cannot create or destroy the default stream.
 
