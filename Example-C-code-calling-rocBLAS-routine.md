@@ -49,7 +49,7 @@
 	    break;
         }
     }
-	
+
     if(error > tolerance){
         printf("SCAL Failed !\n");
     }
@@ -61,3 +61,10 @@
     rocblas_destroy_handle(handle);
     return 0;
 `}`
+
+
+	
+=================================
+Compilation: 
+
+The recommend host compiler is hipcc (alias of hcc). Using gcc will lead to compilation error currently.   
