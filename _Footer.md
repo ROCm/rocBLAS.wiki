@@ -1,0 +1,1 @@
+The host recommend compiler is hcc. Using gcc will cause compilation error.  
