@@ -67,4 +67,4 @@
 =================================
 Compilation: 
 
-The recommend host compiler is hipcc (alias of hcc). Using gcc will lead to compilation error currently.   
+The recommend host compiler is [hipcc] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/) (an alias of hcc). Using gcc will lead to compilation error currently.   
