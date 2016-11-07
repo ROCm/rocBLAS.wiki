@@ -51,4 +51,4 @@ If Hawaii, as required by HIP, users need to define an environment variable
 
 * Because ROCM has bugs, users may not be able to build shared library.
 * Cannot find "/include" in building. That is a CMakefile bugs. Temporary solution: go to the directory containing / and "sudo mkdir include" on Ubuntu.
-* Starting from ROCM-1.3. HIP changes the layout. Instead of including <hip_runtime.h>, users have to include <hip/hip_runtime.h>
+* Starting from ROCM-1.3. HIP changes the layout. Instead of including `<hip_runtime.h>` , users have to include `<hip/hip_runtime.h>`
