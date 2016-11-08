@@ -15,6 +15,7 @@ rocBLAS does not provide Microsoft Visual Studio project files, makefiles, or an
 [CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
 CMake provides a friendly GUI. We recommend users to use the cmake-gui.
 
+In case you cannot enable cmake-gui. You can run ccmake. Read this [ccmake article] (https://cmake.org/runningcmake/) for more details.
 
 ## Building HIP from source or using ROCM's HIP
 
