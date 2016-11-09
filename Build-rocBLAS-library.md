@@ -19,7 +19,7 @@ In case you cannot enable cmake-gui. You can run ccmake. Read this [ccmake artic
 
 ## Building HIP from source or using ROCM's HIP
 
-rocBLAS replies on [HIP] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/). By default, rocBLAS will automatically download the latest HIP github source code, build HIP from source and use the build HIP. This allows users always to have the latest HIP.
+rocBLAS relies on [HIP] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/). By default, rocBLAS will automatically download the latest HIP github source code, build HIP from source and use the build HIP. This allows users always to have the latest HIP.
 
 Yet, when installing ROCM, a HIP already comes with ROCM (by default in /opt/rocm/hip, a stable version, but may not be the latest). Instead of building HIP from source, users can always point rocBLAS to the ROCM's HIP. To do this, users need to manually add an entry named "HIP_ROOT" on cmake-gui and let it point to path "/opt/rocm/hip" . This will disable building HIP.    
 
@@ -53,3 +53,4 @@ If Hawaii, as required by HIP, users need to define an environment variable
 * Because ROCM has bugs, users may not be able to build shared library.
 * Cannot find "/include" in building. That is a CMakefile bugs. Temporary solution: go to the directory containing / and "sudo mkdir include" on Ubuntu.
 * Starting from ROCM-1.3. HIP changes the layout. Instead of including `<hip_runtime.h>` , users have to include `<hip/hip_runtime.h>`
+* With Cobalt building enabled, the totally building library time is around 1hours on a 8-core Intel CPU with parallel building. Because Coblat has many *.cpp files. Without Cobalt, the building time should be finished in minutes. 
