@@ -1,45 +1,33 @@
 
 ## HIP Device management
 
-hipSetDevice() & hipGetDevice() are HIP device management APIs. They are NOT part of BLAS library routines.
+hipSetDevice() & hipGetDevice() are HIP device management APIs. They are NOT part of the rocBLAS API.
 
-Before any HIP kernel invocation (including rocBLAS), users always need to call the hipSetDevice() to set a device,e.g. device 1. If users do not explicitly call it, the system by default set it as device 0. Until users explicitly call another hipSetDevice() to reset to another device, their following HIP kernels are always launched on device 1.
+Before a HIP kernel invocation (including rocBLAS), users need to call hipSetDevice() to set a device,e.g. device 1. If
+users do not explicitly call it, the system by default sets it as device 0.  Unless users explicitly call
+hipSetDevice() to set to another device, their HIP kernels are always launched on device 0.
 
-The above is a HIP (also CUDA) device management approach and has nothing to do with rocBLAS.
-rocBLAS honors the above and assume users have already set the device before any rocBLAS routine call.
+The behavior above is a HIP (and CUDA) device management strategy and has nothing to do with rocBLAS.  rocBLAS honors the
+behavior above and assumes users have already set the device before a rocBLAS routine call.
 
-Once users set the device, they create a handle by
+Once users set the device, they create a handle with `rocblas_status rocblas_create_handle(rocblas_handle *handle)`
 
-      `rocblas_status rocblas_create_handle(rocblas_handle *handle)`
+Subsequent rocBLAS routines take this handle as an input parameter. rocBLAS ONLY queries (by hipGetDevice) the user's device; rocBLAS but does NOT set the device for users. If rocBLAS does not see a valid device, it returns an error message to users. It is the users' responsibility to provide a valid device to rocBLAS and ensure the device safety as explained soon.
 
-The subsequent rocBLAS routines take this handle. rocBLAS ONLY query (by hipGetDevice) the user's device 
-rocBLAS but does NOT set a device for users. If rocBLAS does not see a valid device, it will return error message to users. It is users' responsibility to provide a valid device to rocBLAS, and ensure the device safety as explained soon.
-
-Users CANNOT switch devices between rocblas_create_handle() and rocblas_destroy_handle() like the cuBLAS requires.
-
-If users want to change device, they must destroy the current handle, and create another rocBLAS handle (context). 
+Users CANNOT switch devices between rocblas_create_handle() and rocblas_destroy_handle() like cuBLAS supports.  If users
+want to change device, they must destroy the current handle, and create another rocBLAS handle (context).
 
 ## Stream management
-HIP kernels are always launched in a stream (or called queue, they are the same thing). 
+HIP kernels are always launched in a queue (otherwise known as a stream, they are the same thing).
 
-If users do not explicitly specify a stream, the system by default provides a 0 stream. This default stream is maintained by system. Users cannot create or destroy the default stream.
+If users do not explicitly specify a stream, the system provides a default stream,  maintained by the system. Users cannot create
+or destroy the default stream.  Howevers, users can freely create new streams (with hipStreamCreate) and bind it to the
+rocBLAS handle: `rocblas_set_stream(rocblas_handle handle, hipStream_t stream_id)`  HIP kernels are invoked in rocBLAS
+routines. The rocBLAS handles are always associated with a stream, and rocBLAS passes its stream to the kernels in the
+routine itself.  One rocBLAS routine only takes one stream in a single invocation.  If users create a stream, they are
+responsible for destroying it.
 
-HIP kernels are invoked in rocBLAS routines. rocBLAS handle is always associated with a stream. 
-rocBLAS handle pass its stream to the kernels in the rocBLAS routine.
-
-If users do not do anything, rocBLAS has already taken the default 0 stream for them. However, users can freely create a new stream (with hipStreamCreate) and bind it to the rocBLAS handle. 
-        
-      `rocblas_set_stream(rocblas_handle handle, hipStream_t stream_id)`
-
-Users can switch streams freely for a rocBLAS handle. One rocBLAS routine only takes one stream in one invocation.   
-
-Also notice if users create a stream, they must destroy it finally. 
-
-## Multiple stream and multiple device management
-I use an example to illustrate it. 
-Say, if the system has 4 HIP devices, users can run 4 rocBLAS handles (or called contexts) on 4 devices at the same time.
-but can NOT run a single rocBLAS handle at 4 devices.
-User can also run 4 multiple streams on the 4 devices.
-
-
-
+## Multiple streams and multiple devices
+If the system under test has 4 HIP devices, users can run 4 rocBLAS handles (otherwise known as contexts) on 4 devices
+concurrently, but can NOT run a single rocBLAS handle on 4 discrete devices.  Each handle is associated with a particular
+singular device, and a new handle should be created for each additional device.
