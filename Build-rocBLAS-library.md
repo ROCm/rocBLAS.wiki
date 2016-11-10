@@ -28,10 +28,10 @@ named "HIP_ROOT" into cmake configuration with it pointing to the hip path "/opt
 HIP.  One can refer to the [Jenkinsfile](https://github.com/clMathLibraries/rocBLAS/blob/master/Jenkinsfile) located in
 the root of the rocBLAS repository for an example of a script driven build instructions
 
-## Building with Cobalt or not
+## Building with Tensile or not
 
-Only the L3 routines GEMM and TRSM routines rely on the auto-tuning framework [Cobalt] (https://github.com/clMathLibraries/Cobalt).
-Other routines do not.  Users can check/uncheck the "BUILD_WITH_COBALT" button on cmake-gui to enable/disable Cobalt building.
+Only the L3 routines GEMM and TRSM routines rely on the auto-tuning framework [Tensile] (https://github.com/clMathLibraries/Tensile).
+Other routines do not.  Users can check/uncheck the "BUILD_WITH_TENSILE" button on cmake-gui to enable/disable Tensile building.
 
 ## Required GPUs: [ROCM compatible GPUs](https://radeonopencompute.github.io/install.html)
 
@@ -40,4 +40,4 @@ to do anything.  If Hawaii, as required by HIP, users need to define an environm
 
 ## Known issues:
 * There are bugs in the ROCm compiler stack that prevent users from building shared libraries (as of ROCm v1.3).  Static libraries are available.
-* With the Cobalt build enabled, the library total build time is over 1 hour on a 8-core Intel CPU with parallel building, because Cobalt generates many *.cpp files. Disabling Cobalt, the build time should be finished in minutes. 
+* With the Tensile build enabled, the library total build time is over 1 hour on a 8-core Intel CPU with parallel building, because Tensile generates many *.cpp files. Disabling Tensile, the build time should be finished in minutes. 
