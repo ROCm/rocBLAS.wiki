@@ -3,7 +3,7 @@ The rocBLAS library proper and rocBLAS samples do NOT have external build depend
 programs do have several dependencies.
 
 ## Building client-samples
-After building rocBLAS library, users can build samples by defining "BUILD_CLIENT_SAMPLES=ON" in cmake.
+After building rocBLAS library, users can build samples by defining "BUILD_CLIENT_SAMPLES=ON" in cmake or make sure this button is checked in cmake-gui if you are using cmake-gui.
 Samples do NOT require any build dependencies discussed in the following section.  
 
 Users are encouraged to read the sample code as an illustration for how to call rocBLAS library routines.
