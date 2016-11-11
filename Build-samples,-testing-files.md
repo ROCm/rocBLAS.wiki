@@ -1,4 +1,4 @@
-## Notice : Before reading this article, please read wiki page "[Build rocBLAS library](Build-rocBLAS-library.md)" first
+## Notice : Before reading this article, please read wiki page "[Build rocBLAS library](Build-rocBLAS-library.md)" first on the ride side
 The rocBLAS library proper and rocBLAS samples do NOT have external build dependencies.  The rocBLAS test and benchmark
 programs do have several dependencies.
 
