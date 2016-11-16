@@ -16,7 +16,7 @@ specify to the build system where those dependencies are by defining the followi
 * [GTEST_ROOT](https://code.google.com/p/googletest/)
 * [LAPACK_ROOT](www.netlib.org/blas/)
 * [HIP_ROOT](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/)
-* clang-3.5 host compiler 
+* [clang-3.5] (http://clang.llvm.org/) as the host compiler 
 
 ### CBLAS & LAPACK setup
 rocBLAS use CBLAS and LAPACK as the reference CPU library to compare results against.
