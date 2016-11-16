@@ -16,6 +16,7 @@ specify to the build system where those dependencies are by defining the followi
 * [GTEST_ROOT](https://code.google.com/p/googletest/)
 * [LAPACK_ROOT](www.netlib.org/blas/)
 * [HIP_ROOT](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/)
+* clang-3.5 host compiler 
 
 ### CBLAS & LAPACK setup
 rocBLAS use CBLAS and LAPACK as the reference CPU library to compare results against.
@@ -39,3 +40,9 @@ Googletest is provided in source form, and the recommendation from  project main
 compile the googletest library with the same compiler they plan to compile their own projects.  The rocBLAS library will
 attempt to download and build it's own copy of googletest by default, but if the GTEST_ROOT cmake configuration variable is
 supplied during cmake configuration time, that copy of googletest will be linked instead.
+
+### clang-3.5
+Choose clang as your host compiler in cmake-gui or ccmake. 
+By default, clang-3.5 should be already installed on your Ubuntu.
+If not, you can install it by "sudo apt-get install clang-3.5"
+
