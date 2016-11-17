@@ -3,6 +3,9 @@
 rocBLAS is written with HiP so it
  can run with [AMD's ROCM] (https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware installed on your machine.
 
+### Choose platform
+Choose platform on cmake-gui or ccmake. 
+
 For AMD platform, ROCM currently supports Ubuntu and Fedora, and users can install ROCM on Ubuntu with `sudo apt-get install rocm`.
 
 For NVIDIA platform, please see the blog "Setting up enviroment on NVIDIA platform" on the right side first. 
