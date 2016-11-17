@@ -33,6 +33,6 @@ add `/opt/rocm/hip/bin` in your environment variable
 
 
 ### Choose platform
-choose platform as NVIDIA on cmake-gui or ccmake.
+choose platform as NVIDIA on cmake-gui or ccmake. The following steps will be the same as described in blog "Building rocBLAS on AMD platform"
 
 
