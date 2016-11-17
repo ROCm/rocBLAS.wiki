@@ -1,4 +1,4 @@
-### Install [CUDA] [https://developer.nvidia.com/cuda-downloads] 
+### Install [CUDA] (https://developer.nvidia.com/cuda-downloads) 
 
 
 ### Add the ROCm apt repository
