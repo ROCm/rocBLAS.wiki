@@ -32,7 +32,7 @@ It will shows
 `HIP_PLATFORM : nvcc`
 `CPP_CONFIG   :  -D__HIP_PLATFORM_NVCC__=  -I/opt/rocm/hip/bin/include -I/usr/local/cuda/include`
 
-add `/opt/rocm/hip/bin` in your environment variable
+add nvcc and `/opt/rocm/hip/bin` in your environment variable
 
 
 
