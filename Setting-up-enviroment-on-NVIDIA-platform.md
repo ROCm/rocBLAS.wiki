@@ -9,7 +9,7 @@ For Debian based systems, like Ubuntu, configure the Debian ROCm repository as f
 
 `sudo sh -c 'echo deb [arch=amd64] http://packages.amd.com/rocm/apt/debian/ xenial main > /etc/apt/sources.list.d/rocm.list'`
 
-### Install or Update
+### Update and install
 
 Next, update the apt-get repository list and install/update the hip_nvcc package:
 
