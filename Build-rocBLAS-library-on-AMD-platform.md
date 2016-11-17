@@ -35,10 +35,11 @@ the root of the rocBLAS repository for an example of a script driven build instr
 Only the L3 routines GEMM and TRSM routines rely on the auto-tuning framework [Tensile] (https://github.com/clMathLibraries/Tensile).
 Other routines do not.  Users can check/uncheck the "BUILD_WITH_TENSILE" button on cmake-gui to enable/disable Tensile building.
 
-## Required GPUs: [ROCM compatible GPUs](https://radeonopencompute.github.io/install.html)
+## Required AMD GPUs: [ROCM compatible GPUs](https://radeonopencompute.github.io/install.html)
 
 Initially, rocBLAS optimization target is Fiji GPU, but runs on Hawaii GPUs too.  If users' GPU is Fiji, users do not need
 to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
+
 
 ## Known issues:
 * There are bugs in the ROCm compiler stack that prevent users from building shared libraries (as of ROCm v1.3).  Static libraries are available.
