@@ -5,6 +5,8 @@ rocBLAS is written with HiP so it
 
 ROCM currently supports Ubuntu and Fedora, and users can install ROCM on Ubuntu with "sudo apt-get install rocm".
 
+For NVIDIA platform, please see the blog "Setting up enviroment on NVIDIA platform" on the right side first. 
+
 ## Using CMake build infrastructure
 
 rocBLAS does not provide Microsoft Visual Studio project files, makefiles, or other native build infrastructure. Instead,
