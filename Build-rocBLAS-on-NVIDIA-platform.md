@@ -31,3 +31,8 @@ It will shows
 
 add `/opt/rocm/hip/bin` in your environment variable
 
+
+### Choose platform
+choose platform as NVIDIA on cmake-gui or ccmake. please see 
+
+
