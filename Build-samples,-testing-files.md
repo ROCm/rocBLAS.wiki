@@ -10,7 +10,7 @@ Users are encouraged to read the sample code as an illustration for how to call 
 
 # Build dependencies for client-benchmark, client-test
 This section is for expert users familiar with managing dependencies.  The CMake can make it easy to manage dependencies by
-by automatically downloading and buildign them for you.  If you wish to use pre-compiled dependencies, you can
+by automatically downloading and building them for you.  If you wish to use pre-compiled dependencies, you can
 specify to the build system where those dependencies are by defining the following cmake variables:
 * [BOOST_ROOT](http://www.boost.org/)
 * [GTEST_ROOT](https://code.google.com/p/googletest/)
@@ -35,7 +35,7 @@ Boost is provided in source form, and needs to be compiled by the user.  After e
 3. b2 -j $(cores) --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
 4. export BOOST_ROOT={INSTALL_DIR}/boost_1_62_0
 
-### Googletest setup
+### Googletest setup (only recommended for expert users)
 Googletest is provided in source form, and the recommendation from  project maintainers is for dependent projects to
 compile the googletest library with the same compiler they plan to compile their own projects.  The rocBLAS library will
 attempt to download and build it's own copy of googletest by default, but if the GTEST_ROOT cmake configuration variable is
