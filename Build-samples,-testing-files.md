@@ -1,14 +1,16 @@
-## Notice : Before reading this article, please read wiki page "[Build rocBLAS library](Build-rocBLAS-library.md)" first on the right side
-The rocBLAS library proper and rocBLAS samples do NOT have external build dependencies.  The rocBLAS test and benchmark
-programs do have several dependencies.
+## Notice : Before reading this article, please read wiki page "[Build rocBLAS library](Build-rocBLAS-library.md)" first on the right side. Before your proceed, you must have already build rocblas library successfully.
+The rocBLAS library itself and rocBLAS samples do NOT have external build dependencies demonstrated here, but the rocBLAS test and benchmark programs do have.
 
 ## Building client-samples
-After building rocBLAS library, users can build samples by defining "BUILD_CLIENT_SAMPLES=ON" in cmake or make sure this button is checked in cmake-gui if you are using cmake-gui.
+After building rocBLAS library, users can build samples by check"BUILD_CLIENT_SAMPLES=ON" in cmake or make sure this button is checked in cmake-gui if you are using cmake-gui.
 Samples do NOT require any build dependencies discussed in the following section.  
 
 Users are encouraged to read the sample code as an illustration for how to call rocBLAS library routines.
 
 # Build dependencies for client-benchmark, client-test
+* client-benchmark, users need to check "BUILD_CLIENT_BENCHMARK=ON"
+* client-test, users need to check "BUILD_CLIENT_TEST=ON" (Only for export users)
+ 
 This section is for expert users familiar with managing dependencies.  The CMake can make it easy to manage dependencies by
 by automatically downloading and building them for you.  If you wish to use pre-compiled dependencies, you can
 specify to the build system where those dependencies are by defining the following cmake variables:
@@ -31,7 +33,7 @@ Boost is provided in source form, and needs to be compiled by the user.  After e
  subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is the installed boost directory on your machine. By default, it is usually /usr/local/. But please make sure. 
 
 1. cd {SOURCE_DIR}/boost_1_62_0
-2. ./bootstrap.sh
+2. ./bootstrap.sh (please --help to see how to compile with clang compiler)
 3. b2 -j $(cores) --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
 4. export BOOST_ROOT={INSTALL_DIR}/boost_1_62_0
 
