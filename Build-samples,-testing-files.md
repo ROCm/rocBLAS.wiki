@@ -34,10 +34,9 @@ Pre-installing is super easy on Ubuntu, otherwise the cmake build system will do
 * sudo apt install libblas-dev liblapack-dev
 
 ### Boost setup
-Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the
- bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The
+Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The
  following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to
- subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is the installed boost directory on your machine. By default, it is usually /usr/local/. But please make sure. 
+ subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is the your specified installed boost directory on your machine. If you do not specify, it is /usr/local/ by default. But please make sure. 
 
 1. cd {SOURCE_DIR}/boost_1_62_0
 2. ./bootstrap.sh --with-toolset=clang --prefix={INSTALL_DIR} (please --help to see more)
