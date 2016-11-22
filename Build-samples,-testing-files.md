@@ -19,7 +19,6 @@ specify to the build system where those dependencies are by defining the followi
 * [BOOST_ROOT](http://www.boost.org/)
 * [GTEST_ROOT](https://code.google.com/p/googletest/)
 * [LAPACK_ROOT](www.netlib.org/blas/)
-* [HIP_ROOT](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/)
 
 
 ### clang-3.5
