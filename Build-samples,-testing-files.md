@@ -2,14 +2,14 @@
 The rocBLAS library itself and rocBLAS samples do NOT have external build dependencies demonstrated here, but the rocBLAS test and benchmark programs do have.
 
 ## Building client-samples
-After building rocBLAS library, users can build samples by check"BUILD_CLIENT_SAMPLES=ON" in cmake or make sure this button is checked in cmake-gui if you are using cmake-gui.
+After building rocBLAS library, users can build samples by check"BUILD_CLIENTS_SAMPLES=ON" in cmake or make sure this button is checked in cmake-gui if you are using cmake-gui.
 Samples do NOT require any build dependencies discussed in the following section.  
 
 Users are encouraged to read the sample code as an illustration for how to call rocBLAS library routines.
 
-# Build dependencies for client-benchmark, client-test
-* client-benchmark, users need to check "BUILD_CLIENT_BENCHMARK=ON"
-* client-test, users need to check "BUILD_CLIENT_TEST=ON" (Only for export users)
+# Build dependencies for benchmark, test
+* benchmark, users need to check "BUILD_CLIENTS_BENCHMARKS=ON"
+* test, users need to check "BUILD_CLIENTS_TESTS=ON" (expert user only)
  
 This section is for expert users familiar with managing dependencies.  The CMake can make it easy to manage dependencies by
 by automatically downloading and building them for you.  If you wish to use pre-compiled dependencies, you can
@@ -38,6 +38,8 @@ Boost is provided in source form, and needs to be compiled by the user.  After e
 4. export BOOST_ROOT={INSTALL_DIR}/boost_1_62_0
 
 ### Googletest setup (only recommended for expert users)
+Test relies on Googletest framework. Test is linked with cblas/lapack and supposed to be run very long time. 
+
 Googletest is provided in source form, and the recommendation from  project maintainers is for dependent projects to
 compile the googletest library with the same compiler they plan to compile their own projects.  The rocBLAS library will
 attempt to download and build it's own copy of googletest by default, but if the GTEST_ROOT cmake configuration variable is
