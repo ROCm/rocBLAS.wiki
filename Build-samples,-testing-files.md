@@ -14,11 +14,18 @@ Users are encouraged to read the sample code as an illustration for how to call 
 This section is for expert users familiar with managing dependencies.  The CMake can make it easy to manage dependencies by
 by automatically downloading and building them for you.  If you wish to use pre-compiled dependencies, you can
 specify to the build system where those dependencies are by defining the following cmake variables:
+
+* Recommend [clang-3.5] (http://clang.llvm.org/) as the host compiler 
 * [BOOST_ROOT](http://www.boost.org/)
 * [GTEST_ROOT](https://code.google.com/p/googletest/)
 * [LAPACK_ROOT](www.netlib.org/blas/)
 * [HIP_ROOT](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/)
-* [clang-3.5] (http://clang.llvm.org/) as the host compiler 
+
+
+### clang-3.5
+Choose clang as your host compiler in cmake-gui or ccmake. 
+By default, clang-3.5 should be already installed on your Ubuntu.
+If not, you can install it by "sudo apt-get install clang-3.5"
 
 ### CBLAS & LAPACK setup
 rocBLAS use CBLAS and LAPACK as the reference CPU library to compare results against.
@@ -33,7 +40,7 @@ Boost is provided in source form, and needs to be compiled by the user.  After e
  subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is the installed boost directory on your machine. By default, it is usually /usr/local/. But please make sure. 
 
 1. cd {SOURCE_DIR}/boost_1_62_0
-2. ./bootstrap.sh (please --help to see how to compile with clang compiler)
+2. ./bootstrap.sh --with-toolset=clang (please --help to see how to compile with clang compiler)
 3. b2 -j $(cores) --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
 4. export BOOST_ROOT={INSTALL_DIR}/boost_1_62_0
 
@@ -45,8 +52,4 @@ compile the googletest library with the same compiler they plan to compile their
 attempt to download and build it's own copy of googletest by default, but if the GTEST_ROOT cmake configuration variable is
 supplied during cmake configuration time, that copy of googletest will be linked instead.
 
-### clang-3.5
-Choose clang as your host compiler in cmake-gui or ccmake. 
-By default, clang-3.5 should be already installed on your Ubuntu.
-If not, you can install it by "sudo apt-get install clang-3.5"
 
