@@ -52,3 +52,7 @@ to do anything.  If Hawaii, as required by HIP, users need to define an environm
 * "Tensile could not be found because dependency PythonInterp could not be
   found".
   Due to a bug in Tensile, you may need cmake-gui 3.5 and above, though in the cmakefiles it requires 2.8.
+
+* "The C compiler "/opt/rocm/bin/hipcc" is not able to compile a simple test
+  program".
+Choose Hcc as your C compiler. 
