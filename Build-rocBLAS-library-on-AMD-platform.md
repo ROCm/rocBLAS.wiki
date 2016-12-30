@@ -57,7 +57,7 @@ to do anything.  If Hawaii, as required by HIP, users need to define an environm
   program".
 Choose Hcc as your C compiler. 
 
-#As shown in [Issue #64](https://github.com/RadeonOpenCompute/rocBLAS/issues/64)
+* As shown in [Issue #64](https://github.com/RadeonOpenCompute/rocBLAS/issues/64)
 The bug is introduced in ROCM 1.4. You need to change the HIP bug manually.  
 in   /opt/rocm/hip/include/hip/hcc_detail/hip_vector_types.h
 the definition of float2 and other vector types are commented out by "#if 0" in line 35.
