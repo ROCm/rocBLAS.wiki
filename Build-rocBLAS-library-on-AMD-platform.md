@@ -61,4 +61,4 @@ Choose Hcc as your C compiler.
 The bug is introduced in ROCM 1.4. You need to change the HIP source file manually, which is  
 in  "/opt/rocm/hip/include/hip/hcc_detail/hip_vector_types.h" where
 the definition of float2 and other vector types are commented out by "#if 0" in line 35.
-Please change "0" to "__HCC__". Hope this bug can be fixed in ROCM 1.5
+Please change "0" to "`__HCC__`". Hope this bug can be fixed in ROCM 1.5
