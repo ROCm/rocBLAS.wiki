@@ -56,4 +56,5 @@ supplied during cmake configuration time, that copy of googletest will be linked
   You will have to resolve the conflicts manually"
   Solution: rm -rf /rocBLAS_BUILD/clients-build/extern/lapack and then make again
 
+* rocBLAS GEMM call Tensile. Since Tensile has bugs, the rocBLAS GEMM result is not correct and cannot pass google tests. 
 
