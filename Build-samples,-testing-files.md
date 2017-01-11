@@ -26,13 +26,19 @@ specify to the build system where those dependencies are by defining the followi
 ### clang-3.5
 Choose clang as your host compiler in cmake-gui or ccmake. 
 By default, clang-3.5 should be already installed on your Ubuntu.
-If not, you can install it by "sudo apt-get install clang-3.5"
+If not, you can install it with: "sudo apt-get install clang-3.5". Add
+symlinks with: "cd /usr/bin; sudo ln -s clang-3.5 clang", 
+"cd /usr/bin; sudo ln -s clang++-3.5 clang++"  
 
 ### CBLAS & LAPACK setup
 rocBLAS use CBLAS and LAPACK as the reference CPU library to compare results against.
 Pre-installing is super easy on Ubuntu, otherwise the cmake build system will do it for you:
 
 * sudo apt install libblas-dev liblapack-dev
+
+gfortran is used to compile LAPACK code. On Ubuntu you can install gfortran with
+
+* sudo apt-get install gfortran
 
 ### Boost setup
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The
@@ -41,8 +47,8 @@ Boost is provided in source form, and needs to be compiled by the user.  After e
 
 1. cd {SOURCE_DIR}/boost_1_62_0
 2. ./bootstrap.sh --with-toolset=clang --prefix={INSTALL_DIR} (please --help to see more)
-3. b2 -j $(cores)  --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
-4. export BOOST_ROOT={INSTALL_DIR}/boost_1_62_0
+3. sudo ./b2 -j $(cores)  --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
+4. export BOOST_ROOT={INSTALL_DIR}
 
 ### Googletest setup (only recommended for expert users)
 Test relies on Googletest framework. Test is linked with cblas/lapack and supposed to be run very long time. 
