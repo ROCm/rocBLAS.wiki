@@ -45,6 +45,10 @@ Other routines do not.  Users can check/uncheck the "BUILD_WITH_TENSILE" button 
 Initially, rocBLAS optimization target is Fiji GPU, but runs on Hawaii GPUs too.  If users' GPU is Fiji, users do not need
 to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
 
+## Tips:
+Tensile is included in rocBLAS as an external project and linked to rocBLAS as an external library.
+Building with Tensile is time-consuming. If any changes other than Tensile and you need to rebuild rocBLAS libraray, 
+"cd library-build" and "make".  Then only the rocblas library will be rebuild. 
 
 ## Known issues:
 * There are bugs in the ROCm compiler stack that prevent users from building shared libraries (as of ROCm v1.3).  Static libraries are available.
