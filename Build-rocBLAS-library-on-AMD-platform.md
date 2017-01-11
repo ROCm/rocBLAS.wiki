@@ -23,7 +23,9 @@ an environment where you cannot enable cmake-gui (such as ssh), you can run ccma
 [ccmake article] (https://cmake.org/runningcmake/) for more details.
 
 On Ubuntu you can install cmake and cmake-gui with:
+
 sudo apt-get install cmake
+
 sudo apt-get install cmake-gui
 
 
