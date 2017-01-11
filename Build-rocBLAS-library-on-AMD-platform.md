@@ -3,7 +3,7 @@
 rocBLAS is written with HiP so it
  can run with [AMD's ROCM] (https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware installed on your machine.
 
-### Choose platform
+## Choose platform
 
 For AMD platform, users can install ROCM on Ubuntu with `sudo apt-get install rocm`.
 
@@ -38,7 +38,7 @@ the root of the rocBLAS repository for an example of a script driven build instr
 
 Only the L3 routines GEMM and TRSM routines rely on the auto-tuning framework [Tensile] (https://github.com/clMathLibraries/Tensile).
 Other routines do not.  Users can check/uncheck the "BUILD_WITH_TENSILE" button on cmake-gui to enable/disable Tensile building.
-# Tips:
+* Tips:
 Tensile is included in rocBLAS as an external project and linked to rocBLAS as an external library.
 Building with Tensile is time-consuming. If any changes other than Tensile and you need to rebuild rocBLAS libraray, 
 "cd library-build" and "make".  Then only the rocblas library will be rebuild. 
