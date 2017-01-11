@@ -1,6 +1,8 @@
 ## Notice : Before reading this article, please read wiki page "[Build rocBLAS library](Build-rocBLAS-library.md)" first on the right side. Before your proceed, you must have already build rocblas library successfully.
 The rocBLAS library itself and rocBLAS samples do NOT have external build dependencies demonstrated here, but the rocBLAS test and benchmark programs do have.
 
+rocBLAS samples, test and benchmark each have their own directory. That means even if you failed to build one of them, you can "cd" to other's dir and build separately and successfully.  
+
 ## Building client-samples
 After building rocBLAS library, users can build samples by check"BUILD_CLIENTS_SAMPLES=ON" in cmake or make sure this button is checked in cmake-gui if you are using cmake-gui.
 Samples do NOT require any build dependencies discussed in the following section.  
