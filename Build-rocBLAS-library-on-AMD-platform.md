@@ -22,11 +22,7 @@ CMake provides a GUI, and we recommend users to use the cmake-gui to help config
 an environment where you cannot enable cmake-gui (such as ssh), you can run ccmake. Read this
 [ccmake article] (https://cmake.org/runningcmake/) for more details.
 
-On Ubuntu you can install cmake and cmake-gui with:
-
-sudo apt-get install cmake
-
-sudo apt-get install cmake-gui
+On Ubuntu you can install cmake and cmake-gui with: "sudo apt-get install cmake", "sudo apt-get install cmake-gui"
 
 
 ## Building HIP from source or using ROCM's HIP
