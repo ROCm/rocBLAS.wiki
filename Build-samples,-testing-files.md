@@ -35,14 +35,11 @@ sudo ln -s clang++-3.5 clang++
 ```  
 ### CBLAS & LAPACK setup
 rocBLAS use CBLAS and LAPACK as the reference CPU library to compare results against.
-Pre-installing is super easy on Ubuntu, otherwise the cmake build system will do it for you:
-
-* sudo apt install libblas-dev liblapack-dev
-
-gfortran is used to compile LAPACK code. On Ubuntu you can install gfortran with
-
-* sudo apt-get install gfortran
-
+gfortran is used to compile LAPACK code. On Ubuntu you can install with
+```
+sudo apt install libblas-dev liblapack-dev
+sudo apt-get install gfortran
+```
 ### Boost setup
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The
  following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to
