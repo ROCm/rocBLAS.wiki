@@ -44,12 +44,12 @@ sudo apt-get install gfortran
 Boost is provided in source form, and needs to be compiled by the user.  After extracting into the desired location, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The
  following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to
  subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is the your specified installed boost directory on your machine. If you do not specify, it is /usr/local/ by default. But please make sure. 
-
-1. cd {SOURCE_DIR}/boost_1_62_0
-2. ./bootstrap.sh --with-toolset=clang --prefix={INSTALL_DIR} (please --help to see more)
-3. sudo ./b2 -j $(cores)  --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
-4. export BOOST_ROOT={INSTALL_DIR}
-
+```
+cd {SOURCE_DIR}/boost_1_62_0
+./bootstrap.sh --with-toolset=clang --prefix={INSTALL_DIR} (please --help to see more)
+sudo ./b2 -j $(cores)  --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
+export BOOST_ROOT={INSTALL_DIR}
+```
 ### Googletest setup (only recommended for expert users)
 Test relies on Googletest framework. Test is linked with cblas/lapack and supposed to be run very long time. 
 
