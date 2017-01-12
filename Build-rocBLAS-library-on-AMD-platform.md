@@ -66,7 +66,7 @@ to do anything.  If Hawaii, as required by HIP, users need to define an environm
 
 
 ## Known issues:
-* There are bugs in the ROCm compiler stack that prevent users from building shared libraries (as of ROCm v1.3).  Static libraries are available.
+* There are bugs in the ROCm compiler stack that prevent users from running with shared libraries (as of ROCm v1.3). (You maybe able to get *.so but it will crash in the runtime).  Static libraries are available.
 * With the Tensile build enabled, the library total build time is over 1 hour on a 8-core Intel CPU with parallel building, because Tensile generates many *.cpp files. Disabling Tensile, the build time should be finished in minutes. 
 * "Tensile could not be found because dependency PythonInterp could not be
   found".
