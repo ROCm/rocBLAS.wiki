@@ -64,6 +64,9 @@ Building with Tensile is time-consuming. If any changes other than Tensile and y
 Initially, rocBLAS optimization target is Fiji GPU, but runs on Hawaii GPUs too.  If users' GPU is Fiji, users do not need
 to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
 
+## Required CPU:
+Intel : Haswell and above
+AMD: Ryzen (available 1H17) and above
 
 ## Known issues:
 * There are bugs in the ROCm compiler stack that prevent users from running with shared libraries (as of ROCm v1.3). (You maybe able to get *.so but it will crash in the runtime).  Static libraries are available.
