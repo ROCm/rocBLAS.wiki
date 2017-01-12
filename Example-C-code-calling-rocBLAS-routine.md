@@ -69,7 +69,7 @@ Compiler:
 The recommend host compiler is [hipcc] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/) (an alias of hcc).
 Using gcc will lead to compilation error currently. 
 
-The following Makefile can be used to build the executable
+If the above code is pasted into a file rocblas_sscal_example.cpp the following makefile can be used to build an executable. Run the executable with the command "rocblas_sscal_example".
 ```
 # rocBLAS is built in the directory $(HOME)/repos/rocBLAS-develop-build
 HIP_INCLUDE=/opt/rocm/hip/include
@@ -80,8 +80,8 @@ LDFLAGS=-lm -L$(ROCBLAS_LIB_PATH) -l$(ROCBLAS_LIB)
 LD=hipcc
 CFLAGS=-I$(ROCBLAS_INCLUDE) -I$(HIP_INCLUDE)
 CPP=hipcc
-OBJ=rocblas_sscal.o
-EXE=sscal
+OBJ=rocblas_sscal_example.o
+EXE=rocblas_sscal_example
 
 %.o: %.cpp
         $(CPP) -c -o $@ $< $(CFLAGS)
