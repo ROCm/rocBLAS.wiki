@@ -27,9 +27,12 @@ specify to the build system where those dependencies are by defining the followi
 Choose clang as your host compiler in cmake-gui or ccmake. 
 By default, clang-3.5 should be already installed on your Ubuntu.
 If not, you can install it with: "sudo apt-get install clang-3.5". Add
-symlinks with: "cd /usr/bin; sudo ln -s clang-3.5 clang", 
-"cd /usr/bin; sudo ln -s clang++-3.5 clang++"  
-
+symlinks with: 
+```
+cd /usr/bin
+sudo ln -s clang-3.5 clang 
+sudo ln -s clang++-3.5 clang++
+```  
 ### CBLAS & LAPACK setup
 rocBLAS use CBLAS and LAPACK as the reference CPU library to compare results against.
 Pre-installing is super easy on Ubuntu, otherwise the cmake build system will do it for you:
