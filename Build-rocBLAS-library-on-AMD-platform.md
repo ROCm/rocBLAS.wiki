@@ -39,7 +39,6 @@ the root of the rocBLAS repository for an example of a script driven build instr
 
 ## Environment variables
 Make the following changes to environment variables, for example, if you are using Bash shell, add the following to ~/.bashrc
-
 ```
 export HIP_PATH=/opt/rocm/hip
 export HCC_HOME=/opt/rocm/hcc
@@ -49,7 +48,6 @@ export PATH=$PATH:/opt/rocm/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HCC_HOME/lib
 ```
-
 Next run "source ~/.bashrc" and configure HIP with "/opt/rocm/hip/bin/hipconfig"
 
 ## Building with Tensile or not
