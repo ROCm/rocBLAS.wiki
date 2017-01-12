@@ -66,6 +66,7 @@ to do anything.  If Hawaii, as required by HIP, users need to define an environm
 
 ## Required CPU:
 Intel : Haswell and above
+
 AMD: Ryzen (available 1H17) and above
 
 ## Known issues:
