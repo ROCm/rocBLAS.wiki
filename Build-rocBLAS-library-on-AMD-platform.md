@@ -47,7 +47,7 @@ export PATH=$PATH:/opt/rocm/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 
 ```
-Next run "source ~/.bashrc" and configure HIP with "/opt/rocm/hip/bin/hipconfig"
+Next run "source ~/.bashrc" and verify your ROCM stack by "/opt/rocm/hip/bin/hipconfig"
 
 ## Building with Tensile or not
 
