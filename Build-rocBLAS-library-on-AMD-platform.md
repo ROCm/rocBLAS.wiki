@@ -81,3 +81,5 @@ The bug is introduced in ROCM 1.4. You need to change the HIP source file manual
 in  "/opt/rocm/hip/include/hip/hcc_detail/hip_vector_types.h" where
 the definition of float2 and other vector types are commented out by "#if 0" in line 35.
 Please change "0" to "`__HCC__`". Hope this bug can be fixed in ROCM 1.5
+
+* cmake-gui 2.8 fails, use cmake-gui 3.5 or ccmake
