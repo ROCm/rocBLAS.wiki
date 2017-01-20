@@ -30,6 +30,8 @@ On Ubuntu you can install cmake and cmake-gui with: "sudo apt-get install cmake"
 rocBLAS is written with [HIP] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/). The cmake code will try to
 automatically download the latest HIP github source code, build it from source and link it. This allows users to always
 to use the latest HIP.
+    Check "BUILD_WITH_TENSILE" and build. Later, uncheck it and configure and regenerate on Cmake-gui or ccamke. But tensile still builds.
+
 
 However, HIP comes with ROCM when installed with a package manager (by default into /opt/rocm/hip). Instead of building
 HIP from source, users can point rocBLAS to ROCM's pre-installed HIP. To do this, users manually add an entry definition
@@ -84,7 +86,5 @@ Please change "0" to "`__HCC__`". Hope this bug can be fixed in ROCM 1.5
 
 * cmake-gui 2.8 fails, use cmake-gui 3.5 or ccmake
 
-* Check "BUILD_WITH_TENSILE" and build. Later, uncheck it and configure and regenerate on Cmake-gui or ccamke. But tensile still builds. 
-
-There is bug in CMake Cache. Even you regenerate, the cached does not change accordingly. Please go to "library-build/CMakecache.txt" and  change line 21 "BUILD_WITH_TENSILE:UNITIALIZED=ON" to "=OFF".
+* Check "BUILD_WITH_TENSILE" and build. Later, uncheck it and configure and regenerate on Cmake-gui or ccamke. But tensile still builds. There is bug in CMake Cache. Even you seem to regenerate cmakefile, the cached does not change accordingly. Please go to "library-build/CMakecache.txt" and  change line 21 "BUILD_WITH_TENSILE:UNITIALIZED=ON" to "=OFF".
 
