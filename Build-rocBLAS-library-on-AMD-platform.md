@@ -83,3 +83,8 @@ the definition of float2 and other vector types are commented out by "#if 0" in 
 Please change "0" to "`__HCC__`". Hope this bug can be fixed in ROCM 1.5
 
 * cmake-gui 2.8 fails, use cmake-gui 3.5 or ccmake
+
+* Check "BUILD_WITH_TENSILE" and build. Later, uncheck it and configure and regenerate on Cmake-gui or ccamke. But tensile still builds. 
+
+There is bug in CMake Cache. Even you regenerate, the cached does not change accordingly. Please go to "library-build/CMakecache.txt" and  change line 21 "BUILD_WITH_TENSILE:UNITIALIZED=ON" to "=OFF".
+
