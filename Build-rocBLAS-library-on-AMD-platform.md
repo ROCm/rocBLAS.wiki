@@ -55,10 +55,8 @@ Next run "source ~/.bashrc" and verify your ROCM stack by "/opt/rocm/hip/bin/hip
 
 Only the L3 routines GEMM and TRSM routines rely on the auto-tuning framework [Tensile] (https://github.com/clMathLibraries/Tensile).
 Other routines do not.  Users can check/uncheck the "BUILD_WITH_TENSILE" button on cmake-gui to enable/disable Tensile building.
-* Tips:
-Tensile is included in rocBLAS as an external project and linked to rocBLAS as an external library.
-Building with Tensile is time-consuming. If any changes other than Tensile and you need to rebuild rocBLAS libraray, 
-"cd library-build" and "make".  Then only the rocblas library will be rebuild. 
+
+Notice: If you turn on this option, as for any changes in library source code, even it has nothing to do with Tensile (like I have a change in trsm), you have to rebuild library and Tensile from beginning.  
 
 ## Required CPU and AMD GPUs:
 [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/install.html)
