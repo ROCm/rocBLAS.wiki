@@ -64,5 +64,6 @@ supplied during cmake configuration time, that copy of googletest will be linked
   '/rocBLAS_BUILD/clients-build/extern/lapack/src/lapack/'.
   You will have to resolve the conflicts manually"
   Solution: rm -rf /rocBLAS_BUILD/clients-build/extern/lapack and then make again
+  Yet, this bug disappeared after we upgrade to lapack 3.7.0
 
 
