@@ -25,20 +25,6 @@ an environment where you cannot enable cmake-gui (such as ssh), you can run ccma
 On Ubuntu you can install cmake and cmake-gui with: "sudo apt-get install cmake", "sudo apt-get install cmake-gui"
 
 
-## Building HIP from source or using ROCM's HIP
-
-rocBLAS is written with [HIP] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/). The cmake code will try to
-automatically download the latest HIP github source code, build it from source and link it. This allows users to always
-to use the latest HIP.
-    Check "BUILD_WITH_TENSILE" and build. Later, uncheck it and configure and regenerate on Cmake-gui or ccamke. But tensile still builds.
-
-
-However, HIP comes with ROCM when installed with a package manager (by default into /opt/rocm/hip). Instead of building
-HIP from source, users can point rocBLAS to ROCM's pre-installed HIP. To do this, users manually add an entry definition
-named "HIP_ROOT" into cmake configuration with it pointing to the hip path "/opt/rocm/hip" . This disables rocBLAS building
-HIP.  One can refer to the [Jenkinsfile](https://github.com/clMathLibraries/rocBLAS/blob/master/Jenkinsfile) located in
-the root of the rocBLAS repository for an example of a script driven build instructions
-
 ## Environment variables
 Make the following changes to environment variables, for example, if you are using Bash shell, add the following to ~/.bashrc
 ```
