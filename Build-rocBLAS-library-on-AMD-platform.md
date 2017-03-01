@@ -42,6 +42,12 @@ Next run "source ~/.bashrc" and verify your ROCM stack by "/opt/rocm/hip/bin/hip
 Only the L3 routines GEMM and TRSM routines rely on the auto-tuning framework [Tensile] (https://github.com/clMathLibraries/Tensile).
 Other routines do not.  Users can check/uncheck the "BUILD_WITH_TENSILE" button on cmake-gui to enable/disable Tensile building.
 
+Tensile replies on YAML. So you need to
+ 
+  `sudo apt-get update`
+  `sudo apt-get install python-yaml`
+
+Before buildling.
 Notice: If you turn on this option, as for any changes in library source code, even it has nothing to do with Tensile (like I have a change in trsm), you have to rebuild library and Tensile from beginning.  
 
 ## Required CPU and AMD GPUs:
