@@ -60,6 +60,23 @@ compile the googletest library with the same compiler they plan to compile their
 attempt to download and build it's own copy of googletest by default, but if the GTEST_ROOT cmake configuration variable is
 supplied during cmake configuration time, that copy of googletest will be linked instead.
 
+### Building rocBLAS
+Clone rocBLAS from: [https://github.com/RadeonOpenCompute/rocBLAS](https://github.com/RadeonOpenCompute/rocBLAS) and build with:
+```
+mkdir repo
+cd repo
+git clone https://github.com/RadeonOpenCompute/rocBLAS.git
+cd ..
+mkdir rocBLAS-build
+cd rocBLAS-build
+ccmake ../rocBLAS -DHIP_ROOT=/opt/rocm/hip -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_BUILD_TYPE=Release
+```
+
+
+
+
+
+
 ### Know Issues
  * "Failed to unstash changes in:
   '/rocBLAS_BUILD/clients-build/extern/lapack/src/lapack/'.
