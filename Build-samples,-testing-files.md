@@ -66,7 +66,6 @@ Clone rocBLAS from: [https://github.com/RadeonOpenCompute/rocBLAS](https://githu
 mkdir repo
 cd repo
 git clone https://github.com/RadeonOpenCompute/rocBLAS.git
-cd ..
 mkdir rocBLAS-build
 cd rocBLAS-build
 ccmake ../rocBLAS -DHIP_ROOT=/opt/rocm/hip -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_BUILD_TYPE=Release
