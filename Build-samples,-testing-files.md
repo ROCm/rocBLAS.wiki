@@ -37,8 +37,8 @@ sudo ln -s clang-3.5 clang
 sudo ln -s clang++-3.5 clang++
 ```  
 ### CBLAS & LAPACK setup
-rocBLAS use CBLAS and LAPACK as the reference CPU library to compare results against.
-gfortran is used to compile LAPACK code. On Ubuntu you can install with
+Testing code in rocBLAS uses CBLAS and LAPACK on the CPU as the reference library to compare results against.
+gfortran is used to compile LAPACK code. On Ubuntu you can install with:
 ```
 sudo apt-get update
 sudo apt-get install libblas-dev liblapack-dev
