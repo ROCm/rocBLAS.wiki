@@ -40,15 +40,15 @@ Next run "source ~/.bashrc" and verify your ROCM stack by "/opt/rocm/hip/bin/hip
 ## Building with Tensile or not
 
 Only the L3 routines GEMM and TRSM routines rely on the auto-tuning framework [Tensile] (https://github.com/clMathLibraries/Tensile).
-Other routines do not.  Users can check/uncheck the "BUILD_WITH_TENSILE" button on cmake-gui to enable/disable Tensile building.
+L1 and L2 BLAS routines do not use Tensile.  Users can check/uncheck the "BUILD_WITH_TENSILE" button on cmake-gui to enable/disable Tensile building.
 
-Tensile replies on YAML. So you need to
+Tensile replies on YAML. So if you BUILD_WITH_TENSILE you need
 ``` 
 sudo apt-get update
 sudo apt-get install python-yaml
 ```
 Before buildling.
-Notice: If you turn on this option, as for any changes in library source code, even it has nothing to do with Tensile (like I have a change in trsm), you have to rebuild library and Tensile from beginning.  
+Notice: When you BUILD_WITH_TENSILE, if you make any changes in library source code, even if it has nothing to do with Tensile, like a change to trsm, you will need to rebuild the complete library, including Tensile. 
 
 ## Required CPU and AMD GPUs:
 [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/install.html)
