@@ -70,9 +70,48 @@ mkdir rocBLAS-build
 cd rocBLAS-build
 ccmake ../rocBLAS -DHIP_ROOT=/opt/rocm/hip -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_BUILD_TYPE=Release
 ```
+In ccmake configure with:
 
+ BOOST_ROOT                      */usr/local                                                  
+ BUILD_CLIENTS                   *ON                                                          
+ BUILD_LIBRARY                   *ON                                                          
+ BUILD_SHARED_LIBS               *OFF                                                         
+ BUILD_WITH_TENSILE              *ON                                                          
+ CMAKE_INSTALL_PREFIX            */usr/local                                                  
+ HIP_ROOT                        */opt/rocm/hip                                               
+ HIP_ROOT_DIR                    */opt/rocm/hip                                               
+ Tensile_LOGIC                   *FijiROCm14                                                  
+ Tensile_MERGE_FILES             *OFF                                                         
+ Tensile_PRINT_DEBUG             *OFF                                                         
+ Tensile_ROOT                    *                                                            
+ Tensile_SHORT_FILENAMES         *OFF  
 
+and
 
+  BUILD_CLIENTS_BENCHMARKS        *ON                                                          
+ BUILD_CLIENTS_SAMPLES           *ON                                                          
+ BUILD_CLIENTS_TESTS             *ON                                                          
+ Tensile_DIR                     *Tensile_DIR-NOTFOUND                                        
+ Tensile_REPO                    *https://github.com/RadeonOpenCompute/Tensile.git            
+ Tensile_TAG                     *develop                                                     
+ BOOST_ROOT                       /usr/local                                                  
+ BUILD_CLIENTS                    ON                                                          
+ BUILD_LIBRARY                    ON                                                          
+ BUILD_SHARED_LIBS                OFF                                                         
+ BUILD_WITH_TENSILE               ON                                                          
+ CMAKE_INSTALL_PREFIX             /usr/local                                                  
+ HIP_ROOT                         /opt/rocm/hip                                               
+ HIP_ROOT_DIR                     /opt/rocm/hip                                               
+ Tensile_LOGIC                    FijiROCm14                                                  
+ Tensile_MERGE_FILES              OFF                                                         
+ Tensile_PRINT_DEBUG              OFF                                                         
+ Tensile_ROOT                                                                                 
+ Tensile_SHORT_FILENAMES          OFF   
+
+Then build with
+```
+make -j
+```
 
 
 
