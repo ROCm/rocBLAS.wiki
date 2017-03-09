@@ -43,10 +43,10 @@ Only the L3 routines GEMM and TRSM routines rely on the auto-tuning framework [T
 Other routines do not.  Users can check/uncheck the "BUILD_WITH_TENSILE" button on cmake-gui to enable/disable Tensile building.
 
 Tensile replies on YAML. So you need to
- 
-  `sudo apt-get update`
-  `sudo apt-get install python-yaml`
-
+``` 
+sudo apt-get update
+sudo apt-get install python-yaml
+```
 Before buildling.
 Notice: If you turn on this option, as for any changes in library source code, even it has nothing to do with Tensile (like I have a change in trsm), you have to rebuild library and Tensile from beginning.  
 
