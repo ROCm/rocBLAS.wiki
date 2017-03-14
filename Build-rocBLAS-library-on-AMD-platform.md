@@ -35,8 +35,11 @@ export PATH=$PATH:/opt/rocm/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 
 ```
-Next run "source ~/.bashrc" and verify your ROCM stack by "/opt/rocm/hip/bin/hipconfig"
-
+Next source .bashrc and verify your ROCM stack with
+```
+source ~/.bashrc
+/opt/rocm/hip/bin/hipconfig
+```
 ## Building with Tensile or not
 
 Only the L3 routines GEMM and TRSM routines rely on the auto-tuning framework [Tensile] (https://github.com/clMathLibraries/Tensile).
