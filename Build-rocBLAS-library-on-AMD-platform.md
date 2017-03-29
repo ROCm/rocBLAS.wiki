@@ -61,10 +61,10 @@ to do anything.  If Hawaii, as required by HIP, users need to define an environm
 
 ## To compile static library with Position Independent Code 
 
-Use the following define when you run cmake *-DCMAKE_CXX_FLAGS=-fPIC*, for example:
-```
-ccmake ../rocBLAS -DHIP_ROOT=/opt/rocm/hip -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_BUILD_TYPE=Release *-DCMAKE_CXX_FLAGS=-fPIC*
-```
+Use the following define when you run cmake **-DCMAKE_CXX_FLAGS=-fPIC**, for example:
+
+ccmake ../rocBLAS -DHIP_ROOT=/opt/rocm/hip -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_BUILD_TYPE=Release **-DCMAKE_CXX_FLAGS=-fPIC**
+
 
 
 ## Known issues:
