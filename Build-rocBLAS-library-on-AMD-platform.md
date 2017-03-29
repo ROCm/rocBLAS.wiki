@@ -59,6 +59,13 @@ Notice: When you BUILD_WITH_TENSILE, if you make any changes in library source c
 Initially, rocBLAS optimization target is Fiji GPU, but runs on Hawaii GPUs too.  If users' GPU is Fiji, users do not need
 to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
 
+## To compile static library with Position Independent Code 
+
+Use the following define when you run cmake *-DCMAKE_CXX_FLAGS=-fPIC*, for example:
+```
+ccmake ../rocBLAS -DHIP_ROOT=/opt/rocm/hip -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_BUILD_TYPE=Release *-DCMAKE_CXX_FLAGS=-fPIC*
+```
+
 
 ## Known issues:
 
