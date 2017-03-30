@@ -18,7 +18,7 @@ For NVIDIA platform, please see the blog "Setting up enviroment on NVIDIA platfo
 
 ## Dependencies
 
-####CMake 2.8 or later
+#### CMake 2.8 or later
 
 On Ubuntu you can install [cmake](https://cmake.org/runningcmake/) and cmake-gui with the following:
 ```
@@ -26,12 +26,12 @@ sudo apt-get update
 sudo apt-get install cmake
 sudo apt-get install cmake-gui
 ```
-####Python 2.7 or later
+#### Python 2.7 or later
 
-####PyYAML
+#### PyYAML
 On Ubuntu you can install PyYAML with `sudo apt-get install python-yaml`
 
-##Installation
+## Installation
 
 Clone rocBLAS with `git clone https://github.com/RadeonOpenCompute/rocBLAS.git`
 
@@ -42,24 +42,24 @@ git checkout master
 cd ..
 ```
 
-##Configure
+## Configure
 ```
 mkdir rocBLAS-build
 cd rocBLAS-build
 
 ccmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
 ```
-##Build
+## Build
 ```
 make VERBOSE=1 >& make.out
 ```
-##Libraries and include files
+## Libraries and include files
 
 Libraries `librocblas-hcc.a` and `libTensile.a` will be in the directory `rocBLAS-build/library-package/lib`. To call rocBLAS routines you need to link to both libraries.
 
 The include file `rocblas.h` will be in the directory `rocBLAS-build/library-package/include`.
 
-##Example code
+## Example code
 To use rocBLAS please see the blog "Example C code calling rocBLAS routine" on the right side
 
 ## Recommended environment variables
@@ -86,7 +86,7 @@ to do anything.  If Hawaii, as required by HIP, users need to define an environm
 
 
 
-## Known issues:
+## Known issues
 
 * "Tensile could not be found because dependency PythonInterp could not be
   found".
