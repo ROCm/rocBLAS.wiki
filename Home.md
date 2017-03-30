@@ -6,7 +6,7 @@ Initially, rocBLAS includes the following routines in float && double precision
 * amax, amin, asum, axpy, copy, dot, nrm2, scal, swap
 
 ### BLAS Level-2:
-* gemv
+* gemv, ger
 
 ### BLAS Level-3:
 * gemm, trtri, batched-trtri
