@@ -2,31 +2,67 @@
 
 Linux only
 
-
 ## Choose platform
 
 rocBLAS is written with [HiP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP) so it
  can run with [AMD's ROCM](https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
 
-For AMD platform, users can install ROCM on Ubuntu with `sudo apt-get install rocm`.
+For AMD platform, users can install ROCM on Ubuntu with `sudo apt-get install rocm`. The installation of ROCM can be verified with `/opt/rocm/hip/bin/hipconfig`. Output should include the following:
+```
+HIP_PATH     : /opt/rocm/hip
+HIP_PLATFORM : hcc
+CPP_CONFIG   :  -D__HIP_PLATFORM_HCC__=   -I/opt/rocm/hip/include -I/opt/rocm/hcc/include
+```
 
 For NVIDIA platform, please see the blog "Setting up enviroment on NVIDIA platform" on the right side first. 
 
-## Using CMake build infrastructure
+## Dependencies
 
-rocBLAS does not provide Microsoft Visual Studio project files, makefiles, or other native build infrastructure. Instead,
-it uses CMake as a 'master' build system to generate native build files for a platform.  
-* **NOTE**: CMake is similar to the autoconf tool 'configure', but with cross-platform features.
+####CMake 2.8 or later
 
-[CMake](http://www.cmake.org/) is freely available for download on the web; the minimum required version is 2.8.
-CMake provides a GUI, and we recommend users to use the cmake-gui to help configure build-time variables.  If you are in
-an environment where you cannot enable cmake-gui (such as ssh), you can run ccmake. Read this
-[ccmake article] (https://cmake.org/runningcmake/) for more details.
+On Ubuntu you can install [cmake](https://cmake.org/runningcmake/) and cmake-gui with the following:
+```
+sudo apt-get update
+sudo apt-get install cmake
+sudo apt-get install cmake-gui
+```
+####Python 2.7 or later
 
-On Ubuntu you can install cmake and cmake-gui with: "sudo apt-get install cmake", "sudo apt-get install cmake-gui"
+####PyYAML
+On Ubuntu you can install PyYAML with `sudo apt-get install python-yaml`
 
+##Installation
 
-## Environment variables
+Clone rocBLAS with `git clone https://github.com/RadeonOpenCompute/rocBLAS.git`
+
+Checkout the master branch with the following:
+```
+cd rocBLAS
+git checkout master
+cd ..
+```
+
+##Configure
+```
+mkdir rocBLAS-build
+cd rocBLAS-build
+
+ccmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
+```
+##Build
+```
+make VERBOSE=1 >& make.out
+```
+##Libraries and include files
+
+Libraries `librocblas-hcc.a` and `libTensile.a` will be in the directory `rocBLAS-build/library-package/lib`. To call rocBLAS routines you need to link to both libraries.
+
+The include file `rocblas.h` will be in the directory `rocBLAS-build/library-package/include`.
+
+##Example code
+To use rocBLAS please see the blog "Example C code calling rocBLAS routine" on the right side
+
+## Recommended environment variables
 Make the following changes to environment variables, for example, if you are using Bash shell, add the following to ~/.bashrc
 ```
 export HIP_PATH=/opt/rocm/hip
@@ -41,18 +77,6 @@ Next source .bashrc and verify your ROCM stack with
 source ~/.bashrc
 /opt/rocm/hip/bin/hipconfig
 ```
-## Building with Tensile or not
-
-Only the L3 routines GEMM and TRSM routines rely on the auto-tuning framework [Tensile] (https://github.com/clMathLibraries/Tensile).
-L1 and L2 BLAS routines do not use Tensile.  Users can check/uncheck the "BUILD_WITH_TENSILE" button on cmake-gui to enable/disable Tensile building.
-
-Tensile replies on YAML. So if you BUILD_WITH_TENSILE you need
-``` 
-sudo apt-get update
-sudo apt-get install python-yaml
-```
-Before buildling.
-Notice: When you BUILD_WITH_TENSILE, if you make any changes in library source code, even if it has nothing to do with Tensile, like a change to trsm, you will need to rebuild the complete library, including Tensile. 
 
 ## Required CPU and AMD GPUs:
 [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/install.html)
@@ -60,12 +84,6 @@ Notice: When you BUILD_WITH_TENSILE, if you make any changes in library source c
 Initially, rocBLAS optimization target is Fiji GPU, but runs on Hawaii GPUs too.  If users' GPU is Fiji, users do not need
 to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
 
-## To compile static library with Position Independent Code 
-
-Use the following define when you run cmake `-DCMAKE_CXX_FLAGS=-fPIC`, for example:
-```
-ccmake ../rocBLAS -DCMAKE_CXX_FLAGS=-fPIC -DHIP_ROOT=/opt/rocm/hip -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_BUILD_TYPE=Release
-```
 
 
 ## Known issues:
