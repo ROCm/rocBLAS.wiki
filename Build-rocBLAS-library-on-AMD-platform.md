@@ -14,7 +14,7 @@ HIP_PLATFORM : hcc
 CPP_CONFIG   :  -D__HIP_PLATFORM_HCC__=   -I/opt/rocm/hip/include -I/opt/rocm/hcc/include
 ```
 
-For NVIDIA platform, please see the blog "Setting up enviroment on NVIDIA platform" on the right side first. 
+For NVIDIA platform, please see the blog "Setting up enviroment on NVIDIA platform" on the right side. 
 
 ## Dependencies
 
