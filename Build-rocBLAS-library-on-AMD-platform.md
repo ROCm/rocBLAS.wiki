@@ -9,8 +9,6 @@ For AMD platform, users can install ROCM on Ubuntu with `sudo apt-get install ro
 
 For NVIDIA platform, please see the blog "Setting up enviroment on NVIDIA platform" on the right side first. 
 
-Notice: you will need to choose platform on cmake-gui or ccmake later. 
-
 ## Using CMake build infrastructure
 
 rocBLAS does not provide Microsoft Visual Studio project files, makefiles, or other native build infrastructure. Instead,
