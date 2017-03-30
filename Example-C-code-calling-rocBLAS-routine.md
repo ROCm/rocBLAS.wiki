@@ -71,10 +71,10 @@ Using gcc will lead to compilation error currently.
 
 If the above code is pasted into a file rocblas_sscal_example.cpp the following makefile can be used to build an executable. Run the executable with the command "rocblas_sscal_example".
 ```
-# rocBLAS is built in the directory $(HOME)/repos/rocBLAS-develop-build
+# rocBLAS is built in the directory $(HOME)/repos/rocBLAS-build
 HIP_INCLUDE=/opt/rocm/hip/include
-ROCBLAS_INCLUDE=$(HOME)/repos/rocBLAS-develop-build/library-package/include
-ROCBLAS_LIB_PATH=$(HOME)/repos/rocBLAS-develop-build/library-package/lib/x86_64-linux-gnu
+ROCBLAS_INCLUDE=$(HOME)/repos/rocBLAS-build/library-package/include
+ROCBLAS_LIB_PATH=$(HOME)/repos/rocBLAS-build/library-package/lib/x86_64-linux-gnu
 ROCBLAS_LIB=rocblas-hcc
 LDFLAGS=-lm -L$(ROCBLAS_LIB_PATH) -l$(ROCBLAS_LIB)
 LD=hipcc
