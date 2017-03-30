@@ -1,7 +1,7 @@
 ## Operating Systems : Linux only
 
 rocBLAS is written with HiP so it
- can run with [AMD's ROCM] (https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
+ can run with AMD's ROCM (https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
 
 ## Choose platform
 
