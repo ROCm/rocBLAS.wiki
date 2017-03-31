@@ -7,7 +7,7 @@ Linux only
 rocBLAS is written with [HiP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP) so it
  can run with [AMD's ROCM](https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
 
-For AMD platform, users can install ROCM on Ubuntu with `sudo apt-get install rocm`. The installation can be verified by running `/opt/rocm/hip/bin/hipconfig`. Output should include the following:
+For AMD platform, users can [install ROCM](https://radeonopencompute.github.io/install.html) on Ubuntu with `sudo apt-get install rocm`. The installation can be verified by running `/opt/rocm/hip/bin/hipconfig`. Output should include the following:
 ```
 HIP_PATH     : /opt/rocm/hip
 HIP_PLATFORM : hcc
@@ -114,13 +114,13 @@ For example code that calls rocBLAS please see the following blog on the right s
 
 ## Additional notes
 
-#### [Tensile](https://github.com/RadeonOpenCompute/Tensile)
-Tensile is tool for generating the gemm kernels in rocBLAS. It is an integral part of rocBLAS, and Tensile kernels will be automatically built and included in rocBLAS. The Tensile code is open source and it is a part of 
+#### Tensile
+[Tensile](https://github.com/RadeonOpenCompute/Tensile) is tool for generating the gemm kernels in rocBLAS. It is an integral part of rocBLAS, and Tensile kernels will be automatically built and included in rocBLAS. The Tensile code is open source and it is a part of 
 [Radeon Open Compute](https://github.com/RadeonOpenCompute).
 
 
 #### Recommended environment variables
-It is recommended that the following environment variables be set `HIP_PATH=/opt/rocm/hip`, `HCC_HOME=/opt/rocm/hcc`, `PATH=$PATH:/opt/rocm/bin`, `LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib`. 
+It is recommended that the following environment variables be set: HIP_PATH=/opt/rocm/hip, HCC_HOME=/opt/rocm/hcc, PATH=$PATH:/opt/rocm/bin, LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib. 
 
 If you are using Bash shell you can do this be adding the following to ~/.bashrc, and then running `source ~/.bashrc`.
 ```
@@ -132,7 +132,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 ```
 Also remember to run the following: `source ~/.bashrc`
 
-#### [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/install.html)
+#### [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/hardware.html)
 
 Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  If users' GPU is Fiji, users do not need to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
 
