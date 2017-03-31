@@ -14,7 +14,7 @@ HIP_PLATFORM : hcc
 CPP_CONFIG   :  -D__HIP_PLATFORM_HCC__=   -I/opt/rocm/hip/include -I/opt/rocm/hcc/include
 ```
 
-For NVIDIA platforms, please see the blog on the right side: *Setting up enviroment on NVIDIA platform*. 
+For NVIDIA platforms, please see the blog on the right side: [Setting up enviroment on NVIDIA platform](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Setting-up-enviroment-on-NVIDIA-platform). 
 
 ## Dependencies
 
@@ -51,6 +51,54 @@ cd rocBLAS-build
 
 ccmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
 ```
+This will start the ccmake text interface with EMPTY CACHE. Press the c key to begin configuring your project.
+This will show the following options:
+```
+ BOOST_ROOT                      */opt/boost
+ BUILD_CLIENTS                   *ON
+ BUILD_CLIENTS_BENCHMARKS        *OFF
+ BUILD_CLIENTS_SAMPLES           *OFF
+ BUILD_CLIENTS_TESTS             *OFF
+ BUILD_LIBRARY                   *ON
+ BUILD_SHARED_LIBS               *OFF
+ BUILD_WITH_TENSILE              *ON
+ CMAKE_INSTALL_PREFIX            */usr/local
+ HIP_ROOT                        */opt/rocm/hip
+ HIP_ROOT_DIR                    */opt/rocm/hip
+ Tensile_DIR                     *Tensile_DIR-NOTFOUND
+ Tensile_LOGIC                   *FijiROCm14
+ Tensile_MERGE_FILES             *OFF
+ Tensile_PRINT_DEBUG             *OFF
+ Tensile_REPO                    *https://github.com/RadeonOpenCompute/Tensile.git
+ Tensile_ROOT                    *
+ Tensile_SHORT_FILENAMES         *OFF
+ Tensile_TAG                     *v2.2.0
+```
+To accept the options and continue configuring again press the c key
+This will show the following options:
+```
+ BOOST_ROOT                       /opt/boost
+ BUILD_CLIENTS                    ON
+ BUILD_CLIENTS_BENCHMARKS         OFF
+ BUILD_CLIENTS_SAMPLES            OFF
+ BUILD_CLIENTS_TESTS              OFF
+ BUILD_LIBRARY                    ON
+ BUILD_SHARED_LIBS                OFF
+ BUILD_WITH_TENSILE               ON
+ CMAKE_INSTALL_PREFIX             /usr/local
+ HIP_ROOT                         /opt/rocm/hip
+ HIP_ROOT_DIR                     /opt/rocm/hip
+ Tensile_DIR                      Tensile_DIR-NOTFOUND
+ Tensile_LOGIC                    FijiROCm14
+ Tensile_MERGE_FILES              OFF
+ Tensile_PRINT_DEBUG              OFF
+ Tensile_REPO                     https://github.com/RadeonOpenCompute/Tensile.git
+ Tensile_ROOT
+ Tensile_SHORT_FILENAMES          OFF
+ Tensile_TAG                      v2.2.0
+```
+Finally, to accept the options and generate your configuration press the g key.
+
 ## Build
 Build with
 ```
@@ -63,7 +111,8 @@ Libraries `librocblas-hcc.a` and `libTensile.a` will be in the directory `rocBLA
 The include file `rocblas.h` will be in the directory `rocBLAS-build/library-package/include`.
 
 ## Example code
-To use rocBLAS please see the blog "Example C code calling rocBLAS routine" on the right side.
+To use rocBLAS please see the blog [Example C code calling rocBLAS routine](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Example-C-code-calling-rocBLAS-routine)
+on the right side.
 
 ## Additional notes
 
