@@ -2,37 +2,30 @@
 
 ## Dependencies
 
-#### [clang-3.5] (http://clang.llvm.org/)
-clang is used to compile host CPU code for tests.
-By default, clang-3.5 is installed on Ubuntu.
-If not, you can install it with the following: 
-```
-sudo apt-get install clang-3.5
-```
-Add symlinks with the following: 
+#### clang-3.5
+[clang](http://clang.llvm.org/) is used to compile host CPU code for tests. By default, clang-3.5 is installed on Ubuntu. If not, you can install it with `sudo apt-get install clang-3.5`. Add symlinks with the following: 
 ```
 cd /usr/bin
 sudo ln -s clang-3.5 clang 
 sudo ln -s clang++-3.5 clang++
 ```  
-#### [CBLAS](www.netlib.org/blas/) and LAPACK
-Test code on the host CPU uses CBLAS and LAPACK as the reference library to compare results against.
-gfortran is used to compile LAPACK code. On Ubuntu you can install with the following:
+####  CBLAS and LAPACK
+Test code on the host CPU uses [CBLAS](www.netlib.org/blas/) and LAPACK as the reference library to compare results against. gfortran is used to compile LAPACK code. On Ubuntu you can install with the following:
 ```
 sudo apt-get update
 sudo apt-get install libblas-dev liblapack-dev
 sudo apt-get install gfortran
 ```
-#### [BOOST](http://www.boost.org/)
-Boost is used in the rocBLAS tests. To install Boost you need to download source code from [http://www.boost.org/users/download](http://www.boost.org/users/download). Boost  needs to be compiled by the user.  After extracting into the desired {SOURCE_DIR}, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is specified as /usr/local, and the number of cores is -j 2. You can use alternative values. You can also get more information by running  ./bootstrap.sh --help  and   ./b2 --help. 
+#### Boost
+[Boost](http://www.boost.org/) is used in the rocBLAS tests. To install Boost you need to download source code from [http://www.boost.org/users/download](http://www.boost.org/users/download). Boost  needs to be compiled by the user.  After extracting into the desired {SOURCE_DIR}, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is specified as /usr/local, and the number of cores is -j 2. You can use alternative values. You can also get more information by running  ./bootstrap.sh --help  and   ./b2 --help. 
 ```
 cd {SOURCE_DIR}/boost_1_63_0
 ./bootstrap.sh --with-toolset=clang --prefix=/usr/local
 sudo ./b2 -j 2 --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
 export BOOST_ROOT=/usr/local
 ```
-#### [GTEST](https://code.google.com/p/googletest/)
-Tests use the Googletest framework. If you do not specify the GTEST_ROOT configuration variable in cmake, then the cmake build system will download and build it's own copy of googletest. If you specify GTEST_ROOT, that copy of googletest will be linked instead.
+#### [GTEST]
+Tests use the Googletest(https://code.google.com/p/googletest/) framework. If you do not specify the GTEST_ROOT configuration variable in cmake, then the cmake build system will download and build it's own copy of googletest. If you specify GTEST_ROOT, that copy of googletest will be linked instead.
 
 Googletest is provided in source form. If you supply your own Googletest framework, it is recommended that
 you compile with the same clang host CPU compiler used to build tests.  
@@ -46,7 +39,7 @@ following ccmake command:
 ```
 ccmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC -DBUILD_CLIENTS_BENCHMARKS=ON -DBUILD_CLIENTS_SAMPLES=ON -DBUILD_CLIENTS_TESTS=ON -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang
 ```
-This will start the ccmake text interface with options below. Press the c key to start configuring your project.
+This will start the ccmake text interface with options below. 
 ```
  BUILD_SHARED_LIBS                OFF
  CMAKE_INSTALL_PREFIX             /usr/local
@@ -60,7 +53,7 @@ This will start the ccmake text interface with options below. Press the c key to
  Tensile_SHORT_FILENAMES          OFF
  Tensile_TAG                      v2.2.0
 ```
-This will show the following options. Press the c key to accept the options:
+Press the c key to start configuring your project. This will show the following options. 
 ```
  BOOST_ROOT                      */usr/local
  BUILD_CLIENTS                   *ON
@@ -79,7 +72,7 @@ This will show the following options. Press the c key to accept the options:
  Tensile_SHORT_FILENAMES          OFF
  Tensile_TAG                      v2.2.0
 ```
-This will show the following options. Press the c key to accept the options:
+Press the c key to accept the options. This will show the following options. 
 ```
  BOOST_ROOT                       /usr/local
  BUILD_CLIENTS                    ON
