@@ -110,8 +110,7 @@ After a successful build libraries `librocblas-hcc.a` and `libTensile.a` will be
 The include file `rocblas.h` will be in the directory `rocBLAS-build/library-package/include`.
 
 ## Example code
-To use rocBLAS please see the blog [Example C code calling rocBLAS routine](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Example-C-code-calling-rocBLAS-routine)
-on the right side.
+For example code that calls rocBLAS please see the the following blog on the right side [Example C code calling rocBLAS routine](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Example-C-code-calling-rocBLAS-routine).
 
 ## Additional notes
 
