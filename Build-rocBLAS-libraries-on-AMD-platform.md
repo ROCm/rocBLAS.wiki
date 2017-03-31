@@ -7,12 +7,7 @@ Linux only
 rocBLAS is written with [HiP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP) so it
  can run with [AMD's ROCM](https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
 
-For AMD platform, users can [install ROCM](https://radeonopencompute.github.io/install.html) on Ubuntu with `sudo apt-get install rocm`. The installation can be verified by running `/opt/rocm/hip/bin/hipconfig`. Output should include the following:
-```
-HIP_PATH     : /opt/rocm/hip
-HIP_PLATFORM : hcc
-CPP_CONFIG   :  -D__HIP_PLATFORM_HCC__=   -I/opt/rocm/hip/include -I/opt/rocm/hcc/include
-```
+For AMD platform and Ubuntu ROCM can be installed with `sudo apt-get install rocm`. For other platforms, see [install ROCM](https://radeonopencompute.github.io/install.html). To verify the installation see [install ROCM](https://radeonopencompute.github.io/install.html)
 
 For NVIDIA platforms, please see the blog on the right side: [Setting up enviroment on NVIDIA platform](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Setting-up-enviroment-on-NVIDIA-platform). 
 
