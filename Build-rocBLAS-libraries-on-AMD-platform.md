@@ -7,14 +7,14 @@ Linux only
 rocBLAS is written with [HiP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP) so it
  can run with [AMD's ROCM](https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
 
-For AMD platform, users can install ROCM on Ubuntu with `sudo apt-get install rocm`. The installation of ROCM can be verified with `/opt/rocm/hip/bin/hipconfig`. Output should include the following:
+For AMD platform, users can install ROCM on Ubuntu with `sudo apt-get install rocm`. The installation can be verified by running `/opt/rocm/hip/bin/hipconfig`. Output should include the following:
 ```
 HIP_PATH     : /opt/rocm/hip
 HIP_PLATFORM : hcc
 CPP_CONFIG   :  -D__HIP_PLATFORM_HCC__=   -I/opt/rocm/hip/include -I/opt/rocm/hcc/include
 ```
 
-For NVIDIA platform, please see the blog "Setting up enviroment on NVIDIA platform" on the right side. 
+For NVIDIA platforms, please see the blog on the right side: *Setting up enviroment on NVIDIA platform*. 
 
 ## Dependencies
 
@@ -25,9 +25,10 @@ On Ubuntu you can install [cmake](https://cmake.org/runningcmake/) and cmake-gui
 sudo apt-get update
 sudo apt-get install cmake
 sudo apt-get install cmake-gui
+sudo apt-get install cmake-curses-gui
 ```
 #### Python 2.7 or later
-
+By default both python2 and python3 are on Ubuntu. You can check the installation with `python -V`
 #### PyYAML
 On Ubuntu you can install PyYAML with `sudo apt-get install python-yaml`
 
@@ -43,6 +44,7 @@ cd ..
 ```
 
 ## Configure
+Configure using ccmake with the following:
 ```
 mkdir rocBLAS-build
 cd rocBLAS-build
@@ -50,6 +52,7 @@ cd rocBLAS-build
 ccmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
 ```
 ## Build
+Build with
 ```
 make VERBOSE=1 >& make.out
 ```
@@ -60,25 +63,22 @@ Libraries `librocblas-hcc.a` and `libTensile.a` will be in the directory `rocBLA
 The include file `rocblas.h` will be in the directory `rocBLAS-build/library-package/include`.
 
 ## Example code
-To use rocBLAS please see the blog "Example C code calling rocBLAS routine" on the right side
+To use rocBLAS please see the blog "Example C code calling rocBLAS routine" on the right side.
 
-## Recommended environment variables
-Make the following changes to environment variables, for example, if you are using Bash shell, add the following to ~/.bashrc
+## Additional notes
+
+#### Recommended environment variables
+It is recommended that the following environment variables be added to ~/.bashrc
 ```
 export HIP_PATH=/opt/rocm/hip
 export HCC_HOME=/opt/rocm/hcc
 export PATH=$PATH:/opt/rocm/bin
 
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
+```
+Also remember to run the following: `source ~/.bashrc`
 
-```
-Next source .bashrc and verify your ROCM stack with
-```
-source ~/.bashrc
-/opt/rocm/hip/bin/hipconfig
-```
-
-## Required CPU and AMD GPUs:
+#### Required CPU and AMD GPUs:
 [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/install.html)
 
 Initially, rocBLAS optimization target is Fiji GPU, but runs on Hawaii GPUs too.  If users' GPU is Fiji, users do not need
@@ -86,7 +86,7 @@ to do anything.  If Hawaii, as required by HIP, users need to define an environm
 
 
 
-## Known issues
+#### Known issues
 
 * "Tensile could not be found because dependency PythonInterp could not be
   found".
