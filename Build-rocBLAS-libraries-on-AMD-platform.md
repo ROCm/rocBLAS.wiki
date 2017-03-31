@@ -132,16 +132,11 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 ```
 Also remember to run the following: `source ~/.bashrc`
 
-#### Required CPU and AMD GPUs:
-[ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/install.html)
+#### [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/install.html)
 
-Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  If users' GPU is Fiji, users do not need
-to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
-
-
+Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  If users' GPU is Fiji, users do not need to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
 
 #### Known issues
-
 * "Tensile could not be found because dependency PythonInterp could not be
   found".
   Due to a bug in Tensile, you may need cmake-gui 3.5 and above, though in the cmakefiles it requires 2.8.
