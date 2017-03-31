@@ -20,7 +20,7 @@ For NVIDIA platforms, please see the blog on the right side: [Setting up envirom
 
 #### CMake 2.8 or later
 
-On Ubuntu you can install [cmake](https://cmake.org/runningcmake/) and cmake-gui with the following:
+On Ubuntu you can install [cmake](https://cmake.org/runningcmake/), cmake-gui, and ccmake with the following:
 ```
 sudo apt-get update
 sudo apt-get install cmake
@@ -74,8 +74,7 @@ This will show the following options:
  Tensile_SHORT_FILENAMES         *OFF
  Tensile_TAG                     *v2.2.0
 ```
-To accept the options and continue configuring again press the c key
-This will show the following options:
+To accept the options press the c key again. This will repeat the options:
 ```
  BOOST_ROOT                       /opt/boost
  BUILD_CLIENTS                    ON
@@ -97,7 +96,7 @@ This will show the following options:
  Tensile_SHORT_FILENAMES          OFF
  Tensile_TAG                      v2.2.0
 ```
-Finally, to accept the options and generate your configuration press the g key.
+To accept the options and generate your configuration, press the g key.
 
 ## Build
 Build with
@@ -117,7 +116,9 @@ on the right side.
 ## Additional notes
 
 #### Recommended environment variables
-It is recommended that the following environment variables be added to ~/.bashrc
+It is recommended that the following environment variables be set `HIP_PATH=/opt/rocm/hip`, `HCC_HOME=/opt/rocm/hcc`, `PATH=$PATH:/opt/rocm/bin`, `LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib`. 
+
+If you are using Bash shell you can do this be adding the following to ~/.bashrc, and then running `source ~/.bashrc`.
 ```
 export HIP_PATH=/opt/rocm/hip
 export HCC_HOME=/opt/rocm/hcc
@@ -130,7 +131,7 @@ Also remember to run the following: `source ~/.bashrc`
 #### Required CPU and AMD GPUs:
 [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/install.html)
 
-Initially, rocBLAS optimization target is Fiji GPU, but runs on Hawaii GPUs too.  If users' GPU is Fiji, users do not need
+Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  If users' GPU is Fiji, users do not need
 to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
 
 
