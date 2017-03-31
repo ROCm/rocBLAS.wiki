@@ -24,8 +24,8 @@ cd {SOURCE_DIR}/boost_1_63_0
 sudo ./b2 -j 2 --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
 export BOOST_ROOT=/usr/local
 ```
-#### [GTEST]
-Tests use the Googletest(https://code.google.com/p/googletest/) framework. If you do not specify the GTEST_ROOT configuration variable in cmake, then the cmake build system will download and build it's own copy of googletest. If you specify GTEST_ROOT, that copy of googletest will be linked instead.
+#### Googletest
+Tests use the [Googletest](https://code.google.com/p/googletest/) framework. If you do not specify the GTEST_ROOT configuration variable in cmake, then the cmake build system will download and build it's own copy of Googletest. If you specify GTEST_ROOT, that copy of Googletest will be linked instead.
 
 Googletest is provided in source form. If you supply your own Googletest framework, it is recommended that
 you compile with the same clang host CPU compiler used to build tests.  
@@ -110,6 +110,6 @@ rocBLAS samples, test, and benchmark, each have their own directory. That means 
   '/rocBLAS_BUILD/clients-build/extern/lapack/src/lapack/'.
   You will have to resolve the conflicts manually"
   Solution: rm -rf /rocBLAS_BUILD/clients-build/extern/lapack and then make again
-  Yet, this bug disappeared after we upgrade to lapack 3.7.0
+  This bug disappeared after upgrading to lapack 3.7.0.
 
 
