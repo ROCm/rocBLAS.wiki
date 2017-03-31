@@ -114,6 +114,11 @@ For example code that calls rocBLAS please see the following blog on the right s
 
 ## Additional notes
 
+#### [Tensile](https://github.com/RadeonOpenCompute/Tensile)
+Tensile is tool for generating the gemm kernels in rocBLAS. It is an integral part of rocBLAS, and Tensile kernels will be automatically built and included in rocBLAS. The Tensile code is open source and it is a part of 
+(Radeon Open Compute)[https://github.com/RadeonOpenCompute].
+
+
 #### Recommended environment variables
 It is recommended that the following environment variables be set `HIP_PATH=/opt/rocm/hip`, `HCC_HOME=/opt/rocm/hcc`, `PATH=$PATH:/opt/rocm/bin`, `LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib`. 
 
