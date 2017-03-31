@@ -105,7 +105,7 @@ make VERBOSE=1 >& make.out
 ```
 ## Libraries and include files
 
-Libraries `librocblas-hcc.a` and `libTensile.a` will be in the directory `rocBLAS-build/library-package/lib`. To call rocBLAS routines you need to link to both libraries.
+After a successful build libraries `librocblas-hcc.a` and `libTensile.a` will be in the directory `rocBLAS-build/library-package/lib`. To call rocBLAS routines you need to link to both libraries.
 
 The include file `rocblas.h` will be in the directory `rocBLAS-build/library-package/include`.
 
