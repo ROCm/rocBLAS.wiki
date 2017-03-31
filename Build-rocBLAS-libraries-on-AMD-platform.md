@@ -7,7 +7,7 @@ Linux only
 rocBLAS is written with [HiP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP) so it
  can run with [AMD's ROCM](https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
 
-For AMD platform and Ubuntu ROCM can be installed with `sudo apt-get install rocm`. For other platforms, see [install ROCM](https://radeonopencompute.github.io/install.html). To verify the installation see [install ROCM](https://radeonopencompute.github.io/install.html)
+For AMD platform and Ubuntu, ROCM can be installed with `sudo apt-get install rocm`. For other platforms, see [install ROCM](https://radeonopencompute.github.io/install.html). To verify the installation see [install ROCM](https://radeonopencompute.github.io/install.html)
 
 For NVIDIA platforms, please see the blog on the right side: [Setting up enviroment on NVIDIA platform](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Setting-up-enviroment-on-NVIDIA-platform). 
 
@@ -100,7 +100,7 @@ make VERBOSE=1 >& make.out
 ```
 ## Libraries and include files
 
-After a successful build libraries `librocblas-hcc.a` and `libTensile.a` will be in the directory `rocBLAS-build/library-package/lib`. To call rocBLAS routines you need to link to both libraries.
+After a successful build, libraries `librocblas-hcc.a` and `libTensile.a` will be in the directory `rocBLAS-build/library-package/lib`. To call rocBLAS routines you need to link to both libraries.
 
 The include file `rocblas.h` will be in the directory `rocBLAS-build/library-package/include`.
 
