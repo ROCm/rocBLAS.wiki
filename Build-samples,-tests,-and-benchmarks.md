@@ -49,7 +49,8 @@ cmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -
 Build with
 ```
 cd ~/repos/rocBLAS-build
-make -j VERBOSE=1 >& make.out
+rm -rf *
+make -j VERBOSE=1 >& make.lib.sample.test.benchmark.out
 ```
 
 ## Additional notes
