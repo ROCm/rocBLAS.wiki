@@ -52,7 +52,28 @@ cd ~/repos/rocBLAS-build
 rm -rf *
 make -j VERBOSE=1 >& make.lib.sample.test.benchmark.out
 ```
-
+## Samples
+Samples are in the directory `~/repos/rocBLAS-build/clients-build/samples-build`. To run sample 
+```
+cd ~/repos/rocBLAS-build/clients-build/samples-build
+./example-sscal
+```
+## Tests
+Run tests with the following:
+```
+cd ~/repos/rocBLAS-build/clients-build/tests-build/staging
+./rocblas-test
+```
+## Benchmarks
+Benchmarks are in the directory `~/repos/rocBLAS-build/clients-build/benchmarks-build`. To get help information
+```
+cd ~/repos/rocBLAS-build/clients-build/benchmarks-build
+./client -h
+```
+The following is an example for running a particular gemm benchmark:
+```
+./client -f gemm -r s -m 1024 -n 1024 -k 1024 --transposeB T
+```
 ## Additional notes
 
 #### Incremental build
