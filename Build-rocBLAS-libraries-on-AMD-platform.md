@@ -25,7 +25,10 @@ sudo apt-get install cmake-curses-gui
 #### Python 2.7 or later
 By default both python2 and python3 are on Ubuntu. You can check the installation with `python -V`
 #### PyYAML
-On Ubuntu you can install PyYAML with `sudo apt-get install python-yaml`
+On Ubuntu you can install PyYAML with 
+```
+sudo apt-get install python-yaml
+```
 
 ## Installation
 
@@ -44,54 +47,8 @@ Configure using ccmake with the following:
 mkdir rocBLAS-build
 cd rocBLAS-build
 
-ccmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
+cmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
 ```
-This will start the ccmake text interface with EMPTY CACHE. Press the c key to begin configuring your project.
-This will show the following options:
-```
- BOOST_ROOT                      */opt/boost
- BUILD_CLIENTS                   *ON
- BUILD_CLIENTS_BENCHMARKS        *OFF
- BUILD_CLIENTS_SAMPLES           *OFF
- BUILD_CLIENTS_TESTS             *OFF
- BUILD_LIBRARY                   *ON
- BUILD_SHARED_LIBS               *OFF
- BUILD_WITH_TENSILE              *ON
- CMAKE_INSTALL_PREFIX            */usr/local
- HIP_ROOT                        */opt/rocm/hip
- HIP_ROOT_DIR                    */opt/rocm/hip
- Tensile_DIR                     *Tensile_DIR-NOTFOUND
- Tensile_LOGIC                   *FijiROCm14
- Tensile_MERGE_FILES             *OFF
- Tensile_PRINT_DEBUG             *OFF
- Tensile_REPO                    *https://github.com/RadeonOpenCompute/Tensile.git
- Tensile_ROOT                    *
- Tensile_SHORT_FILENAMES         *OFF
- Tensile_TAG                     *v2.2.0
-```
-To accept the options press the c key again. This will repeat the options:
-```
- BOOST_ROOT                       /opt/boost
- BUILD_CLIENTS                    ON
- BUILD_CLIENTS_BENCHMARKS         OFF
- BUILD_CLIENTS_SAMPLES            OFF
- BUILD_CLIENTS_TESTS              OFF
- BUILD_LIBRARY                    ON
- BUILD_SHARED_LIBS                OFF
- BUILD_WITH_TENSILE               ON
- CMAKE_INSTALL_PREFIX             /usr/local
- HIP_ROOT                         /opt/rocm/hip
- HIP_ROOT_DIR                     /opt/rocm/hip
- Tensile_DIR                      Tensile_DIR-NOTFOUND
- Tensile_LOGIC                    FijiROCm14
- Tensile_MERGE_FILES              OFF
- Tensile_PRINT_DEBUG              OFF
- Tensile_REPO                     https://github.com/RadeonOpenCompute/Tensile.git
- Tensile_ROOT
- Tensile_SHORT_FILENAMES          OFF
- Tensile_TAG                      v2.2.0
-```
-To accept the options and generate your configuration, press the g key.
 
 ## Build
 Build with
