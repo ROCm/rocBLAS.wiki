@@ -3,7 +3,11 @@
 ## Dependencies
 
 #### clang-3.5
-[clang](http://clang.llvm.org/) is used to compile host CPU code for tests. By default, clang-3.5 is installed on Ubuntu. If not, you can install it with `sudo apt-get install clang-3.5`. Add symlinks with the following: 
+[clang](http://clang.llvm.org/) is used to compile host CPU code for tests. By default, clang-3.5 is installed on Ubuntu. If not, you can install it with 
+```
+sudo apt-get install clang-3.5
+```
+Add symlinks with the following: 
 ```
 cd /usr/bin
 sudo ln -s clang-3.5 clang 
@@ -37,62 +41,8 @@ It is assumed that you have already built the libraries as described in the wiki
 To build the samples, tests, and benchmarks, you need to re-configure using cmake. This can be done with the 
 following ccmake command:
 ```
-ccmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC -DBUILD_CLIENTS_BENCHMARKS=ON -DBUILD_CLIENTS_SAMPLES=ON -DBUILD_CLIENTS_TESTS=ON -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang
+cmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC -DBUILD_CLIENTS_BENCHMARKS=ON -DBUILD_CLIENTS_SAMPLES=ON -DBUILD_CLIENTS_TESTS=ON -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang
 ```
-This will start the ccmake text interface with options below. 
-```
- BUILD_SHARED_LIBS                OFF
- CMAKE_INSTALL_PREFIX             /usr/local
- HIP_ROOT_DIR                     /opt/rocm/hip
- Tensile_DIR                      Tensile_DIR-NOTFOUND
- Tensile_LOGIC                    FijiROCm14
- Tensile_MERGE_FILES              OFF
- Tensile_PRINT_DEBUG              OFF
- Tensile_REPO                     https://github.com/RadeonOpenCompute/Tensile.git
- Tensile_ROOT
- Tensile_SHORT_FILENAMES          OFF
- Tensile_TAG                      v2.2.0
-```
-Press the c key to start configuring your project. This will show the following options. 
-```
- BOOST_ROOT                      */usr/local
- BUILD_CLIENTS                   *ON
- BUILD_LIBRARY                   *ON
- BUILD_WITH_TENSILE              *ON
- HIP_ROOT                        */opt/rocm/hip
- BUILD_SHARED_LIBS                OFF
- CMAKE_INSTALL_PREFIX             /usr/local
- HIP_ROOT_DIR                     /opt/rocm/hip
- Tensile_DIR                      Tensile_DIR-NOTFOUND
- Tensile_LOGIC                    FijiROCm14
- Tensile_MERGE_FILES              OFF
- Tensile_PRINT_DEBUG              OFF
- Tensile_REPO                     https://github.com/RadeonOpenCompute/Tensile.git
- Tensile_ROOT
- Tensile_SHORT_FILENAMES          OFF
- Tensile_TAG                      v2.2.0
-```
-Press the c key to accept the options. This will show the following options. 
-```
- BOOST_ROOT                       /usr/local
- BUILD_CLIENTS                    ON
- BUILD_LIBRARY                    ON
- BUILD_SHARED_LIBS                OFF
- BUILD_WITH_TENSILE               ON
- CMAKE_INSTALL_PREFIX             /usr/local
- HIP_ROOT                         /opt/rocm/hip
- HIP_ROOT_DIR                     /opt/rocm/hip
- Tensile_DIR                      Tensile_DIR-NOTFOUND
- Tensile_LOGIC                    FijiROCm14
- Tensile_MERGE_FILES              OFF
- Tensile_PRINT_DEBUG              OFF
- Tensile_REPO                     https://github.com/RadeonOpenCompute/Tensile.git
- Tensile_ROOT
- Tensile_SHORT_FILENAMES          OFF
- Tensile_TAG                      v2.2.0
-```
-To accept the options and generate your configuration, press the g key.
-
 
 ## Build
 Build with
