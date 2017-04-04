@@ -3,6 +3,10 @@
 ## Dependencies
 
 #### clang-3.5 (on and before ROCM 1.4) or clang-3.8 (on and after ROCM 1.5)
+Check the ROCM version with
+```
+uname -a
+```
 [clang](http://clang.llvm.org/) is used to compile host CPU code for tests. By default, clang-3.5 is installed on Ubuntu. If not, you can install it with 
 ```
 sudo apt-get update
