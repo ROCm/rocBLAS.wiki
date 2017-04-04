@@ -43,7 +43,7 @@ It is assumed that you have already built the libraries as described in the wiki
 [Build rocBLAS libraries on AMD platform](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-libraries-on-AMD-platform).
 
 To build the samples, tests, and benchmarks, you need to re-configure using cmake. This can be done with the 
-following ccmake command:
+following cmake command:
 ```
 cd ~/repos/rocBLAS-build
 rm -rf *
