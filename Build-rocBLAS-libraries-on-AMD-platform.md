@@ -32,11 +32,15 @@ sudo apt-get install python-yaml
 
 ## Installation
 
-Clone rocBLAS with `git clone https://github.com/RadeonOpenCompute/rocBLAS.git`
+Clone rocBLAS with 
+```
+cd ~; mkdir repos; cd repos
+git clone https://github.com/RadeonOpenCompute/rocBLAS.git
+```
 
 Checkout the master branch with the following:
 ```
-cd rocBLAS
+cd ~/repos/rocBLAS
 git checkout master
 cd ..
 ```
@@ -44,8 +48,8 @@ cd ..
 ## Configure
 Configure using ccmake with the following:
 ```
-mkdir rocBLAS-build
-cd rocBLAS-build
+mkdir ~/repos/rocBLAS-build
+cd ~/repos/rocBLAS-build
 
 cmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC
 ```
@@ -53,6 +57,7 @@ cmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -
 ## Build
 Build with
 ```
+cd ~/repos/rocBLAS-build
 make VERBOSE=1 >& make.out
 ```
 ## Libraries and include files
