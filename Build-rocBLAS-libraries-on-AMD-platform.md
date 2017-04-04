@@ -35,14 +35,7 @@ sudo apt-get install python-yaml
 Clone rocBLAS with 
 ```
 cd ~; mkdir repos; cd repos
-git clone https://github.com/RadeonOpenCompute/rocBLAS.git
-```
-
-Checkout the master branch with the following:
-```
-cd ~/repos/rocBLAS
-git checkout master
-cd ..
+git clone -b master https://github.com/RadeonOpenCompute/rocBLAS.git
 ```
 
 ## Configure
