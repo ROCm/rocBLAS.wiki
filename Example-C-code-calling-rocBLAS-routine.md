@@ -75,7 +75,7 @@ If the above code is pasted into a file rocblas_sscal_example.cpp the following 
 # Makefile assumes rocBLAS is built in directory $(HOME)/repos/rocBLAS-build
 HIP_INCLUDE=/opt/rocm/hip/include
 ROCBLAS_INCLUDE=$(HOME)/repos/rocBLAS-build/library-package/include
-ROCBLAS_LIB_PATH=$(HOME)/repos/rocBLAS-build/library-package/lib/x86_64-linux-gnu
+ROCBLAS_LIB_PATH=$(HOME)/repos/rocBLAS-build/library-package/lib
 ROCBLAS_LIB=rocblas-hcc
 TENSILE_LIB=Tensile
 LDFLAGS=-lm -L$(ROCBLAS_LIB_PATH) -l$(ROCBLAS_LIB) -l$(TENSILE_LIB)
