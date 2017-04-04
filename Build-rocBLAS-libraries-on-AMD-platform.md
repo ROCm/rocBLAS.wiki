@@ -34,7 +34,7 @@ sudo apt-get install python-yaml
 
 Clone rocBLAS with the following. Here it is assumed you will clone rocBLAS into the directory ~/repos/rocBLAS. You can choose to clone into any directory of your choice. 
 ```
-cd ~; mkdir repos; cd repos
+cd ~; mkdir -p repos; cd repos
 git clone -b master https://github.com/RadeonOpenCompute/rocBLAS.git
 ```
 
