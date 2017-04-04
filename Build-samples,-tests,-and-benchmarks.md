@@ -5,6 +5,7 @@
 #### clang-3.5
 [clang](http://clang.llvm.org/) is used to compile host CPU code for tests. By default, clang-3.5 is installed on Ubuntu. If not, you can install it with 
 ```
+sudo apt-get update
 sudo apt-get install clang-3.5
 ```
 Add symlinks with the following: 
@@ -16,7 +17,6 @@ sudo ln -s clang++-3.5 clang++
 ####  CBLAS and LAPACK
 Test code on the host CPU uses [CBLAS](www.netlib.org/blas/) and LAPACK as the reference library to compare results against. gfortran is used to compile LAPACK code. On Ubuntu you can install with the following:
 ```
-sudo apt-get update
 sudo apt-get install libblas-dev liblapack-dev
 sudo apt-get install gfortran
 ```
