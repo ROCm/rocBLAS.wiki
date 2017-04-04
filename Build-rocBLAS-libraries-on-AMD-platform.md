@@ -58,7 +58,7 @@ cmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -
 Build with
 ```
 cd ~/repos/rocBLAS-build
-make VERBOSE=1 >& make.out
+make VERBOSE=1 >& make.lib.out
 ```
 ## Libraries and include files
 
