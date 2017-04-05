@@ -80,6 +80,7 @@ The following is an example for running a particular gemm benchmark:
 ```
 ./client -f gemm -r s -m 1024 -n 1024 -k 1024 --transposeB T
 ```
+If you want to perform long time benchmarking. A [python script and README](https://github.com/RadeonOpenCompute/rocBLAS/tree/develop/clients/benchmarks/perf_script) instruction is provided.  
 ## Additional notes
 
 #### Incremental build
