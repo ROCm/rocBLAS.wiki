@@ -64,7 +64,7 @@ cd ~/repos/rocBLAS-build/clients-build/samples-build
 ```
 For example code that calls rocBLAS you can also see the following blog on the right side [Example C code calling rocBLAS routine](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Example-C-code-calling-rocBLAS-routine).
 
-## Tests
+## Google Tests
 Run tests with the following:
 ```
 cd ~/repos/rocBLAS-build/clients-build/tests-build/staging
