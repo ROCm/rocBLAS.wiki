@@ -70,7 +70,7 @@ For example code that calls rocBLAS please see the following blog on the right s
 
 
 #### Recommended environment variables
-It is recommended that the following environment variables be set: HIP_PATH=/opt/rocm/hip, HCC_HOME=/opt/rocm/hcc, PATH=$PATH:/opt/rocm/bin, LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib. 
+It is recommended that the following environment variables be set: HIP_PATH = /opt/rocm/hip, HCC_HOME = /opt/rocm/hcc, PATH = $PATH:/opt/rocm/bin, LD_LIBRARY_PATH = $LD_LIBRARY_PATH:opt/rocm/lib. 
 
 If you are using Bash shell you can do this be adding the following to ~/.bashrc, and then running `source ~/.bashrc`.
 ```
