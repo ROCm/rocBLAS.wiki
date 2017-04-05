@@ -80,7 +80,6 @@ export PATH=$PATH:/opt/rocm/bin
 
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 ```
-Also remember to run the following: `source ~/.bashrc`
 
 #### [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/hardware.html)
 
