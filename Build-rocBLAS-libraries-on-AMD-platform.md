@@ -30,7 +30,7 @@ On Ubuntu you can install PyYAML with
 sudo apt-get install python-yaml
 ```
 
-## Installation
+## Download
 
 Clone rocBLAS with the following. Here it is assumed you will clone rocBLAS into the directory ~/repos/rocBLAS. You can choose to clone into any directory of your choice. 
 ```
