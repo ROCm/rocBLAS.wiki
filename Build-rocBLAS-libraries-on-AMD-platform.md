@@ -16,7 +16,15 @@ For NVIDIA platforms, please see the blog on the right side: [Setting up envirom
 #### CMake 2.8 or later
 
 On Ubuntu you can install [cmake](https://cmake.org/runningcmake/). There are three types of tools: 
-**cmake-gui, ccmake and cmake ** with the following. In the following, we use cmake as 
+**cmake-gui, ccmake and cmake.**
+
+**cmake-gui** is most intuitive. 
+
+**ccmake** gives a terminal based text that is very similar to the windows GUI. 
+
+**cmake** is entirely command line mode. 
+
+In the following, we use **cmake** as the example. If you want to see a configuration window, replace cmake with **ccmake** wherever it appears.    
 ```
 sudo apt-get update
 sudo apt-get install cmake
