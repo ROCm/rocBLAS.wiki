@@ -18,11 +18,11 @@ For NVIDIA platforms, please see the blog on the right side: [Setting up envirom
 On Ubuntu you can install [cmake](https://cmake.org/runningcmake/). There are three types of tools: 
 **cmake-gui, ccmake and cmake.**
 
-**cmake-gui** is most intuitive. 
+**cmake-gui** is most intuitive (recommended when GUI is available). 
 
-**ccmake** gives a terminal based text that is very similar to the windows GUI. 
+**ccmake** gives a terminal based text similar to the windows GUI (recommended when X windows is not available but users want to see a window). 
 
-**cmake** is entirely command line mode. 
+**cmake** is entirely command line mode (suitable for scripting). 
 
 In the following, we use **cmake** as the example. If you want to see a configuration window, replace cmake with **ccmake** wherever it appears.    
 ```
