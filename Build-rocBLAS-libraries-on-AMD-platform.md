@@ -15,7 +15,8 @@ For NVIDIA platforms, please see the blog on the right side: [Setting up envirom
 
 #### CMake 2.8 or later
 
-On Ubuntu you can install [cmake](https://cmake.org/runningcmake/), cmake-gui, and ccmake with the following:
+On Ubuntu you can install [cmake](https://cmake.org/runningcmake/). There are three types of tools: 
+**cmake-gui, ccmake and cmake ** with the following. In the following, we use cmake as 
 ```
 sudo apt-get update
 sudo apt-get install cmake
