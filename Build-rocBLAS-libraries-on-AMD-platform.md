@@ -1,6 +1,10 @@
 ## Operating Systems
 
-Linux only
+Linux only: Ubuntu or Fedora.
+ 
+If ROCM 1.5 and above, Ubuntu 16.04 and above 
+
+If ROCM 1.4 and below, Ubuntu 14.02 and above 
 
 ## Choose platform
 
