@@ -95,21 +95,26 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  If users' GPU is Fiji, users do not need to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
 
 #### Known issues
-* "Tensile could not be found because dependency PythonInterp could not be
+* Issue: "Tensile could not be found because dependency Python Interp could not be
   found".
-  Due to a bug in Tensile, you may need cmake-gui 3.5 and above, though in the cmakefiles it requires 2.8.
 
-* "The C compiler "/opt/rocm/bin/hipcc" is not able to compile a simple test
-  program".
-Choose Hcc as your C compiler. 
+  Solution: Due to a bug in Tensile, you may need cmake-gui 3.5 and above, though in the cmakefiles it requires 2.8.
 
-* As shown in [Issue #64](https://github.com/RadeonOpenCompute/rocBLAS/issues/64)
-The bug is introduced in ROCM 1.4. You need to change the HIP source file manually, which is  
+* Issue: "The C compiler "/opt/rocm/bin/hipcc" is not able to compile a simple test
+  program". or CMake error when “Check for working CXX compiler: /opt/rocm/bin/hipcc – broken”.
+
+Solution: Choose /opt/rocm/bin/hcc as your C compiler. 
+
+* Issue: As shown in [Issue #64](https://github.com/RadeonOpenCompute/rocBLAS/issues/64)
+
+Solution: The bug is introduced in ROCM 1.4. You need to change the HIP source file manually, which is  
 in  "/opt/rocm/hip/include/hip/hcc_detail/hip_vector_types.h" where
 the definition of float2 and other vector types are commented out by "#if 0" in line 35.
 Please change "0" to "`__HCC__`". Hope this bug can be fixed in ROCM 1.5
 
 * cmake-gui 2.8 fails, use cmake-gui 3.5 or ccmake
 
-* Check "BUILD_WITH_TENSILE" and build. Later, uncheck it and configure and regenerate on Cmake-gui or ccamke. But tensile still builds. There is bug in CMake Cache. Even you seem to regenerate cmakefile, the cached does not change accordingly. Please go to "library-build/CMakecache.txt" and  change line 21 "BUILD_WITH_TENSILE:UNITIALIZED=ON" to "=OFF".
+* Issue: Check "BUILD_WITH_TENSILE" and build. Later, uncheck it and configure and regenerate on Cmake-gui or ccamke. But tensile still builds. 
+
+Solution: There is bug in CMake Cache. Even you seem to regenerate cmakefile, the cached does not change accordingly. Please go to "library-build/CMakecache.txt" and  change line 21 "BUILD_WITH_TENSILE:UNITIALIZED=ON" to "=OFF".
 
