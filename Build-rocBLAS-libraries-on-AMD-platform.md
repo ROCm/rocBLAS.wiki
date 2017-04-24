@@ -98,7 +98,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 
 Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  If users' GPU is Fiji, users do not need to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
 
-#### Known issues
+## Known issues
 * Issue: "Tensile could not be found because dependency Python Interp could not be
   found".
 
