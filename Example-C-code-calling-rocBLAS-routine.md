@@ -67,8 +67,11 @@ int main() {
 =================================
 Compiler:
 
-The recommend host compiler is [hipcc] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/) (an alias of hcc).
-Using gcc will lead to compilation error currently. 
+The recommend host compiler is [hipcc] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/) (an alias of hcc). 
+Using gcc will lead to compilation error currently. You may need to aee /opt/rocm/bin to your path with the following:
+```
+export PATH=$PATH:/opt/rocm/bin
+```
 
 If the above code is pasted into a file rocblas_sscal_example.cpp the following makefile can be used to build an executable. Run the executable with the command "rocblas_sscal_example".
 ```
@@ -77,7 +80,7 @@ HIP_INCLUDE=/opt/rocm/hip/include
 ROCBLAS_INCLUDE=$(HOME)/repos/rocBLAS-build/library-package/include
 ROCBLAS_LIB_PATH=$(HOME)/repos/rocBLAS-build/library-package/lib
 ROCBLAS_LIB=rocblas-hcc
-TENSILE_LIB=Tensile
+TENSILE_LIB=tensile-rocblas
 LDFLAGS=-lm -L$(ROCBLAS_LIB_PATH) -l$(ROCBLAS_LIB) -l$(TENSILE_LIB)
 LD=hipcc
 CFLAGS=-I$(ROCBLAS_INCLUDE) -I$(HIP_INCLUDE)
