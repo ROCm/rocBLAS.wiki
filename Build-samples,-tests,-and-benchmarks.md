@@ -1,23 +1,7 @@
-## Notice : Before reading this Wiki it is assumed you have successfully built the rocBLAS libraries as described in [Build rocBLAS libraries on AMD platform](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-libraries-o). 
+## Notice : Before reading this Wiki it is assumed you have successfully built the rocBLAS libraries as described in [Build rocBLAS libraries on AMD platform](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-libraries-o).
 
 ## Dependencies
 
-#### clang-3.5 (on and before ROCM 1.4) or clang-3.8 (on and after ROCM 1.5)
-Check the ROCM version with
-```
-uname -a
-```
-[clang](http://clang.llvm.org/) is used to compile host CPU code for tests. By default, clang-3.5 is installed on Ubuntu. If not, you can install it with 
-```
-sudo apt-get update
-sudo apt-get install clang-3.x (x is either 5 or 8)
-```
-Add symlinks with the following: 
-```
-cd /usr/bin
-sudo ln -s clang-3.x clang 
-sudo ln -s clang++-3.x clang++
-```  
 ####  CBLAS and LAPACK
 Test code on the host CPU uses [CBLAS](www.netlib.org/blas/) and LAPACK as the reference library to compare results against. gfortran is used to compile LAPACK code. On Ubuntu you can install with the following:
 ```
