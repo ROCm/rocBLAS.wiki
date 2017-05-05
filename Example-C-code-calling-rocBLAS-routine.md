@@ -68,7 +68,7 @@ int main() {
 Compiler:
 
 The recommend host compiler is [hipcc] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/) (an alias of hcc). 
-Using gcc will lead to compilation error currently. You may need to aee /opt/rocm/bin to your path with the following:
+Using gcc will lead to compilation error currently. You may need to add /opt/rocm/bin to your path with the following:
 ```
 export PATH=$PATH:/opt/rocm/bin
 ```
