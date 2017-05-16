@@ -34,5 +34,11 @@ It will shows
 
 add nvcc and `/opt/rocm/hip/bin` in your environment variable
 
+### Configure rocBLAS
+nvcc use gcc/g++ as the host compiler instead of clang. 
 
+On ccmake or cmake-gui (do not use cmake), choose Nvidia as the Platform, choose gcc as the HOST_TOOLCHAIN_NAME.
+When building boost, use gcc as the compiler instead of clang.
+
+The other configurations are the same as on AMD platform. 
 
