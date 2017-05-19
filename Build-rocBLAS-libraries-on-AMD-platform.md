@@ -81,7 +81,7 @@ cmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -
 Build with
 ```
 cd ~/repos/rocBLAS-build
-make -j VERBOSE=1 2>&1 | tee make.lib.out
+make -j`nproc` VERBOSE=1 2>&1 | tee make.lib.out
 ```
 ## Libraries and include files
 
