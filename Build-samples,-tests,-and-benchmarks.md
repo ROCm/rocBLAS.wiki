@@ -38,7 +38,7 @@ cmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -
 Build with
 ```
 cd ~/repos/rocBLAS-build
-make -j`\``nproc`\`` VERBOSE=1 2>&1 | tee make.lib.sample.test.benchmark.out
+make -j`nproc` VERBOSE=1 2>&1 | tee make.lib.sample.test.benchmark.out
 ```
 ## Samples
 Samples are in the directory `~/repos/rocBLAS-build/clients-build/samples-build`. To run sample 
