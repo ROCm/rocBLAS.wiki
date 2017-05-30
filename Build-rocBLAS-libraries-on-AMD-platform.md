@@ -143,4 +143,4 @@ Solution: There is bug in CMake Cache. Even you seem to regenerate cmakefile, th
 
 * Issue: HIP (/opt/rocm/hip) was built using hcc 1.0.17172-ac6fc20-ae1d3ca-a102334, but you are using /opt/rocm/hcc/hcc with version 1.0.17215-a2e894b-349ec4f-b684991 from hipcc. (version does not match) . Please rebuild HIP including cmake or update HCC_HOME variable. 
 
-Solution: Download HIP from github and use hcc to build from source and then use the build HIP instead of /opt/rocm/hip one or singly overwrite the new build HIP to this location. 
+Solution: Download HIP from github and use hcc to [build from source](https://github.com/ROCm-Developer-Tools/HIP/blob/master/INSTALL.md) and then use the build HIP instead of /opt/rocm/hip one or singly overwrite the new build HIP to this location. 
