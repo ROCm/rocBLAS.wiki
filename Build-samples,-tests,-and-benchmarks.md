@@ -29,7 +29,7 @@ It is assumed that you have already built the libraries as described in the wiki
 To build the samples, tests, and benchmarks, you need to re-configure using cmake. This can be done with the 
 following cmake command. If you are not sure and you want to see available configuration window, use ccmake to replace cmake in the following instructions. 
 ```
-cd ~/repos/rocBLAS-build
+cd ~/repos/rocBLAS/build
 rm -rf *
 cmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC -DBUILD_CLIENTS_BENCHMARKS=ON -DBUILD_CLIENTS_SAMPLES=ON -DBUILD_CLIENTS_TESTS=ON -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang
 ```
@@ -37,13 +37,13 @@ cmake ../rocBLAS -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -
 ## Build
 Build with
 ```
-cd ~/repos/rocBLAS-build
+cd ~/repos/rocBLAS/build
 make -j`nproc` VERBOSE=1 2>&1 | tee make.lib.sample.test.benchmark.out
 ```
 ## Samples
-Samples are in the directory `~/repos/rocBLAS-build/clients-build/samples-build`. To run sample 
+Samples are in the directory `~/repos/rocBLAS/build/clients-build/samples-build`. To run sample 
 ```
-cd ~/repos/rocBLAS-build/clients-build/samples-build
+cd ~/repos/rocBLAS/build/clients-build/samples-build
 ./example-sscal
 ```
 For example code that calls rocBLAS you can also see the following blog on the right side [Example C code calling rocBLAS routine](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Example-C-code-calling-rocBLAS-routine).
@@ -51,18 +51,18 @@ For example code that calls rocBLAS you can also see the following blog on the r
 ## Google Tests
 Run tests with the following:
 ```
-cd ~/repos/rocBLAS-build/clients-build/tests-build/staging
+cd ~/repos/rocBLAS/build/clients-build/tests-build/staging
 ./rocblas-test
 ```
 To run tests specific tests, use --gtest_filter=filter where filter is a ':'-separated list of wildcard patterns (called the positive patterns) optionally followed by a '-' and another ':'-separated pattern list (called the negative patterns). For example, run gemv tests with the following:
 ```
-cd ~/repos/rocBLAS-build/clients-build/tests-build/staging
+cd ~/repos/rocBLAS/build/clients-build/tests-build/staging
 ./rocblas-test --gtest_filter=*gemv*
 ```
 ## Benchmarks
-Benchmarks are in the directory `~/repos/rocBLAS-build/clients-build/benchmarks-build`. To get help information
+Benchmarks are in the directory `~/repos/rocBLAS/build/clients-build/benchmarks-build`. To get help information
 ```
-cd ~/repos/rocBLAS-build/clients-build/benchmarks-build
+cd ~/repos/rocBLAS/build/clients-build/benchmarks-build
 ./client -h
 ```
 The following is an example for running a particular gemm benchmark:
@@ -79,7 +79,7 @@ rocBLAS samples, test, and benchmark, each have their own directory. That means 
 
 #### Know Issues
  * "Failed to unstash changes in:
-  '/rocBLAS_BUILD/clients-build/extern/lapack/src/lapack/'.
+  '/rocBLAS_BUILD/clients/build/extern/lapack/src/lapack/'.
   You will have to resolve the conflicts manually"
   Solution: rm -rf /rocBLAS_BUILD/clients-build/extern/lapack and then make again
   This bug disappeared after upgrading to lapack 3.7.0.
