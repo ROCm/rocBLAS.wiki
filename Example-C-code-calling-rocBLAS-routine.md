@@ -30,7 +30,7 @@ int main() {
         hx[i] = rand() % 10 + 1;  //generate a integer number between [1, 10]
     }
 
-    // save a copy in hz# 
+    // save a copy in hz 
     hz = hx;
 
     hipMemcpy(dx, hx.data(), sizeof(float) * N, hipMemcpyHostToDevice);
