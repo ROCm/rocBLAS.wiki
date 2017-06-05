@@ -30,12 +30,52 @@ int main() {
         hx[i] = rand() % 10 + 1;  //generate a integer number between [1, 10]
     }
 
-    // save a copy in hz
+    // save a copy in hz# Makefile assumes rocBLAS is built in directory $(HOME)/repos/rocBLAS/build
+HIP_INCLUDE=/opt/rocm/hip/include
+ROCBLAS_INCLUDE=$(HOME)/repos/rocBLAS/build/library-package/include
+ROCBLAS_LIB_PATH=$(HOME)/repos/rocBLAS/build/library-package/lib
+ROCBLAS_LIB=rocblas-hcc
+TENSILE_LIB=tensile-rocblas
+LDFLAGS=-lm -L$(ROCBLAS_LIB_PATH) -l$(ROCBLAS_LIB) -l$(TENSILE_LIB)
+LD=hipcc
+CFLAGS=-I$(ROCBLAS_INCLUDE) -I$(HIP_INCLUDE)
+CPP=hipcc
+OBJ=rocblas_sscal_example.o
+EXE=rocblas_sscal_example
+
+%.o: %.cpp
+        $(CPP) -c -o $@ $< $(CFLAGS)
+
+$(EXE) : $(OBJ)
+        $(LD) $(LDFLAGS) $(OBJ) -o $@ 
+
+clean:
+        rm -f $(EXE) $(OBJ)
     hz = hx;
 
     hipMemcpy(dx, hx.data(), sizeof(float) * N, hipMemcpyHostToDevice);
 
-    rocblas_sscal(handle, N, &alpha, dx, 1);
+    rocblas_sscal(handle, N, &alpha, dx, 1);# Makefile assumes rocBLAS is built in directory $(HOME)/repos/rocBLAS/build
+HIP_INCLUDE=/opt/rocm/hip/include
+ROCBLAS_INCLUDE=$(HOME)/repos/rocBLAS/build/library-package/include
+ROCBLAS_LIB_PATH=$(HOME)/repos/rocBLAS/build/library-package/lib
+ROCBLAS_LIB=rocblas-hcc
+TENSILE_LIB=tensile-rocblas
+LDFLAGS=-lm -L$(ROCBLAS_LIB_PATH) -l$(ROCBLAS_LIB) -l$(TENSILE_LIB)
+LD=hipcc
+CFLAGS=-I$(ROCBLAS_INCLUDE) -I$(HIP_INCLUDE)
+CPP=hipcc
+OBJ=rocblas_sscal_example.o
+EXE=rocblas_sscal_example
+
+%.o: %.cpp
+        $(CPP) -c -o $@ $< $(CFLAGS)
+
+$(EXE) : $(OBJ)
+        $(LD) $(LDFLAGS) $(OBJ) -o $@ 
+
+clean:
+        rm -f $(EXE) $(OBJ)
 
     // copy output from device memory to host memory
     hipMemcpy(hx.data(), dx, sizeof(float) * N, hipMemcpyDeviceToHost);
@@ -73,7 +113,7 @@ Using gcc will lead to compilation error currently. You may need to add /opt/roc
 export PATH=$PATH:/opt/rocm/bin
 ```
 
-If the above code is pasted into a file rocblas_sscal_example.cpp the following makefile can be used to build an executable. Run the executable with the command "rocblas_sscal_example".
+If the above code is pasted into a file rocblas_sscal_example.cpp the following makefile can be used to build an executable. Run the executable with the command `./rocblas_sscal_example`.
 ```
 # Makefile assumes rocBLAS is built in directory $(HOME)/repos/rocBLAS/build
 HIP_INCLUDE=/opt/rocm/hip/include
