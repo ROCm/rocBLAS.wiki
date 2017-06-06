@@ -208,5 +208,5 @@ Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii G
   `tensile --version`. The version of Tensile used by rocBLAS is the value of Tensile_TAG in
   the file ~/repos/rocblas/cmake/external-Tensile.cmake.
 
-  **Solution:** Uninstall Tensile, then install rocBLAS.
+  **Solution:** Remove /usr/local/cmake/TensileConfig.cmake; then install rocBLAS
 
