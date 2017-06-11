@@ -1,4 +1,4 @@
-## Notice : Before reading this Wiki it is assumed you have successfully built the rocBLAS libraries as described in [Build rocBLAS libraries on AMD platform](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-libraries-o).
+## Notice : Before reading this Wiki it is assumed you have successfully built rocBLAS as described in [Build rocBLAS and sample code](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-and-sample-code)
 
 ## Dependencies
 
