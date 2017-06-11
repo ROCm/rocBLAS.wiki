@@ -31,7 +31,7 @@
 ## Single Command to download, configure, build, install
 
 The following single command will download, configure, build, and install rocBLAS.
-Multiple individual commands can also be run, and they are also given. Running the
+Multiple individual commands can also be run, and they are given in the next section. Running the
 individual commands may be a better option if you are not familiar with rocBLAS.
 
 ```
@@ -181,7 +181,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 #### [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/hardware.html)
 Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  If users' GPU is Fiji, users do not need to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
 
-#### Known issues
+## Known issues
 * **Issue:** "Tensile could not be found because dependency Python Interp could not be
   found".
 
