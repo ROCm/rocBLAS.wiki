@@ -1,6 +1,7 @@
 ## Dependencies
 
-1. ROCM: Instructions to install and verify installation are at
+1. ROCM
+    * Instructions to install and verify installation are at
    [ROCM](https://radeonopencompute.github.io/install.html).
 
 2. [clang](http://clang.llvm.org/), used to compile host CPU code:
@@ -79,8 +80,9 @@ Install with the following commands:
 cd ~/repos/rocBLAS/build/library-build
 make install
 ```
-#### Libraries and include files
+## Libraries, include files, sample and example
 
+#### Libraries and include file
 After a successful running the above commands libraries `librocblas-hcc.a` and
 `libtensile-rocblas.a` will be in the directory `~/repos/rocBLAS/build/library-package/lib`.
 To call rocBLAS routines you
@@ -94,14 +96,11 @@ You can verify the installation by running sample code with the following comman
 cd ~/repos/rocBLAS/build/clients-build/samples-build
 ./example-sscal
 ```
-
-
-## Additional notes
-
 #### Example code
 For example code that calls rocBLAS please see the following blog on the right side
 [Example C code calling rocBLAS routine](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Example-C-code-calling-rocBLAS-routine).
 
+## Additional notes
 #### Tensile
 [Tensile](https://github.com/RadeonOpenCompute/Tensile) is tool for generating the
 gemm kernels in rocBLAS. It is an integral part of rocBLAS, and Tensile kernels
