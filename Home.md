@@ -1,10 +1,10 @@
 ## Build rocBLAS
 
-1. To build rocBLAS libraries and verification code, see [Build rocBLAS and verification code](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-and-verification-code)
+1. To build rocBLAS libraries and verification code, see [Build rocBLAS and verification code](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-and-verification-code).
 
-2. For an example using rocBLAS see [Example C code calling rocBLAS function](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Example-C-code-calling-rocBLAS-routine)
+2. For an example using rocBLAS see [Example C code calling rocBLAS function](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Example-C-code-calling-rocBLAS-routine).
 
-3. It is expected that most users will not build testing and benchmark code. If you need to build these, see [Build libraries, samples, tests and benchmarks](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-libraries,-samples,-tests,-and-benchmarks)
+3. It is expected that most users will not build testing and benchmark code. If you need to build these, see [Build libraries, samples, tests and benchmarks](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-libraries,-samples,-tests,-and-benchmarks).
 
 ## Additional information
 
@@ -27,7 +27,7 @@ Additional Wiki pages are in the panel on ther right side of this page.
   * rocblas_get_matrix
 
 
-#### rocBLAS includes the folllowing Level 1, 2, and 3 functions.
+#### rocBLAS includes the folllowing Level 1, 2, and 3 functions
 
 Replace X with s for single precision, and with d for double precision.
 ###### Level 1
