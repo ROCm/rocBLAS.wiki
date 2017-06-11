@@ -1,6 +1,6 @@
 ## Dependencies
 
-1. ROCM
+1. ROCM, rocBLAS runs on the ROCM platform.
     * Instructions to install and verify installation are at
    [ROCM](https://radeonopencompute.github.io/install.html).
 
