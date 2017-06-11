@@ -80,7 +80,7 @@ Install with the following commands:
 cd ~/repos/rocBLAS/build/library-build
 make install
 ```
-## Libraries, include files, sample and example
+## Libraries, include files, verification and example
 
 #### Libraries and include file
 After a successful running the above commands libraries `librocblas-hcc.a` and
@@ -90,8 +90,8 @@ need to link to both libraries.
 
 The include file `rocblas.h` will be in the directory `~/repos/rocBLAS/build/library-package/include`.
 
-#### Running sample code
-You can verify the installation by running sample code with the following commands:
+#### Running verification code
+You can verify the installation by running the following commands:
 ```
 cd ~/repos/rocBLAS/build/clients-build/samples-build
 ./example-sscal
