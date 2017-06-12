@@ -19,7 +19,7 @@
       sudo apt-get install cmake
 ```
 
-4. Python
+4. Python 2.7 (not Python 3)
     * Check or verify installation with the command `python -V`
     * Instructions for install are at [Python](https://www.python.org).
 
@@ -48,7 +48,7 @@ cd ~/repos/rocBLAS-build/clients-build/samples-build
 ./example-sscal
 ```
 
-## Individual commands for download, configure, build, install
+## Individual commands for download, configure, build, and install
 
 #### Download
 
@@ -149,8 +149,10 @@ sudo apt-get install cmake
 sudo apt-get install cmake-gui
 sudo apt-get install cmake-curses-gui
 ```
-#### Python 2.7 or later
-By default both python2 and python3 are on Ubuntu. You can check the installation with `python -V`
+#### Python 2.7
+By default both python2 and python3 are on Ubuntu. You can check the installation with `python -V`.
+Python is used in Tensile, and Tensile is part of rocBLAS. To build rocBLAS the default version of Python 
+must be Python 2.7, not Python 3. 
 
 #### Operating Systems
 rocBLAS runs on Linux only: Ubuntu or Fedora.
