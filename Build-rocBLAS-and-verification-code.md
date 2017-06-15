@@ -64,7 +64,12 @@ git clone -b master https://github.com/RadeonOpenCompute/rocBLAS.git
 Configure using cmake with the following commands:
 ```
 mkdir ~/repos/rocBLAS/build; cd ~/repos/rocBLAS/build
-cmake .. -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DBUILD_CLIENTS_SAMPLES=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release
+cmake .. -DBUILD_LIBRARY=ON \
+-DBUILD_WITH_TENSILE=ON \
+-DBUILD_CLIENTS=ON \
+-DBUILD_CLIENTS_SAMPLES=ON \
+-DHIP_ROOT=/opt/rocm/hip \
+-DCMAKE_BUILD_TYPE=Release
 ```
 
 #### Build
