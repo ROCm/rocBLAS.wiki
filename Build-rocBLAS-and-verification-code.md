@@ -44,7 +44,7 @@ After successfully running the above command rocBLAS will be installed in
 You can verify the installation by running a sample with the following:
 
 ```
-cd ~/repos/rocBLAS-build/clients-build/samples-build
+cd ~/repos/rocBLAS/build/clients-build/samples-build
 ./example-sscal
 ```
 
