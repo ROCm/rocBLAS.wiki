@@ -31,7 +31,18 @@ following cmake command. If you are not sure and you want to see available confi
 ```
 cd ~/repos/rocBLAS/build
 rm -rf *
-cmake .. -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-fPIC -DBUILD_CLIENTS_BENCHMARKS=ON -DBUILD_CLIENTS_SAMPLES=ON -DBUILD_CLIENTS_TESTS=ON -DBOOST_ROOT=/usr/local -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_C_COMPILER=/usr/bin/clang
+cmake .. -DBUILD_LIBRARY=ON \
+-DBUILD_WITH_TENSILE=ON \
+-DBUILD_CLIENTS=ON \
+-DHIP_ROOT=/opt/rocm/hip \
+-DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_CXX_FLAGS=-fPIC \
+-DBUILD_CLIENTS_BENCHMARKS=ON \
+-DBUILD_CLIENTS_SAMPLES=ON \
+-DBUILD_CLIENTS_TESTS=ON \
+-DBOOST_ROOT=/usr/local \
+-DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
+-DCMAKE_C_COMPILER=/usr/bin/clang
 ```
 
 ## Build
