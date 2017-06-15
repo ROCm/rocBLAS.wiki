@@ -13,7 +13,7 @@ Additional Wiki pages are in the panel on ther right side of this page.
 ## Functionality
 
 
-#### rocBLAS included the following auxiliary functions
+#### rocBLAS includes the following auxiliary functions
   * rocblas_create_handle
   * rocblas_destroy_handle
   * rocblas_add_stream
