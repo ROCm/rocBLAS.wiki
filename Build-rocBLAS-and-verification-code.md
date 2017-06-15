@@ -35,7 +35,17 @@ Multiple individual commands can also be run, and they are given in the next sec
 individual commands may be a better option if you are not familiar with rocBLAS.
 
 ```
-mkdir -p ~/repos && cd ~/repos && git clone -b master https://github.com/RadeonOpenCompute/rocBLAS.git && mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && cmake .. -DBUILD_LIBRARY=ON -DBUILD_WITH_TENSILE=ON -DBUILD_CLIENTS=ON -DBUILD_CLIENTS_SAMPLES=ON -DHIP_ROOT=/opt/rocm/hip -DCMAKE_BUILD_TYPE=Release && make -j`nproc` && make -f library-build/Makefile install
+mkdir -p ~/repos && cd ~/repos && \
+git clone -b master https://github.com/RadeonOpenCompute/rocBLAS.git && \
+mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && 
+cmake .. -DBUILD_LIBRARY=ON \
+-DBUILD_WITH_TENSILE=ON \
+-DBUILD_CLIENTS=ON \
+-DBUILD_CLIENTS_SAMPLES=ON \
+-DHIP_ROOT=/opt/rocm/hip \
+-DCMAKE_BUILD_TYPE=Release && \
+make -j`nproc` && \
+make -f library-build/Makefile install
 
 ```
 
