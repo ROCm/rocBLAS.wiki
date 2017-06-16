@@ -75,12 +75,13 @@ export PATH=$PATH:/opt/rocm/bin
 
 If the above code is pasted into a file rocblas_sscal_example.cpp the following makefile can be used to build an executable. Run the executable with the command `./rocblas_sscal_example`.
 ```
-# Makefile assumes rocBLAS is built in directory $(HOME)/repos/rocBLAS/build
-HIP_INCLUDE=/opt/rocm/hip/include
-ROCBLAS_INCLUDE=$(HOME)/repos/rocBLAS/build/library-package/include
-ROCBLAS_LIB_PATH=$(HOME)/repos/rocBLAS/build/library-package/lib
+# Makefile assumes rocBLAS is installed in $(HOME)/repos/rocBLAS/build/library-package
+ROCBLAS_INSTALL_DIR=$(HOME)/repos/rocBLAS/build/library-package
+ROCBLAS_INCLUDE=$(ROCBLAS_INSTALL_DIR)/include
+ROCBLAS_LIB_PATH=$(ROCBLAS_INSTALL_DIR)/lib
 ROCBLAS_LIB=rocblas-hcc
 TENSILE_LIB=tensile-rocblas
+HIP_INCLUDE=/opt/rocm/hip/include
 LDFLAGS=-lm -L$(ROCBLAS_LIB_PATH) -l$(ROCBLAS_LIB) -l$(TENSILE_LIB)
 LD=hipcc
 CFLAGS=-I$(ROCBLAS_INCLUDE) -I$(HIP_INCLUDE)
