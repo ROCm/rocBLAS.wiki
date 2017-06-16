@@ -1,4 +1,4 @@
-## Notice : Before reading this Wiki it is assumed you have successfully built rocBLAS as described in [Build rocBLAS and sample code](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-and-sample-code)
+## Notice : Before reading this Wiki it is assumed you have successfully built rocBLAS as described in [Build rocBLAS libraries and verification code](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-libraries-and-verification-code)
 
 ## Dependencies
 
