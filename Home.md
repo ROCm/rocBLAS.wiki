@@ -4,7 +4,7 @@
 
 2. For an example using rocBLAS see [Example C code calling rocBLAS function](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Example-C-code-calling-rocBLAS-routine).
 
-3. It is expected that most users will not build testing and benchmark code. If you need to build these, see [Build libraries, samples, tests and benchmarks](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-libraries,-samples,-tests,-and-benchmarks).
+3. It is expected that most users will not build testing and benchmark code. If you need to build these, see [Build rocBLAS libraries, samples, tests and benchmarks](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-libraries,-samples,-tests,-and-benchmarks).
 
 ## Additional information
 
