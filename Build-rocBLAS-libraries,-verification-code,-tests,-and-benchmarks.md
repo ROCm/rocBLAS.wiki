@@ -24,7 +24,7 @@ you compile with the same clang host CPU compiler used to build tests.
 
 ## Re-configure rocBLAS
 It is assumed that you have already built the libraries as described in the wiki on the right hand side panel
-[Build rocBLAS libraries on AMD platform](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-libraries-on-AMD-platform).
+[Build rocBLAS libraries and verification code](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-libraries-and-verification-code)
 
 To build the samples, tests, and benchmarks, you need to re-configure using cmake. This can be done with the 
 following cmake command. If you are not sure and you want to see available configuration window, use ccmake to replace cmake in the following instructions. 
