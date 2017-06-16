@@ -1,6 +1,6 @@
 ## Build rocBLAS
 
-1. To build rocBLAS libraries and verification code, see [Build rocBLAS and verification code](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-and-verification-code).
+1. To build rocBLAS libraries and verification code, see [Build rocBLAS libraries and verification code](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Build-rocBLAS-libraries-and-verification-code).
 
 2. For an example using rocBLAS see [Example C code calling rocBLAS function](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Example-C-code-calling-rocBLAS-routine).
 
