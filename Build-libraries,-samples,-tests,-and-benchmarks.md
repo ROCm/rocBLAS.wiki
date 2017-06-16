@@ -65,7 +65,7 @@ Run tests with the following:
 cd ~/repos/rocBLAS/build/clients-build/tests-build/staging
 ./rocblas-test
 ```
-To run tests specific tests, use --gtest_filter=filter where filter is a ':'-separated list of wildcard patterns (called the positive patterns) optionally followed by a '-' and another ':'-separated pattern list (called the negative patterns). For example, run gemv tests with the following:
+To run tests specific tests, use --gtest_filter=match where match is a ':'-separated list of wildcard patterns (called the positive patterns) optionally followed by a '-' and another ':'-separated pattern list (called the negative patterns). For example, run gemv tests with the following:
 ```
 cd ~/repos/rocBLAS/build/clients-build/tests-build/staging
 ./rocblas-test --gtest_filter=*gemv*
