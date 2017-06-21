@@ -38,7 +38,7 @@ individual commands may be a better option if you are not familiar with rocBLAS.
 mkdir -p ~/repos && cd ~/repos && \
 git clone -b master https://github.com/RadeonOpenCompute/rocBLAS.git && \
 mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && \
-cmake .. -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package -DHIP_ROOT=/opt/rocm/hip \
+cmake .. -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package -DHIP_ROOT=/opt/rocm/hip && \
 make -j`nproc`
 ```
 
