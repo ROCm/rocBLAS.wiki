@@ -9,11 +9,13 @@ sudo apt-get install libblas-dev liblapack-dev
 sudo apt-get install gfortran
 ```
 #### Boost
-[Boost](http://www.boost.org/) is used in the rocBLAS tests. To install Boost you need to download source code from [http://www.boost.org/users/download](http://www.boost.org/users/download). Boost  needs to be compiled by the user.  After extracting into the desired {SOURCE_DIR}, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is specified as /usr/local, and the number of cores is -j 2. You can use alternative values. You can also get more information by running  ./bootstrap.sh --help  and   ./b2 --help. 
+[Boost](http://www.boost.org/) is used in the rocBLAS benchmarks (these are the performance tests). If you do not need to run the benchmarks, you will not need Boost and you can set -DBUILD_CLIENTS_BENCHMARKS=OFF in the Configure step below. 
+
+To install Boost, download source code from [http://www.boost.org/users/download](http://www.boost.org/users/download). Boost  must be compiled by the user.  After extracting into the desired {SOURCE_DIR}, the bootstrap script is run to compile the build engine, then the program_options module should be compiled.  The following steps provide an example of compiling boost and setting up an appropriate environment variable for CMake to subsequently be able to find Boost during its configure step. The {INSTALL_DIR} is specified as /usr/local. You can use an alternative location. You can also get more information by running  ./bootstrap.sh --help  and   ./b2 --help. 
 ```
 cd {SOURCE_DIR}/boost_1_63_0
 sudo ./bootstrap.sh --with-toolset=clang --prefix=/usr/local
-sudo ./b2 -j 2 --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
+sudo ./b2 -j`nproc` --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
 export BOOST_ROOT=/usr/local
 ```
 #### Googletest
@@ -34,12 +36,12 @@ rm -rf *
 cmake .. -DBUILD_LIBRARY=ON \
 -DBUILD_WITH_TENSILE=ON \
 -DBUILD_CLIENTS=ON \
+-DBUILD_CLIENTS_SAMPLES=ON \
+-DBUILD_CLIENTS_TESTS=ON \
+-DBUILD_CLIENTS_BENCHMARKS=ON \
 -DHIP_ROOT=/opt/rocm/hip \
 -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_CXX_FLAGS=-fPIC \
--DBUILD_CLIENTS_BENCHMARKS=ON \
--DBUILD_CLIENTS_SAMPLES=ON \
--DBUILD_CLIENTS_TESTS=ON \
 -DBOOST_ROOT=/usr/local \
 -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
 -DCMAKE_C_COMPILER=/usr/bin/clang
