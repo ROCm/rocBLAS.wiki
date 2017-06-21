@@ -33,15 +33,10 @@ following cmake command. If you are not sure and you want to see available confi
 ```
 cd ~/repos/rocBLAS/build
 rm -rf *
-cmake .. -DBUILD_LIBRARY=ON \
--DBUILD_WITH_TENSILE=ON \
--DBUILD_CLIENTS=ON \
--DBUILD_CLIENTS_SAMPLES=ON \
+cmake .. -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
 -DBUILD_CLIENTS_TESTS=ON \
 -DBUILD_CLIENTS_BENCHMARKS=ON \
 -DHIP_ROOT=/opt/rocm/hip \
--DCMAKE_BUILD_TYPE=Release \
--DCMAKE_CXX_FLAGS=-fPIC \
 -DBOOST_ROOT=/usr/local \
 -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
 -DCMAKE_C_COMPILER=/usr/bin/clang
