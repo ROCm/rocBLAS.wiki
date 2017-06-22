@@ -38,12 +38,14 @@ individual commands may be a better option if you are not familiar with rocBLAS.
 mkdir -p ~/repos && cd ~/repos && \
 git clone -b master https://github.com/RadeonOpenCompute/rocBLAS.git && \
 mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && \
-cmake .. -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package -DHIP_ROOT=/opt/rocm/hip && \
+cmake .. -DBUILD_SHARED_LIBS=ON \
+-DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
+-DHIP_ROOT=/opt/rocm/hip && \
 make -j`nproc`
 ```
 
 After successfully running the above command rocBLAS will be installed in
-~/rocm/rocBLAS/build/library-package.
+~/repos/rocBLAS/build/library-package.
 You can verify the installation by running a sample with the following:
 
 ```
@@ -67,7 +69,9 @@ git clone -b master https://github.com/RadeonOpenCompute/rocBLAS.git
 Configure using cmake with the following commands:
 ```
 mkdir ~/repos/rocBLAS/build; cd ~/repos/rocBLAS/build
-cmake .. -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package -DHIP_ROOT=/opt/rocm/hip
+cmake .. -DBUILD_SHARED_LIBS=ON \
+-DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
+-DHIP_ROOT=/opt/rocm/hip
 ```
 
 #### Build and install
@@ -80,9 +84,8 @@ make -j`nproc` VERBOSE=1 2>&1 | tee make.lib.out
 ## Libraries, include files, verification and example
 
 #### Libraries and include file
-After a successful running the above commands libraries `librocblas-hcc.a` and
-`libtensile-rocblas.a` will be in the directory `~/repos/rocBLAS/build/library-package/lib`.
-To call rocBLAS routines you need to link to both libraries.
+After a successful running the above commands the library `librocblas-hcc.so`
+will be in the directory `~/repos/rocBLAS/build/library-package/lib`.
 
 The include file `rocblas.h` will be in the directory `~/repos/rocBLAS/build/library-package/include`.
 
