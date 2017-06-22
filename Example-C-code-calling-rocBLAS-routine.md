@@ -73,16 +73,22 @@ Using gcc will lead to compilation error currently. You may need to add /opt/roc
 export PATH=$PATH:/opt/rocm/bin
 ```
 
-If the above code is pasted into a file rocblas_sscal_example.cpp the following makefile can be used to build an executable. Run the executable with the command `./rocblas_sscal_example`.
+If the above code is pasted into a file rocblas_sscal_example.cpp the following makefile can be used to build an executable. You will need to give the location of the library with 
+```
+export LD_LIBRARY_PATH=~/repos/rocBLAS/build/library-package/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+```
+Run the executable with the command 
+```
+./rocblas_sscal_example
+```
 ```
 # Makefile assumes rocBLAS is installed in $(HOME)/repos/rocBLAS/build/library-package
 ROCBLAS_INSTALL_DIR=$(HOME)/repos/rocBLAS/build/library-package
 ROCBLAS_INCLUDE=$(ROCBLAS_INSTALL_DIR)/include
 ROCBLAS_LIB_PATH=$(ROCBLAS_INSTALL_DIR)/lib
 ROCBLAS_LIB=rocblas-hcc
-TENSILE_LIB=tensile-rocblas
 HIP_INCLUDE=/opt/rocm/hip/include
-LDFLAGS=-lm -L$(ROCBLAS_LIB_PATH) -l$(ROCBLAS_LIB) -l$(TENSILE_LIB)
+LDFLAGS=-lm -L$(ROCBLAS_LIB_PATH) -l$(ROCBLAS_LIB)
 LD=hipcc
 CFLAGS=-I$(ROCBLAS_INCLUDE) -I$(HIP_INCLUDE)
 CPP=hipcc
