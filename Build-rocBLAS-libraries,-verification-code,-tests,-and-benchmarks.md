@@ -34,6 +34,7 @@ following cmake command. If you are not sure and you want to see available confi
 cd ~/repos/rocBLAS/build
 rm -rf *
 cmake .. -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
+-DBUILD_SHARED_LIBS=ON  \
 -DBUILD_CLIENTS_TESTS=ON \
 -DBUILD_CLIENTS_BENCHMARKS=ON \
 -DHIP_ROOT=/opt/rocm/hip \
