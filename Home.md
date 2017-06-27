@@ -42,7 +42,6 @@ Replace X with s for single precision, and with d for double precision.
   * rocblas_Xamin
 ###### Level 2
   * rocblas_Xgemv
-  * rocblas_Xsymv
   * rocblas_Xger
 ###### Level 3
   * rocblas_Xgemm
