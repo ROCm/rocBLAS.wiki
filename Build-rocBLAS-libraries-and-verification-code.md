@@ -36,7 +36,7 @@ individual commands may be a better option if you are not familiar with rocBLAS.
 
 ```
 mkdir -p ~/repos && cd ~/repos && \
-git clone -b master https://github.com/RadeonOpenCompute/rocBLAS.git && \
+git clone -b master https://github.com/ROCmSoftwarePlatform/rocBLAS.git && \
 mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && \
 cmake .. -DBUILD_SHARED_LIBS=ON \
 -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
@@ -62,7 +62,7 @@ into the directory ~/repos, but you can choose to clone into any
 directory of your choice.
 ```
 mkdir -p ~/repos; cd ~/repos
-git clone -b master https://github.com/RadeonOpenCompute/rocBLAS.git
+git clone -b master https://github.com/ROCmSoftwarePlatform/rocBLAS.git
 ```
 
 #### Configure
