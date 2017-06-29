@@ -210,3 +210,15 @@ Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii G
 
   **Solution:** Remove /usr/local/cmake/TensileConfig.cmake; then install rocBLAS
 
+* **Issue:** For Carrizo - HCC RUNTIME ERROR: Fail to find compatible kernel
+
+  **Solution:** Add the following to the cmake command when configuring: -DCMAKE_CXX_FLAGS="--amdgpu-target=gfx801"
+
+* **Issue:** For MI25 (Vega10 Server) - HCC RUNTIME ERROR: Fail to find compatible kernel
+
+  **Solution:** export HCC_AMDGPU_TARGET=gfx900
+
+* **Issue:** When configuring with -DCMAKE_INSTALL_PREFIX=/opt/rocm/rocblas  - problem creating directory: /opt/rocm/rocblas 
+  **Solution:** use sudo for cmake command
+
+* **
