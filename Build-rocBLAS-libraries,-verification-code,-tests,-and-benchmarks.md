@@ -15,7 +15,7 @@ To install Boost, download source code from [http://www.boost.org/users/download
 ```
 cd {SOURCE_DIR}/boost_1_63_0
 sudo ./bootstrap.sh --with-toolset=clang --prefix=/usr/local
-sudo ./b2 -j`nproc` --with-program_options --with-serialization --with-filesystem --with-system --with-regex install
+sudo ./b2 -j`nproc` --with-program_options --with-serialization --with-filesystem --with-system --with-random --with-regex install
 export BOOST_ROOT=/usr/local
 ```
 #### Googletest
