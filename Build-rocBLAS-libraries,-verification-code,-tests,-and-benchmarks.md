@@ -74,9 +74,10 @@ Benchmarks are in the directory `~/repos/rocBLAS/build/clients-build/benchmarks-
 cd ~/repos/rocBLAS/build/clients-build/benchmarks-build
 ./client -h
 ```
-The following is an example for running a particular gemm benchmark:
+The following are examples for running particular gemm and gemv benchmark:
 ```
 ./client -f gemm -r s -m 1024 -n 1024 -k 1024 --transposeB T
+./client -f gemv -m 9216 -n 9216 --lda 9216 --transposeA T
 ```
 For users' convenience, a [python script](https://github.com/RadeonOpenCompute/rocBLAS/tree/develop/clients/benchmarks/perf_script) is provided to perform long time GEMM benchmarking.
 Always, you can write your own bash or python script to launch ./client to collect performance data.
