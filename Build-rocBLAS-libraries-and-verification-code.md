@@ -40,6 +40,7 @@ git clone -b master https://github.com/ROCmSoftwarePlatform/rocBLAS.git && \
 mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && \
 cmake .. -DBUILD_SHARED_LIBS=ON \
 -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
+-DCPACK_PACKAGING_INSTALL_PREFIX=/opt/rocm/rocblas \
 -DHIP_ROOT=/opt/rocm/hip && \
 make -j`nproc`
 ```
@@ -71,6 +72,7 @@ Configure using cmake with the following commands:
 mkdir ~/repos/rocBLAS/build; cd ~/repos/rocBLAS/build
 cmake .. -DBUILD_SHARED_LIBS=ON \
 -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
+-DCPACK_PACKAGING_INSTALL_PREFIX=/opt/rocm/rocblas \
 -DHIP_ROOT=/opt/rocm/hip
 ```
 
