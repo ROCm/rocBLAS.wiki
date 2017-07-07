@@ -16,15 +16,15 @@ The IR and ISA can be dumped by setting the following environment variable befor
 
 ### By roprof
 
-* a tool very similar to nvprof, roprof is a command line tool to profile HIP kernels, roprof is located in /opt/rocm/profiler/bin
+a tool very similar to nvprof, roprof is a command line tool to profile HIP kernels, roprof is located in `/opt/rocm/profiler/bin`
 
-* example usage
+example usage
 
-/opt/rocm/profiler/bin/rcprof -T -a profile.atp ./your_executable
+`/opt/rocm/profiler/bin/rcprof -T -a profile.atp ./your_executable`
 
 it will dump several a bunch of profile.HSA*.html files, you can view it by any internet browser. 
 
-/opt/rocm/profiler/bin/rcprof --help for more options
+`/opt/rocm/profiler/bin/rcprof` --help for more options
 
 
 
