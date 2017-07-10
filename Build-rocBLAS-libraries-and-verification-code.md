@@ -2,7 +2,7 @@
 
 1. ROCM, rocBLAS runs on the ROCM platform.
     * Instructions to install and verify installation are at
-   [ROCM](https://radeonopencompute.github.io/install.html).
+   [ROCM](https://github.com/RadeonOpenCompute/ROCm).
 
 2. [clang](http://clang.llvm.org/), used to compile host CPU code:
     * Check or verify installation with the command `clang --version`.
