@@ -167,9 +167,6 @@ export PATH=$PATH:/opt/rocm/bin
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 ```
 
-#### [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/hardware.html)
-Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  
-
 ## Known issues
 * **Issue:** "Tensile could not be found because dependency Python Interp could not be
   found".
