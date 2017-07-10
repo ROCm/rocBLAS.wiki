@@ -155,20 +155,6 @@ By default both python2 and python3 are on Ubuntu. You can check the installatio
 Python is used in Tensile, and Tensile is part of rocBLAS. To build rocBLAS the default version of Python 
 must be Python 2.7, not Python 3. 
 
-#### Operating Systems
-rocBLAS runs on Linux only: Ubuntu or Fedora.
-
-For Ubuntu 16.04 and above use ROCM 1.5 and above,
-
-For Ubuntu 14.02 and above use ROCM 1.4 and below,
-
-#### Choose platform
-rocBLAS is written with [HiP](https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP)
-so it can run with [AMD's ROCM](https://radeonopencompute.github.io/)  or NVIDIA's CUDA hardware.
-
-For NVIDIA platforms, please see the blog on the right side:
-[Setting up enviroment on NVIDIA platform](https://github.com/RadeonOpenCompute/rocBLAS/wiki/Setting-up-enviroment-on-NVIDIA-platform).
-
 #### Recommended environment variables
 It is recommended that the following environment variables be set: HIP_PATH = /opt/rocm/hip, HCC_HOME = /opt/rocm/hcc, PATH = $PATH:/opt/rocm/bin, LD_LIBRARY_PATH = $LD_LIBRARY_PATH:opt/rocm/lib.
 
@@ -182,7 +168,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 ```
 
 #### [ROCM compatible CPU and GPUs](https://radeonopencompute.github.io/hardware.html)
-Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  If users' GPU is Fiji, users do not need to do anything.  If Hawaii, as required by HIP, users need to define an environment variable "ROCM_TARGET=hawaii".
+Initially, rocBLAS optimization target is Fiji GPU, but it also runs on Hawaii GPUs.  
 
 ## Known issues
 * **Issue:** "Tensile could not be found because dependency Python Interp could not be
