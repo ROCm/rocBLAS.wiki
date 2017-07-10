@@ -204,6 +204,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
   **Solution:** export HCC_AMDGPU_TARGET=gfx900
 
 * **Issue:** When configuring with -DCMAKE_INSTALL_PREFIX=/opt/rocm/rocblas  - problem creating directory: /opt/rocm/rocblas 
+
   **Solution:** use sudo for cmake command
 
 * **
