@@ -22,7 +22,7 @@ export BOOST_ROOT=/usr/local
 Tests use the [Googletest](https://code.google.com/p/googletest/) framework. If you do not specify the GTEST_ROOT configuration variable in cmake, then the cmake build system will download and build it's own copy of Googletest. If you specify GTEST_ROOT, that copy of Googletest will be linked instead.
 
 Googletest is provided in source form. If you supply your own Googletest framework, it is recommended that
-you compile with the same clang host CPU compiler used to build tests.  
+you compile with the same clang host CPU compiler used to buildir and build separately and sucd tests.  
 
 ## Re-configure rocBLAS
 It is assumed that you have already built the libraries as described in the wiki on the right hand side panel
@@ -94,5 +94,10 @@ rocBLAS samples, test, and benchmark, each have their own directory. That means 
   You will have to resolve the conflicts manually"
   Solution: rm -rf /rocBLAS_BUILD/clients-build/extern/lapack and then make again
   This bug disappeared after upgrading to lapack 3.7.0.
+
+*(.text+0x192): undefined reference to `boost::program_options::options_description::options_description(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned int, unsigned int)'
+/tmp/tmp.2WpP4vWsHf/client.cpp.host.o: In function `boost::program_options::typed_value<std::vector<int, std::allocator<int> >, char>::name[abi:cxx11]() const':
+
+Solution: rebuilt your boost
 
 
