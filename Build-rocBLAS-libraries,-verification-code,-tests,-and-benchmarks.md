@@ -33,6 +33,7 @@ following cmake command. If you are not sure and you want to see available confi
 ```
 cd ~/repos/rocBLAS/build
 rm -rf *
+git checkout develop
 cmake .. -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
 -DCPACK_PACKAGING_INSTALL_PREFIX=/opt/rocm/rocblas \
 -DBUILD_SHARED_LIBS=ON  \
@@ -40,8 +41,7 @@ cmake .. -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
 -DBUILD_CLIENTS_BENCHMARKS=ON \
 -DHIP_ROOT=/opt/rocm/hip \
 -DBOOST_ROOT=/usr/local \
--DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
--DCMAKE_C_COMPILER=/usr/bin/clang
+-DCMAKE_CXX_COMPILER=/opt/rocm/bin/hipcc
 ```
 
 ## Build
