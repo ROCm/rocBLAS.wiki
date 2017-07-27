@@ -35,7 +35,8 @@ Multiple individual commands can also be run, and they are given in the next sec
 individual commands may be a better option if you are not familiar with rocBLAS.
 
 ```
-mkdir -p ~/repos && cd ~/repos && \
+mkdir -p ~/repos && cd ~/repos && \CMakeFiles/Tensile.dir/build.make:67: recipe for target 'CMakeFiles/Tensile-complete' failed
+
 git clone -b master https://github.com/ROCmSoftwarePlatform/rocBLAS.git && \
 mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && \
 cmake .. -DBUILD_SHARED_LIBS=ON \
@@ -206,5 +207,9 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 * **Issue:** When configuring with -DCMAKE_INSTALL_PREFIX=/opt/rocm/rocblas  - problem creating directory: /opt/rocm/rocblas 
 
   **Solution:** use sudo for cmake command
+
+* Issue: CMakeFiles/Tensile.dir/build.make:67: recipe for target 'CMakeFiles/Tensile-complete' failed
+
+Solution: you must have sudo privilege. so "sudo make"   
 
 * **
