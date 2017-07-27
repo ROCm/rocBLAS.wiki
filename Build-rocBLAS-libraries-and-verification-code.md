@@ -208,8 +208,8 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
 
   **Solution:** use sudo for cmake command
 
-* Issue: CMakeFiles/Tensile.dir/build.make:67: recipe for target 'CMakeFiles/Tensile-complete' failed
+* **Issue:** CMakeFiles/Tensile.dir/build.make:67: recipe for target 'CMakeFiles/Tensile-complete' failed
 
-Solution: you must have sudo privilege. so "sudo make"   
+* **Solution:** you must have sudo privilege. so "sudo make"   
 
 * **
