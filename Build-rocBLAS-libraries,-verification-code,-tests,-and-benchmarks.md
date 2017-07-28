@@ -33,7 +33,6 @@ following cmake command. If you are not sure and you want to see available confi
 ```
 cd ~/repos/rocBLAS/build
 rm -rf *
-git checkout develop
 cmake .. -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
 -DCPACK_PACKAGING_INSTALL_PREFIX=/opt/rocm/rocblas \
 -DBUILD_SHARED_LIBS=ON  \
