@@ -4,14 +4,7 @@
     * Instructions to install and verify installation are at
    [ROCM](https://github.com/RadeonOpenCompute/ROCm).
 
-2. [clang](http://clang.llvm.org/), used to compile host CPU code:
-    * Check or verify installation with the command `clang --version`.
-    * Add symlinks to clang in ROCM with the following commands:
-```
-      sudo ln -s /opt/rocm/hcc/bin/clang /usr/bin/clang
-      sudo ln -s /opt/rocm/hcc/bin/clang++ /usr/bin/clang++
-```
-3. CMake 2.8 or later.
+2. CMake 2.8 or later.
     * Check or verify installation with the command `cmake --version`.
     * Install on Ubuntu with the following commands:
 ```
@@ -19,11 +12,11 @@
       sudo apt-get install cmake
 ```
 
-4. Python 2.7 (not Python 3)
+3. Python 2.7 (not Python 3)
     * Check or verify installation with the command `python -V`
     * Instructions for install are at [Python](https://www.python.org).
 
-5. PyYAML
+4. PyYAML
     * You can check if PyYAML is installed by opening a Python prompt and seeing if the following
       command runs successfully: `import yaml`
     * Install on Ubuntu with `sudo apt-get install python-yaml`
