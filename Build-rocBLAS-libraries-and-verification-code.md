@@ -28,8 +28,7 @@ Multiple individual commands can also be run, and they are given in the next sec
 individual commands may be a better option if you are not familiar with rocBLAS.
 
 ```
-mkdir -p ~/repos && cd ~/repos && \CMakeFiles/Tensile.dir/build.make:67: recipe for target 'CMakeFiles/Tensile-complete' failed
-
+mkdir -p ~/repos && cd ~/repos && \
 git clone -b master https://github.com/ROCmSoftwarePlatform/rocBLAS.git && \
 mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && \
 cmake .. -DBUILD_SHARED_LIBS=ON \
