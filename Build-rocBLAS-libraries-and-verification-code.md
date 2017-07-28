@@ -42,6 +42,7 @@ mkdir -p ~/repos/rocBLAS/build && cd ~/repos/rocBLAS/build && \
 cmake .. -DBUILD_SHARED_LIBS=ON \
 -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
 -DCPACK_PACKAGING_INSTALL_PREFIX=/opt/rocm/rocblas \
+-DCMAKE_CXX_COMPILER=/opt/rocm/bin/hipcc \
 -DHIP_ROOT=/opt/rocm/hip && \
 make -j`nproc`
 ```
@@ -74,6 +75,7 @@ mkdir ~/repos/rocBLAS/build; cd ~/repos/rocBLAS/build
 cmake .. -DBUILD_SHARED_LIBS=ON \
 -DCMAKE_PREFIX_PATH=~/repos/rocBLAS/build/library-package \
 -DCPACK_PACKAGING_INSTALL_PREFIX=/opt/rocm/rocblas \
+-DCMAKE_CXX_COMPILER=/opt/rocm/bin/hipcc \
 -DHIP_ROOT=/opt/rocm/hip
 ```
 
