@@ -159,7 +159,7 @@ export HIP_PATH=/opt/rocm/hip
 export HCC_HOME=/opt/rocm/hcc
 export PATH=$PATH:/opt/rocm/bin
 
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:opt/rocm/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/rocm/lib
 ```
 
 ## Known issues
