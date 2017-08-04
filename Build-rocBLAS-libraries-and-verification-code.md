@@ -170,10 +170,10 @@ Now building rocBLAS, you must have "sudo" privilege.
 
    **Solution:** Due to a bug in Tensile, you may need cmake-gui 3.5 and above, though in the cmakefiles it requires 2.8.
 
-* **Issue:** "The C compiler "/opt/rocm/bin/hipcc" is not able to compile a simple test
-  program". or CMake error when “Check for working CXX compiler: /opt/rocm/bin/hipcc – broken”.
+* **Issue:** "The C compiler "/opt/rocm/bin/hipcc or hcc" is not able to compile a simple test
+  program". or CMake error when “Check for working CXX compiler: /opt/rocm/bin/hipcc or hcc – broken”.
 
-   **Solution:** Choose /opt/rocm/bin/hcc as your C compiler.
+   **Solution:** Choose /usr/bin/clang as your C compiler.
 
 * **Issue:** cmake-gui 2.8 fails
 
