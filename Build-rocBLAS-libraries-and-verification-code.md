@@ -36,7 +36,7 @@ cmake .. -DBUILD_SHARED_LIBS=ON \
 -DCPACK_PACKAGING_INSTALL_PREFIX=/opt/rocm/rocblas \
 -DCMAKE_CXX_COMPILER=/opt/rocm/bin/hipcc \
 -DHIP_ROOT=/opt/rocm/hip && \
-make -j`nproc`
+sudo make -j`nproc`
 ```
 
 After successfully running the above command rocBLAS will be installed in
@@ -76,7 +76,7 @@ Build and install with the following commands:
 ```
 cd ~/repos/rocBLAS/build
 make -j`nproc` VERBOSE=1 2>&1 | tee make.lib.out
-```
+```CMAKE_CXX_COMPILER
 
 ## Libraries, include files, verification and example
 
@@ -85,7 +85,7 @@ After a successful running the above commands the library `librocblas-hcc.so`
 will be in the directory `~/repos/rocBLAS/build/library-package/lib`.
 
 The include file `rocblas.h` will be in the directory `~/repos/rocBLAS/build/library-package/include`.
-
+CMAKE_CXX_COMPILER
 #### Running verification code
 You can verify the installation by running the following commands:
 ```
@@ -138,7 +138,7 @@ There are three [cmake](https://cmake.org/runningcmake/) tools:
 **cmake** is used in the instructions. If you want to see a configuration window, replace
 cmake with **ccmake** wherever it appears.
 
-On Ubuntu you can install cmake, ccmake, and cmake-gui with the following commands:
+On Ubuntu you can install cmake, ccmake, and cmake-gui with the following commCMAKE_CXX_COMPILERands:
 ```
 sudo apt-get update
 sudo apt-get install cmake
@@ -163,6 +163,8 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/rocm/lib
 ```
 
 ## Known issues
+Now building rocBLAS, you must have "sudo" privilege. 
+
 * **Issue:** "Tensile could not be found because dependency Python Interp could not be
   found".
 
@@ -200,10 +202,10 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/rocm/lib
 
 * **Issue:** When configuring with -DCMAKE_INSTALL_PREFIX=/opt/rocm/rocblas  - problem creating directory: /opt/rocm/rocblas 
 
-  **Solution:** use sudo for cmake command
+  **Solution:** use sudo for cmake commandCMAKE_CXX_COMPILER
 
 * **Issue:** CMakeFiles/Tensile.dir/build.make:67: recipe for target 'CMakeFiles/Tensile-complete' failed
 
-* **Solution:** you must have sudo privilege. so "sudo make"   
+* **Solution:** you must have sudo privilege. so "sudo make" 
 
 * **
