@@ -22,6 +22,7 @@ The {INSTALL_DIR} is specified as /usr/local. You can use an
 alternative location. You can also get more information by 
 running  ./bootstrap.sh --help  and   ./b2 --help. 
 ```
+cd /usr/bin
 sudo ln -s /opt/rocm/hcc/bin/clang clang
 sudo ln -s /opt/rocm/hcc/bin/clang++ clang++
 cd {SOURCE_DIR}/boost_1_64_0
