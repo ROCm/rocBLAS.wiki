@@ -76,7 +76,7 @@ Build and install with the following commands:
 ```
 cd ~/repos/rocBLAS/build
 make -j`nproc` VERBOSE=1 2>&1 | tee make.lib.out
-```CMAKE_CXX_COMPILER
+```
 
 ## Libraries, include files, verification and example
 
@@ -85,7 +85,7 @@ After a successful running the above commands the library `librocblas-hcc.so`
 will be in the directory `~/repos/rocBLAS/build/library-package/lib`.
 
 The include file `rocblas.h` will be in the directory `~/repos/rocBLAS/build/library-package/include`.
-CMAKE_CXX_COMPILER
+
 #### Running verification code
 You can verify the installation by running the following commands:
 ```
@@ -138,7 +138,7 @@ There are three [cmake](https://cmake.org/runningcmake/) tools:
 **cmake** is used in the instructions. If you want to see a configuration window, replace
 cmake with **ccmake** wherever it appears.
 
-On Ubuntu you can install cmake, ccmake, and cmake-gui with the following commCMAKE_CXX_COMPILERands:
+On Ubuntu you can install cmake, ccmake, and cmake-gui with the following commands:
 ```
 sudo apt-get update
 sudo apt-get install cmake
@@ -202,7 +202,7 @@ Now building rocBLAS, you must have "sudo" privilege.
 
 * **Issue:** When configuring with -DCMAKE_INSTALL_PREFIX=/opt/rocm/rocblas  - problem creating directory: /opt/rocm/rocblas 
 
-  **Solution:** use sudo for cmake commandCMAKE_CXX_COMPILER
+  **Solution:** use sudo for cmake command
 
 * **Issue:** CMakeFiles/Tensile.dir/build.make:67: recipe for target 'CMakeFiles/Tensile-complete' failed
 
