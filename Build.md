@@ -1,4 +1,4 @@
-## BUILD
+## Dependencies For Building Library
 
 #### CMake 3.5 or later
 The build infrastructure for rocBLAS is based on [Cmake](https://cmake.org/) v3.5.  This is the version of cmake available on ROCm supported platforms.  If you are on a headless machine without the x-windows system, we recommend using **ccmake**; if you have access to X-windows, we recommend using **cmake-gui**.
@@ -12,12 +12,12 @@ By default both python2 and python3 are on Ubuntu. You can check the installatio
 Python is used in Tensile, and Tensile is part of rocBLAS. To build rocBLAS the default version of Python
 must be Python 2.7, not Python 3.
 
-#### Bash helper build script (Ubuntu only)
+## Build Library Using Script (Ubuntu only)
 The root of this repository has a helper bash script `install.sh` to build and install rocBLAS on Ubuntu with a single command.  It does not take a lot of options and hard-codes configuration that can be specified through invoking cmake directly, but it's a great way to get started quickly and can serve as an example of how to build/install.  A few commands in the script need sudo access, so it may prompt you for a password.
-*  `./install -h` -- shows help
-*  `./install -id` -- build library, build dependencies and install (-d flag only needs to be passed once on a system)
+*  `./install.sh -h` -- shows help
+*  `./install.sh -id` -- build library, build dependencies and install (-d flag only needs to be passed once on a system)
 
-### Library
+## Build Library Using Multiple Commands
 The rocBLAS library has one dependency named [Tensile](https://github.com/ROCmSoftwarePlatform/Tensile), which supplies the high-performance implementation of xGEMM.  Tensile is downloaded by cmake during library configuration and automatically configured as part of the build, so no further action is required by the user to set it up.  Tensile is predominately written in python2.7 (not python3), so it does bring python dependencies which can easily be installed with distro package managers.  The rocBLAS library contains both host and device code, so the HCC compiler must be specified during cmake configuration to properly initialize build tools.  Example steps to build rocBLAS:
 
 #### (One time only)
@@ -35,7 +35,7 @@ make -j$(nproc)
 sudo make install # sudo required if installing into system directory such as /opt/rocm
 ```
 
-### rocBLAS clients
+## Build Library + Tests + Benchmarks + Samples Using Individual Commands
 The repository contains source for clients that serve as samples, tests and benchmarks.  Clients source can be found in the clients subdir.
 
 ### Dependencies (only necessary for rocBLAS clients)
@@ -69,7 +69,7 @@ make -j$(nproc)
 sudo make install   # sudo required if installing into system directory such as /opt/rocm
 ```
 
-#### CUDA build errata
+## CUDA build errata
 rocBLAS is written with HiP kernels, so it should build and run on CUDA platforms.  However, currently the cmake infrastructure is broken
 with a CUDA backend.  However, a BLAS marshalling library that presents a common interface for both ROCm and CUDA backends can be found with [hipBLAS](https://github.com/ROCmSoftwarePlatform/hipBLAS).
 
