@@ -17,7 +17,7 @@ The root of this repository has a helper bash script `install.sh` to build and i
 *  `./install.sh -h` -- shows help
 *  `./install.sh -id` -- build library, build dependencies and install (-d flag only needs to be passed once on a system)
 
-## Build Library Using Multiple Commands
+## Build Library Using Individual Commands
 The rocBLAS library has one dependency named [Tensile](https://github.com/ROCmSoftwarePlatform/Tensile), which supplies the high-performance implementation of xGEMM.  Tensile is downloaded by cmake during library configuration and automatically configured as part of the build, so no further action is required by the user to set it up.  Tensile is predominately written in python2.7 (not python3), so it does bring python dependencies which can easily be installed with distro package managers.  The rocBLAS library contains both host and device code, so the HCC compiler must be specified during cmake configuration to properly initialize build tools.  Example steps to build rocBLAS:
 
 #### (One time only)
