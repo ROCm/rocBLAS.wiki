@@ -63,12 +63,11 @@ int main() {
     return 0;
 }
 ```
-
 =================================
 ## Use hipcc Compiler:
 
 The recommend host compiler is [hipcc] (https://github.com/GPUOpen-ProfessionalCompute-Tools/HIP/) (an alias of hcc). 
-Using gcc will lead to compilation error currently. You may need to add /opt/rocm/bin to your path with the following:
+You may need to add /opt/rocm/bin to your path with the following:
 ```
 export PATH=$PATH:/opt/rocm/bin
 ```
@@ -104,3 +103,12 @@ $(EXE) : $(OBJ)
 clean:
         rm -f $(EXE) $(OBJ)
 ```  
+
+
+=================================
+## Use standard g++ Compiler:
+add "-D__HIP_PLATFORM_HCC__ -I/opt/rocm/hip/include" into your flag.
+tell g++  your librocblas-hcc.so PATH (Here, mine is in /usr/local/lib) 
+
+$ g++ myExampleCode.cpp  -D__HIP_PLATFORM_HCC__ -I/opt/rocm/hip/include -I/usr/local/include -L/usr/local/lib -L/opt/rocm/lib -lhip_hcc -lrocblas-hcc
+
