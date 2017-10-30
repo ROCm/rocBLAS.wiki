@@ -113,5 +113,5 @@ Tell g++  your ```librocblas-hcc.so``` PATH (Here, mine is in ```/usr/local/lib`
 and hip_hcc path (By default in ``` /opt/rocm/lib```)
 
 
-``` g++ myExampleCode.cpp  -D__HIP_PLATFORM_HCC__ -I/opt/rocm/hip/include -I/usr/local/include -L/usr/local/lib -L/opt/rocm/lib -lhip_hcc -lrocblas-hcc ```
+``` g++ rocblas_sscal_example.cpp  -D__HIP_PLATFORM_HCC__ -I/opt/rocm/hip/include -I/usr/local/include -L/usr/local/lib -L/opt/rocm/lib -lhip_hcc -lrocblas-hcc ```
 
