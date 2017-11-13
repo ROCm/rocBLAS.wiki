@@ -1,7 +1,7 @@
 ## Building rocBLAS
 
 1. For instructions to build rocblas library and clients, see [Build rocBLAS libraries and verification code](Build).
-2. For an example using rocBLAS see [Example C code calling rocBLAS function](Example-C-code-calling-rocBLAS-routine).
+2. For an example using rocBLAS see [Example C code calling rocBLAS function](Example-C--code-calling-rocBLAS-routine-with-hipcc-and-or-gnu-compiler).
 3. For instructions on how to run/use the client code, see [Build rocBLAS libraries, verification-code, tests and benchmarks](Running).
 
 ## Functionality
