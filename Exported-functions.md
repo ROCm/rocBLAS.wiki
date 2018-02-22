@@ -40,7 +40,7 @@
 #### Level 3
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocblas\_Xgemm | x | x | | | |
+| rocblas\_Xgemm | x | x | | | x |
 | rocblas\_Xtrtri | x | x | | | |
 | rocblas\_Xtrtri_batched | x | x | | | |
 | rocblas\_Xtrsm | x | x | | | |
