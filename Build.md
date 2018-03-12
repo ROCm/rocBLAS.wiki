@@ -12,7 +12,7 @@ By default both python2 and python3 are on Ubuntu. You can check the installatio
 Python is used in Tensile, and Tensile is part of rocBLAS. To build rocBLAS the default version of Python
 must be Python 2.7, not Python 3.
 ### gfortran
-gfortran is not required for building rocBLAS library *.so. But client requires Lapack and Lapack is a Fortran Library and requires gfortran. So it is always good to install gfortran even you may not need it.  
+gfortran is not required for building rocBLAS library *.so. But client requires Lapack and Lapack is a Fortran Library. Numerous libraries require gfortran. So it is always good to install gfortran even you may not need it.  
 *Ubuntu
 `apt-get update`
 
