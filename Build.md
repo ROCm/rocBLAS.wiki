@@ -11,8 +11,8 @@ Install one-liners cmake:
 By default both python2 and python3 are on Ubuntu. You can check the installation with `python -V`.
 Python is used in Tensile, and Tensile is part of rocBLAS. To build rocBLAS the default version of Python
 must be Python 2.7, not Python 3.
-### gfotran
-gfotran is not required for building rocBLAS library *.so. But client requires Lapack and Lapack is a Fortran Library and requires gfotran. So it is always good to install gfortran even you may not need it.  
+### gfortran
+gfortran is not required for building rocBLAS library *.so. But client requires Lapack and Lapack is a Fortran Library and requires gfortran. So it is always good to install gfortran even you may not need it.  
 
 `apt-get update`
 
