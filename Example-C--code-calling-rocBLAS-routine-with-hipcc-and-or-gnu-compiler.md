@@ -26,6 +26,8 @@ int main() {
     // Initial Data on CPU,
     srand(1);
     for( int i = 0; i < N; ++i )
+***
+
     {
         hx[i] = rand() % 10 + 1;  //generate a integer number between [1, 10]
     }
@@ -108,11 +110,11 @@ clean:
 =================================
 ## Use standard g++ Compiler:
 
-Add ``` -D__HIP_PLATFORM_HCC__ -I/opt/rocm/hip/include ``` into your compiler flag.
-Tell g++  your ```librocblas.so``` PATH (Here, mine is in ```/usr/local/lib```) 
+Add ``` -D__HIP_PLATFORM_HCC__ -I/opt/rocm/include ``` into your compiler flag.
+Tell g++  your ```librocblas.so``` PATH (Here, mine is in ```/opt/rocm/lib64```) 
 and hip_hcc path (By default in ``` /opt/rocm/lib```)
 
 The whole command is 
 
-``` g++ rocblas_sscal_example.cpp  -D__HIP_PLATFORM_HCC__ -I/opt/rocm/hip/include -I/usr/local/include -L/usr/local/lib -L/opt/rocm/lib -lhip_hcc -lrocblas ```
+``` g++ rocblas_sscal_example.cpp  -D__HIP_PLATFORM_HCC__ -I/opt/rocm/include -L/opt/rocm/lib -lhip_hcc -L/opt/rocm/lib 64 -lrocblas ```
 
