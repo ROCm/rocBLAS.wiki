@@ -13,10 +13,13 @@ Python is used in Tensile, and Tensile is part of rocBLAS. To build rocBLAS the 
 must be Python 2.7, not Python 3.
 ### gfortran
 gfortran is not required for building rocBLAS library *.so. But client requires Lapack and Lapack is a Fortran Library and requires gfortran. So it is always good to install gfortran even you may not need it.  
-
+*Ubuntu
 `apt-get update`
 
 `apt-get install gfortran`
+
+*Fedora
+`yum install gcc-gfortran`
 
 ## Build Library Using Script (Ubuntu only)
 The root of this repository has a helper bash script `install.sh` to build and install rocBLAS on Ubuntu with a single command.  It does not take a lot of options and hard-codes configuration that can be specified through invoking cmake directly, but it's a great way to get started quickly and can serve as an example of how to build/install.  A few commands in the script need sudo access, so it may prompt you for a password.
