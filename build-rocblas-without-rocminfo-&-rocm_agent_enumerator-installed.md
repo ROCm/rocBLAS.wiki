@@ -1,4 +1,4 @@
-If your ROCm somehow does not have rocminfo & rocm_agent_enumerator. You can hack the rocBLAS/Cmakelist.txt like this 
+If your ROCm somehow does not have rocminfo & rocm_agent_enumerator, for example, you build rocblas into a docker image with docker file. You can hack the rocBLAS/Cmakelist.txt like this 
 
 ````
 # Determine what rocm device to compile kernels for, the default is to use a utility to inspect the parts
