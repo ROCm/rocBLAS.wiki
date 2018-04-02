@@ -36,3 +36,24 @@ The following are examples for running particular gemm and gemv benchmark:
 
 For users' convenience, [python scripts](https://github.com/RadeonOpenCompute/rocBLAS/tree/develop/clients/benchmarks/perf_script) are provided to perform benchmarking across a range of values.
 
+### Logging
+Three environment variables can be set to enable logging:
+1. ROCBLAS_LAYER 
+2. ROCBLAS_LOG_TRACE_PATH 
+3. ROCBLAS_LOG_BENCH_PATH
+
+ROCBLAS_LAYER is a bit bask as follows:
+
+  * if ROCBLAS_LAYER is not set, there is no logging
+  * if ROCBLAS_LAYER is set to 1, then there is trace logging
+  * if ROCBLAS_LAYER is set to 2, then there is bench logging
+  * if ROCBLAS_LAYER is set to 3, then there is both trace and bench logging
+
+Trace logging outputs a line each time a rocBLAS function is called, the line contains the function name and the values of arguments.
+
+Bench logging outputs a line each time a rocBLAS function is called. The line can be used with the executable rocblas-bench to call the function with the same arguments.
+
+The default stream for logging output is standard error. If the user sets the environment variable ROCBLAS_LOG_TRACE_PATH to the full path name for a file, the file is opened, and trace logging is streamed to that file. If the environment variable ROCBLAS_LOG_BENCH_PATH is set to the full path name for a file, the file is opened, and bench logging is streamed to that file. If either the trace logging or bench logging file cannot be opened, logging output is streamed to standard error.
+
+
+
