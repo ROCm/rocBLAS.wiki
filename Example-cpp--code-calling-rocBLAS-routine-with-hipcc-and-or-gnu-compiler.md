@@ -7,8 +7,8 @@
 
 using namespace std;
 
-int main() {
-
+int main()
+{
     rocblas_int N = 10240;
     float alpha = 10.0;
 
@@ -26,8 +26,6 @@ int main() {
     // Initial Data on CPU,
     srand(1);
     for( int i = 0; i < N; ++i )
-***
-
     {
         hx[i] = rand() % 10 + 1;  //generate a integer number between [1, 10]
     }
@@ -53,10 +51,12 @@ int main() {
         }
     }
 
-    if(error > tolerance){
+    if(error > tolerance)
+    {
         printf("SCAL Failed !\n");
     }
-    else{
+    else
+    {
         printf("SCAL Success !\n");
     }
 
