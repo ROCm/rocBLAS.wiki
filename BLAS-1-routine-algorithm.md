@@ -10,7 +10,7 @@ Kernel 1: launch many thread block as needed. Each thread block works on a subse
    
 Kernel 2: launch only one thread block which reads the temporary work buffer and reduces to final result still with the parallel reduction. 
 
-As you may see, if there is a mechanism to synchronize all the thread blocks after local index is obtained in kernel 1 (without ending the kernel), then Kernel 2's computation can be merged into Kernel 1. One mechanism is called atomic operation. However, atomic operation is new and is not used in rocBLAS. rocBLAS still use the classic standard parallel reduction right now.  
+As you may see, if there is a mechanism to synchronize all the thread blocks after local index is obtained in kernel 1 (without ending the kernel), then Kernel 2's computation can be merged into Kernel 1. One such mechanism is called atomic operation. However, atomic operation is new and is not used in rocBLAS yet. rocBLAS still use the classic standard parallel reduction right now.  
 
 
 
