@@ -13,5 +13,5 @@ parallel reduction cannot not be finished by one GPU kernel unless the atomic op
 
 
 
- ![] ![](https://raw.githubusercontent.com/mateuszbuda/GPUExample/master/reduce3.png)
+
 
