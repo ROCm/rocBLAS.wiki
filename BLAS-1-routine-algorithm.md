@@ -1,7 +1,7 @@
 BLAS Level 1 includes routines and functions performing vector-vector operations. Most BLAS 1 routines are about reduction: compute the norm, calculate the dot production of two vectors, find the maximum/minimum index of the element of the vector. As you may observed, although the computation type is different, the core algorithm is the same: scan all element of the vector(s) and reduce to one single result. 
 
-The reduction algorithm on GPU is called parallel reduction which is adopted in rocBLAS. 
-Classically, the [parallel reduction](https://raw.githubusercontent.com/mateuszbuda/GPUExample/master/reduce3.png) need more than one GPU kernel to finish, because the lack of global synchronization of thread blocks without exiting the kernel. Therefore, at least two kernels are involved along with a temporary working buffer. 
+The reduction algorithm on GPU is called [parallel reduction](https://raw.githubusercontent.com/mateuszbuda/GPUExample/master/reduce3.png) which is adopted in rocBLAS. 
+Classically, the BLAS 1 reduction needs more than one GPU kernel to finish, because the lack of global synchronization of thread blocks without exiting the kernel. Therefore, at least two kernels are involved along with a temporary working buffer. 
 
 For example, BLAS 1 routine iXamax is to find index of the maximum absolute value element of a vector. In this routine:
 
