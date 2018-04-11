@@ -108,6 +108,7 @@ with a CUDA backend.  However, a BLAS marshalling library that presents a common
   the following names:
 
     ROCMConfig.cmake
+
     rocm-config.cmake
 
   **Solution:** Install [ROCm cmake modules](https://github.com/RadeonOpenCompute/rocm-cmake)
