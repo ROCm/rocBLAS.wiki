@@ -20,27 +20,31 @@
 #### Level 1
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocblas\_Xscal | x | x | x | x | |
-| rocblas\_Xcopy | x | x | x | x | |
-| rocblas\_Xdot |  x | x | x | x | |
-| rocblas\_Xswap | x | x | x | x | |
-| rocblas\_Xaxpy | x | x | x | x | x |
-| rocblas\_Xasum | x | x | x | x | |
-| rocblas\_Xnrm2 | x | x | x | x | |
-| rocblas\_Xamax | x | x | x | x | |
-| rocblas\_Xamin | x | x | x | x | |
+| rocblas\_Xscal | x | x | | | |
+| rocblas\_Xcopy | x | x | | | |
+| rocblas\_Xdot |  x | x | | | |
+| rocblas\_Xswap | x | x | | | |
+| rocblas\_Xaxpy | x | x | | | x |
+| rocblas\_Xasum | x | x | | | |
+| rocblas\_Xnrm2 | x | x | | | |
+| rocblas\_iXamax | x | x | | | |
+| rocblas\_iXamin | x | x | | | |
 
 
 #### Level 2
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocblas\_Xgemv | x | x | x | x | |
-| rocblas\_Xger | x | x | x | x | |
+| rocblas\_Xgemv | x | x | | | |
+| rocblas\_Xger | x | x | | | |
+| rocblas\_Xsyr | x | x | | | |
+
 
 #### Level 3
 | Function | single | double | single complex | double complex | half |
 | --- | --- | --- | --- | --- | --- |
-| rocblas\_Xgemm | x | x | | | x |
 | rocblas\_Xtrtri | x | x | | | |
 | rocblas\_Xtrtri_batched | x | x | | | |
 | rocblas\_Xtrsm | x | x | | | |
+| rocblas\_Xgemm | x | x | | | x |
+| rocblas\_Xgemm_strided_batched | x | x | | | x |
+| rocblas\_Xgeam | x | x | | | |
