@@ -1,3 +1,43 @@
+## Build library only (no client) using install.sh
+
+The install.sh script can be used to build the rocBLAS library. Common uses of install.sh are in the table below.
+
+| Command | description |
+| ------- | ----------- |
+| `./install.sh -h` | help information |
+| `./install.sh -d` | build dependencies and library in your local directory.<br/> 
+                      The -d flag only needs to be used once. For subsequent invocations <br/> 
+                      of install.sh it is not necessary to rebuild the dependencies |
+| `./install.sh -i` | build and install rocBLAS package. You will be prompted for sudo access <br/>
+                      Without the -i the rocBLAS library is built in your local directory |
+
+## Build library and client using install.sh
+
+The install.sh script can be used to build the rocBLAS library and client. The client contains executables
+in the table below. 
+
+| executable name | description |
+| --------------- | ----------- |
+| rocblas-test    | runs Google Tests to test the library |
+| rocblas-bench   | executable to benchmark or test individual functions |
+| example-sscal   | example C code calling rocblas_sscal function |
+
+Note that the client requires additional dependencies not needed by the library. These
+include boost, lapack, googletest.
+
+| Command | description |
+| ------- | ----------- |
+| `./install.sh -h`  | help information |
+| `./install.sh -dc` | build dependencies, library, and client in your local directory.<br/> 
+                       The -d flag only needs to be used once. For subsequent invocations <br/> 
+                       of install.sh it is not necessary to rebuild the dependencies |
+| `./install.sh -ic` | build and install rocBLAS package, and build the client. You will <br/>
+                       be prompted for sudo access. Without the -i the rocBLAS library is <br/>
+                       built in your local directory |
+
+
+
+
 ## Dependencies For Building Library
 
 #### CMake 3.5 or later
@@ -11,6 +51,14 @@ Install one-liners cmake:
 By default both python2 and python3 are on Ubuntu. You can check the installation with `python -V`.
 Python is used in Tensile, and Tensile is part of rocBLAS. To build rocBLAS the default version of Python
 must be Python 2.7, not Python 3.
+
+### Python-yaml
+PyYAML files contain training information from Tensile that is used to build gemm kernels in rocBLAS
+
+Install one-liners PyYAML:
+* Ubuntu: `sudo apt install python2.7 python-yaml`
+* Fedora: `sudo dnf install python PyYAML`
+
 ### gfortran
 gfortran is not required for building rocBLAS library *.so. But client requires Lapack and Lapack is a Fortran Library. Numerous libraries require gfortran. So it is always good to install gfortran even you may not need it.  
 *Ubuntu
@@ -21,31 +69,23 @@ gfortran is not required for building rocBLAS library *.so. But client requires 
 *Fedora
 `yum install gcc-gfortran`
 
-## Build Library Using Script (Ubuntu only)
-The root of this repository has a helper bash script `install.sh` to build and install rocBLAS on Ubuntu with a single command.  It does not take a lot of options and hard-codes configuration that can be specified through invoking cmake directly, but it's a great way to get started quickly and can serve as an example of how to build/install.  A few commands in the script need sudo access, so it may prompt you for a password.
-*  `./install.sh -h` -- shows help
-*  `./install.sh -id` -- build library, build dependencies and install (-d flag only needs to be passed once on a system)
 
 ## Build Library Using Individual Commands
-The rocBLAS library has one dependency named [Tensile](https://github.com/ROCmSoftwarePlatform/Tensile), which supplies the high-performance implementation of xGEMM.  Tensile is downloaded by cmake during library configuration and automatically configured as part of the build, so no further action is required by the user to set it up.  Tensile is predominately written in python2.7 (not python3), so it does bring python dependencies which can easily be installed with distro package managers.  The rocBLAS library contains both host and device code, so the HCC compiler must be specified during cmake configuration to properly initialize build tools.  Example steps to build rocBLAS:
+The rocBLAS library uses [Tensile](https://github.com/ROCmSoftwarePlatform/Tensile), which supplies the high-performance implementation of xGEMM.  Tensile is downloaded by cmake during library configuration and automatically configured as part of the build, so no further action is required by the user to set it up.  
 
-#### (One time only)
-* Ubuntu: `sudo apt install python2.7 python-yaml`
-* Fedora: `sudo dnf install python PyYAML`
 
 #### Configure and build steps
+The rocBLAS library contains both host and device code, so the HCC compiler must be specified during cmake configuration to properly initialize build tools.  Example steps to build rocBLAS:
+
 ```bash
 mkdir -p [ROCBLAS_BUILD_DIR]/release
 cd [ROCBLAS_BUILD_DIR]/release
 # Default install location is in /opt/rocm, define -DCMAKE_INSTALL_PREFIX=<path> to specify other
 # Default build config is 'Release', define -DCMAKE_BUILD_TYPE=<config> to specify other
-CXX=/opt/rocm/bin/hcc ccmake [ROCBLAS_SOURCE]
+CXX=/opt/rocm/bin/hcc cmake [ROCBLAS_SOURCE]
 make -j$(nproc)
 sudo make install # sudo required if installing into system directory such as /opt/rocm
 ```
-
-## Build Library + Tests + Benchmarks + Samples Using Individual Commands
-The repository contains source for clients that serve as samples, tests and benchmarks.  Clients source can be found in the clients subdir.
 
 ### Dependencies (only necessary for rocBLAS clients)
 The rocBLAS samples have no external dependencies, but our unit test and benchmarking applications do.  These clients introduce the following dependencies:
@@ -61,7 +101,11 @@ Linux distros typically have an easy installation mechanism for boost through th
 
 Unfortunately, googletest and lapack are not as easy to install.  Many distros do not provide a googletest package with pre-compiled libraries, and the lapack packages do not have the necessary cmake config files for cmake to configure linking the cblas library.  rocBLAS provide a cmake script that builds the above dependencies from source.  This is an optional step; users can provide their own builds of these dependencies and help cmake find them by setting the CMAKE_PREFIX_PATH definition.  The following is a sequence of steps to build dependencies and install them to the cmake default /usr/local.
 
+
+## Build Library + Tests + Benchmarks + Samples Using Individual Commands
+The repository contains source for clients that serve as samples, tests and benchmarks.  Clients source can be found in the clients subdir.
 #### (optional, one time only)
+
 ```bash
 mkdir -p [ROCBLAS_BUILD_DIR]/release/deps
 cd [ROCBLAS_BUILD_DIR]/release/deps
