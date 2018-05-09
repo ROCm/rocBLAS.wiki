@@ -1,13 +1,14 @@
-## Build library only (no client) using install.sh
+## Build dependencies and library (no client) using install.sh
 
-The install.sh script can be used to build the rocBLAS library. Common uses of install.sh are in the table below.
+The install.sh script can be used to build the dependencies and the rocBLAS library. 
+Common uses of install.sh are in the table below.
 
 | install.sh_command | description |
 | ------------------ | ----------- |
-| `./install.sh -h` | help information |
-| `./install.sh -d` | build dependencies and library in your local directory. The -d flag only needs to be used once. For subsequent invocations of install.sh it is not necessary to rebuild the dependencies |
-| `./install.sh` | build library in your local directory. It is assumed dependencies have been built |
-| `./install.sh -i` | build and install rocBLAS package. You will be prompted for sudo access. It is expected that if you want to install for all users you use the -i flag. If you want to keep rocBLAS in your local directory, you do not need the -i flag. |
+| `./install.sh -h` | Help information. |
+| `./install.sh -d` | Build dependencies and library in your local directory. The -d flag only needs to be used once. For subsequent invocations of install.sh it is not necessary to rebuild the dependencies. |
+| `./install.sh` | Build library in your local directory. It is assumed dependencies have been built |
+| `./install.sh -i` | Build library, then build and install rocBLAS package. You will be prompted for sudo access. It is expected that if you want to install for all users you use the -i flag. If you want to keep rocBLAS in your local directory, you do not need the -i flag. |
 
 
 ## Build library and client using install.sh
@@ -27,11 +28,11 @@ dependencies, library, and client
 
 | install.sh_command | description |
 | ------------------ | ----------- |
-| `./install.sh -h`  | help information |
-| `./install.sh -dc` | build dependencies, library, and client in your local directory. The -d flag only needs to be used once. For subsequent invocations of install.sh it is not necessary to rebuild the dependencies |
-| `./install.sh -c` | build library and client in your local directory. It is assumed the dependencies have been built |
-| `./install.sh -idc` | build dependencies, build and install rocBLAS package, and build the client. You will be prompted for sudo access. Without the -i the rocBLAS library is built in your local directory |
-| `./install.sh -ic` | build and install rocBLAS package, and build the client. You will be prompted for sudo access. It is expected that if you want to install for all users you use the -i flag. If you want to keep rocBLAS in your local directory, you do not need the -i flag. |
+| `./install.sh -h`  | Help information. |
+| `./install.sh -dc` | Build dependencies, library, and client in your local directory. The -d flag only needs to be used once. For subsequent invocations of install.sh it is not necessary to rebuild the dependencies. |
+| `./install.sh -c` | Build library and client in your local directory. It is assumed the dependencies have been built. |
+| `./install.sh -idc` | Build dependencies, build the library, build the client, then build and install the rocBLAS package. You will be prompted for sudo access. It is expected that if you want to install for all users you use the -i flag. If you want to keep rocBLAS in your local directory, you do not need the -i flag. |
+| `./install.sh -ic` | Build and install rocBLAS package, and build the client. You will be prompted for sudo access. It is expected that if you want to install for all users you use the -i flag. If you want to keep rocBLAS in your local directory, you do not need the -i flag. |
 
 
 
@@ -50,14 +51,14 @@ By default both python2 and python3 are on Ubuntu. You can check the installatio
 Python is used in Tensile, and Tensile is part of rocBLAS. To build rocBLAS the default version of Python
 must be Python 2.7, not Python 3.
 
-### Python-yaml
+#### Python-yaml
 PyYAML files contain training information from Tensile that is used to build gemm kernels in rocBLAS
 
 Install one-liners PyYAML:
 * Ubuntu: `sudo apt install python2.7 python-yaml`
 * Fedora: `sudo dnf install python PyYAML`
 
-### gfortran
+#### gfortran
 gfortran is not required for building rocBLAS library *.so. But client requires Lapack and Lapack is a Fortran Library. Numerous libraries require gfortran. So it is always good to install gfortran even you may not need it.  
 *Ubuntu
 `apt-get update`
@@ -85,8 +86,8 @@ make -j$(nproc)
 sudo make install # sudo required if installing into system directory such as /opt/rocm
 ```
 
-### Dependencies (only necessary for rocBLAS clients)
-The rocBLAS samples have no external dependencies, but our unit test and benchmarking applications do.  These clients introduce the following dependencies:
+## Additional dependencies only necessary for rocBLAS clients
+The unit tests and benchmarking applications in the client introduce the following dependencies:
 1.  [boost](http://www.boost.org/)
 2.  [lapack](https://github.com/Reference-LAPACK/lapack-release)
   * lapack itself brings a dependency on a fortran compiler
@@ -99,9 +100,6 @@ Linux distros typically have an easy installation mechanism for boost through th
 
 Unfortunately, googletest and lapack are not as easy to install.  Many distros do not provide a googletest package with pre-compiled libraries, and the lapack packages do not have the necessary cmake config files for cmake to configure linking the cblas library.  rocBLAS provide a cmake script that builds the above dependencies from source.  This is an optional step; users can provide their own builds of these dependencies and help cmake find them by setting the CMAKE_PREFIX_PATH definition.  The following is a sequence of steps to build dependencies and install them to the cmake default /usr/local.
 
-
-## Build Library + Tests + Benchmarks + Samples Using Individual Commands
-The repository contains source for clients that serve as samples, tests and benchmarks.  Clients source can be found in the clients subdir.
 #### (optional, one time only)
 
 ```bash
@@ -110,6 +108,8 @@ cd [ROCBLAS_BUILD_DIR]/release/deps
 ccmake -DBUILD_BOOST=OFF [ROCBLAS_SOURCE]/deps   # assuming boost is installed through package manager as above
 make -j$(nproc) install
 ```
+
+## Build Library + Tests + Benchmarks + Samples Using Individual Commands
 
 Once dependencies are available on the system, it is possible to configure the clients to build.  This requires a few extra cmake flags to the library cmake configure script. If the dependencies are not installed into system defaults (like /usr/local ), you should pass the CMAKE_PREFIX_PATH to cmake to help find them.
 * `-DCMAKE_PREFIX_PATH="<semicolon separated paths>"`
