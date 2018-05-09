@@ -2,10 +2,11 @@
 
 The install.sh script can be used to build the rocBLAS library. Common uses of install.sh are in the table below.
 
-| Command | description |
-| ------- | ----------- |
+| install.sh command | description |
+| ------------------ | ----------- |
 | `./install.sh -h` | help information |
 | `./install.sh -d` | build dependencies and library in your local directory. The -d flag only needs to be used once. For subsequent invocations of install.sh it is not necessary to rebuild the dependencies |
+| `./install.sh` | build library in your local directory. It is assumed dependencies have been built |
 | `./install.sh -i` | build and install rocBLAS package. You will be prompted for sudo access. Without the -i the rocBLAS library is built in your local directory |
 
 ## Build library and client using install.sh
@@ -20,12 +21,15 @@ in the table below.
 | example-sscal   | example C code calling rocblas_sscal function |
 
 Note that the client requires additional dependencies not needed by the library. These
-include boost, lapack, googletest.
+include boost, lapack, googletest. Below are common uses of install.sh to build the 
+dependencies, library, and client
 
-| Command | description |
-| ------- | ----------- |
+| install.sh command | description |
+| ------------------ | ----------- |
 | `./install.sh -h`  | help information |
 | `./install.sh -dc` | build dependencies, library, and client in your local directory. The -d flag only needs to be used once. For subsequent invocations of install.sh it is not necessary to rebuild the dependencies |
+| `./install.sh -c` | build library and client in your local directory. It is assumed the dependencies have been built |
+| `./install.sh -idc` | build dependencies, build and install rocBLAS package, and build the client. You will be prompted for sudo access. Without the -i the rocBLAS library is built in your local directory |
 | `./install.sh -ic` | build and install rocBLAS package, and build the client. You will be prompted for sudo access. Without the -i the rocBLAS library is built in your local directory |
 
 
