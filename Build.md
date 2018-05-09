@@ -2,7 +2,7 @@
 
 The install.sh script can be used to build the rocBLAS library. Common uses of install.sh are in the table below.
 
-| install.sh command | description |
+| install.sh_command | description |
 | ------------------ | ----------- |
 | `./install.sh -h` | help information |
 | `./install.sh -d` | build dependencies and library in your local directory. The -d flag only needs to be used once. For subsequent invocations of install.sh it is not necessary to rebuild the dependencies |
@@ -24,7 +24,7 @@ Note that the client requires additional dependencies not needed by the library.
 include boost, lapack, googletest. Below are common uses of install.sh to build the 
 dependencies, library, and client
 
-| install.sh command | description |
+| install.sh_command | description |
 | ------------------ | ----------- |
 | `./install.sh -h`  | help information |
 | `./install.sh -dc` | build dependencies, library, and client in your local directory. The -d flag only needs to be used once. For subsequent invocations of install.sh it is not necessary to rebuild the dependencies |
