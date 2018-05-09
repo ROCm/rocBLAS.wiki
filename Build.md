@@ -5,11 +5,8 @@ The install.sh script can be used to build the rocBLAS library. Common uses of i
 | Command | description |
 | ------- | ----------- |
 | `./install.sh -h` | help information |
-| `./install.sh -d` | build dependencies and library in your local directory.<br/> 
-                      The -d flag only needs to be used once. For subsequent invocations <br/> 
-                      of install.sh it is not necessary to rebuild the dependencies |
-| `./install.sh -i` | build and install rocBLAS package. You will be prompted for sudo access <br/>
-                      Without the -i the rocBLAS library is built in your local directory |
+| `./install.sh -d` | build dependencies and library in your local directory. The -d flag only needs to be used once. For subsequent invocations of install.sh it is not necessary to rebuild the dependencies |
+| `./install.sh -i` | build and install rocBLAS package. You will be prompted for sudo access. Without the -i the rocBLAS library is built in your local directory |
 
 ## Build library and client using install.sh
 
@@ -28,12 +25,8 @@ include boost, lapack, googletest.
 | Command | description |
 | ------- | ----------- |
 | `./install.sh -h`  | help information |
-| `./install.sh -dc` | build dependencies, library, and client in your local directory.<br/> 
-                       The -d flag only needs to be used once. For subsequent invocations <br/> 
-                       of install.sh it is not necessary to rebuild the dependencies |
-| `./install.sh -ic` | build and install rocBLAS package, and build the client. You will <br/>
-                       be prompted for sudo access. Without the -i the rocBLAS library is <br/>
-                       built in your local directory |
+| `./install.sh -dc` | build dependencies, library, and client in your local directory. The -d flag only needs to be used once. For subsequent invocations of install.sh it is not necessary to rebuild the dependencies |
+| `./install.sh -ic` | build and install rocBLAS package, and build the client. You will be prompted for sudo access. Without the -i the rocBLAS library is built in your local directory |
 
 
 
