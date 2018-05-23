@@ -53,6 +53,8 @@ Trace logging outputs a line each time a rocBLAS function is called, the line co
 
 Bench logging outputs a line each time a rocBLAS function is called. The line can be used with the executable rocblas-bench to call the function with the same arguments.
 
+Note that performance will degrade when logging is enabled. The default is no logging and the environment variable ROCBLAS_LAYER unset.
+
 The default stream for logging output is standard error. If the user sets the environment variable ROCBLAS_LOG_TRACE_PATH to the full path name for a file, the file is opened, and trace logging is streamed to that file. If the environment variable ROCBLAS_LOG_BENCH_PATH is set to the full path name for a file, the file is opened, and bench logging is streamed to that file. If either the trace logging or bench logging file cannot be opened, logging output is streamed to standard error.
 
 
