@@ -115,7 +115,7 @@ Once dependencies are available on the system, it is possible to configure the c
 * `-DCMAKE_PREFIX_PATH="<semicolon separated paths>"`
 ```bash
 # Default install location is in /opt/rocm, use -DCMAKE_INSTALL_PREFIX=<path> to specify other
-CXX=/opt/rocm/bin/hcc ccmake -DBUILD_CLIENTS_TESTS=ON -DBUILD_CLIENTS_BENCHMARKS=ON [ROCBLAS_SOURCE]
+CXX=/opt/rocm/bin/hcc cmake -DBUILD_CLIENTS_TESTS=ON -DBUILD_CLIENTS_BENCHMARKS=ON -DBUILD_CLIENTS_SAMPLES=ON [ROCBLAS_SOURCE]
 make -j$(nproc)
 sudo make install   # sudo required if installing into system directory such as /opt/rocm
 ```
