@@ -68,7 +68,7 @@
 * The auxiliary functions rocblas\_set\_pointer and rocblas\_get\_pointer are used
   to set and get the value of the state variable rocblas\_pointer\_mode.
   If rocblas\_pointer\_mode == rocblas\_pointer\_mode\_host then scalar parameters
-  must be allocated on the host. If rocblas\_pointer\_mode == rocblas\_pointer\_mode\_host, 
+  must be allocated on the host. If rocblas\_pointer\_mode == rocblas\_pointer\_mode\_device, 
   then scalar parameters must be allocated on the device. 
 
   There are two types of scalar parameter:
