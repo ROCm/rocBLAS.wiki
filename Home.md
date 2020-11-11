@@ -2,7 +2,7 @@
 To install rocblas, or build rocblas library and clients, please see [install.rst](https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/docs/source/install.rst).
 
 ## Example code
-For example code and Makefile using rocBLAS see **[[2.Example]]**.
+For example code and Makefile using rocBLAS see **[[Example]]**.
 
 ## Running client executables
 For instructions on how to run/use the client code please see [clients.rst](https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/docs/source/clients.rst).
