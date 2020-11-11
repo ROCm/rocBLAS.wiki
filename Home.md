@@ -14,7 +14,8 @@ rocBLAS exports the functions listed in **[[4.Exported functions]]**.
 ## Logging functions
 You can set Environment variables that cause rocBLAS to output 
 logging information for each rocBLAS call. Note that output is streamed to standard error, 
-and logging should only be used for diagnostics as it will slow down the code.
+and logging should only be used for diagnostics as it will slow down the code. For more information
+on logging please see [logging.rst](https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/docs/source/logging.rst).
 
 ## Contributing
 See **[[6.Contributing]]** for guidelines on contributing to rocBLAS.
