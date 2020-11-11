@@ -5,7 +5,8 @@ To build rocblas library and clients, please see [install.rst](https://github.co
 For example code and Makefile using rocBLAS see **[[2.Example]]**.
 
 ## Running client executables
-For instructions on how to run/use the client code, see **[[3.Running]]**.
+For instructions on how to run/use the client code please see [clients.rst](https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/docs/source/clients.rst).
+
 
 ## Functionality, API
 rocBLAS exports the functions listed in **[[4.Exported functions]]**.
