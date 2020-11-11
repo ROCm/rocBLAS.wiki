@@ -7,9 +7,8 @@ For example code and Makefile using rocBLAS see **[[2.Example]]**.
 ## Running client executables
 For instructions on how to run/use the client code please see [clients.rst](https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/docs/source/clients.rst).
 
-
 ## Functions
-For information on rocBLAS functions, please see [User Guide](https://rocblas.readthedocs.io/en/master/functions.html#rocblas-functions).
+For information on rocBLAS functions, please see  [User Guide](https://rocblas.readthedocs.io/en/master/functions.html#rocblas-functions).
 
 ## Logging functions
 You can set Environment variables that cause rocBLAS to output 
