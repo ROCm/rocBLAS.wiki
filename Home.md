@@ -21,7 +21,7 @@ on logging please see [logging.rst](https://github.com/ROCmSoftwarePlatform/rocB
 See **[[6.Contributing]]** for guidelines on contributing to rocBLAS.
 
 ## Device and stream management in rocBLAS and HIP
-For information on Device and Stream management, see the section **[[8.Device and stream management]]**.
+For information on Device and Stream management please see [handle_stream_device.rst](https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/docs/source/handle_stream_device.rst).
 
 ## Numerical stability of TRSM
 TRSM has division, and the triangle matrices may be ill-conditioned. For more information 
