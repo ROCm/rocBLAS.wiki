@@ -29,7 +29,3 @@ For information on Device and Stream management, see the section **[[8.Device an
 ## Numerical stability of TRSM
 TRSM has division, and the triangle matrices may be ill-conditioned. For more information 
 see **[[9.Numerical stability in TRSM]]**.
-
-## Profile rocBLAS kernels
-Some environment variables that can be set to profile are described in the section **[[x0.Profile rocBLAS kernels]]**
-
