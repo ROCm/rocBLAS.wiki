@@ -22,7 +22,3 @@ For more information on contributing, please see [contributing.rst](https://gith
 
 ## Handle, device, and stream management
 For information on handle, device and stream management please see [handle_stream_device.rst](https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/docs/source/handle_stream_device.rst).
-
-## Numerical stability of TRSM
-TRSM has division, and the triangle matrices may be ill-conditioned. For more information 
-see **[[9.Numerical stability in TRSM]]**.
