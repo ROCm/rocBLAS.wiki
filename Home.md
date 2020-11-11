@@ -18,7 +18,7 @@ and logging should only be used for diagnostics as it will slow down the code. F
 on logging please see [logging.rst](https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/docs/source/logging.rst).
 
 ## Contributing
-See **[[6.Contributing]]** for guidelines on contributing to rocBLAS.
+For more information on contributing, please see [contributing.rst](https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/docs/source/contributing.rst).
 
 ## Handle, device, and stream management
 For information on handle, device and stream management please see [handle_stream_device.rst](https://github.com/ROCmSoftwarePlatform/rocBLAS/blob/develop/docs/source/handle_stream_device.rst).
