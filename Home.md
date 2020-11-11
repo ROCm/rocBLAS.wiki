@@ -18,11 +18,6 @@ and logging should only be used for diagnostics as it will slow down the code.
 ## Contributing
 See **[[6.Contributing]]** for guidelines on contributing to rocBLAS.
 
-## Training
-rocBLAS uses the code Tensile for gemm functions. Tensile can be tuned for specific
-gemm sizes. There is default training in rocBLAS, and most users will not need to 
-ever train. Information on training is in **[[7.Train]]**.
-
 ## Device and stream management in rocBLAS and HIP
 For information on Device and Stream management, see the section **[[8.Device and stream management]]**.
 
